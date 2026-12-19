@@ -152,7 +152,7 @@ function signCanvas(w,h,{top=null,main,col=null,sub=null}){
  g.strokeStyle=clean?'#ffd84a':'#e2bd62';g.lineWidth=fr;g.strokeRect(fr*1.6,fr*1.6,w-fr*3.2,h-fr*3.2);
  g.textAlign='center';g.textBaseline='middle';
  const FONT=s=>`800 ${s}px "DejaVu Sans",Inter,sans-serif`;
- const y0=top?h*.36:h*.1,y1=sub?h*.74:h*.9,rh=y1-y0,maxW=w*.88;
+ const y0=top?h*.36:h*.24,y1=sub?h*.74:top?h*.9:h*.8,rh=y1-y0,maxW=w*(top?.88:.72);
  if(top){const fs=Math.round(h*.2);g.font=`800 ${fs}px "DejaVu Sans",Inter,sans-serif`;g.lineJoin='round';g.strokeStyle='#000';g.lineWidth=Math.max(4,fs*.14);g.strokeText(top,w/2,h*.19);g.fillStyle='#ffffff';g.fillText(top,w/2,h*.19);
   if(col!=null){g.fillStyle=hx(col);g.fillRect(w*.4,h*.315,w*.2,Math.max(5,h*.025))}}
  let lines=[main],fs=Math.round(rh*.8);g.font=FONT(fs);
@@ -200,10 +200,10 @@ const LINKS={'IMMERSIVE EXPERIENCES':'https://robotz4good.github.io/room.html','
 // hover explainers (tap on phones): short, plain words
 const TIP={'IMAGE SORTING':'Image Sorting: sort and label class pictures','ROBOT RUBRIC REPAIR':'Robot Rubric Repair: fix up a rubric with robot help','UI MODS':'UI Mods: change how your room looks and works',
  'CONTENT GAMES':'Content Games: the Game Shelf of review games. Tap to open.','IMMERSIVE EXPERIENCES':'Immersive Experiences: walk through a 3D classroom. Tap to open.','NOTES SUPPORT':'Notes Support: games that reward good notes',
- t:'Dept. 1: tools for teachers',s:'Dept. 2: tools for students',k:"Dept. 3: Tinkerer's Table, where custom builds get made (under construction)"};
+ t:'Teacher Resource Department: tools for teachers',s:'Student Resource Department: tools for students',k:"Tinkerer's Table: where custom builds get made (under construction)"};
 const DEPTS={
- s:{view:'s',col:0x3fd6ff,name:'STUDENT RESOURCES',n:2,rooms:['CONTENT GAMES','IMMERSIVE EXPERIENCES','NOTES SUPPORT'],cap:'DEPT. 2 · STUDENTS',sub:'Games · Immersive · Notes',lbl:'Students'},
- t:{view:'t',col:0xffb43a,name:'TEACHER RESOURCES',n:1,rooms:['IMAGE SORTING','ROBOT RUBRIC REPAIR','UI MODS'],cap:'DEPT. 1 · TEACHERS',sub:'Image sorting · Rubric repair · UI mods',lbl:'Teachers'},
+ s:{view:'s',col:0x3fd6ff,name:'STUDENT RESOURCE DEPARTMENT',n:2,rooms:['CONTENT GAMES','IMMERSIVE EXPERIENCES','NOTES SUPPORT'],cap:'STUDENT RESOURCE DEPARTMENT',sub:'Games · Immersive · Notes',lbl:'Students'},
+ t:{view:'t',col:0xffb43a,name:'TEACHER RESOURCE DEPARTMENT',n:1,rooms:['IMAGE SORTING','ROBOT RUBRIC REPAIR','UI MODS'],cap:'TEACHER RESOURCE DEPARTMENT',sub:'Image sorting · Rubric repair · UI mods',lbl:'Teachers'},
 };
 
 function build(){
@@ -285,7 +285,7 @@ function hangSign(scene,th,w,h,yBot,sm,view){const k=.8;w*=k;h*=k;yBot+=.1;const
 function dept(d,th){const n=d.rooms.length;let top=0;
  d.rooms.forEach((r,i)=>{top=office(d,r,th,(i-(n-1)/2)*SP)});
  const sw=Math.min(n*SP,(N>16?A*RC-.35:FW-.3)),shh=Math.min(1.1*TS,RH-.9-(top+.3));
- const sag=N>16?RC*(1-Math.cos(Math.min(1.5,sw/2/RC)))+.08:.08;const [x,z,ry]=wallPt(th,0,sag);const sm=signMat(2048,Math.round(2048*shh/sw),{top:'DEPT. '+d.n,main:d.name,col:d.col});
+ const sag=N>16?RC*(1-Math.cos(Math.min(1.5,sw/2/RC)))+.08:.08;const [x,z,ry]=wallPt(th,0,sag);const sm=signMat(2048,Math.round(2048*shh/sw),{main:d.name,col:d.col});
  hangSign(scene,th,sw,shh,top+.3,sm,d.view);FOCUS[d.view].signs.push(sm);window.SIGN_Y=top+.3;window.SIGN_H=shh;window.SIGN_W=sw;
  // floor band in the department colour
  const [bx,bz]=wallPt(th,0,1.3);const band=new THREE.Mesh(new THREE.PlaneGeometry(n*SP,.45),new THREE.MeshStandardMaterial({color:d.col,roughness:.85,transparent:true,opacity:.5}));band.rotation.x=-Math.PI/2;band.rotation.z=ry;band.position.set(bx,.006,bz);scene.add(band);
@@ -435,16 +435,17 @@ function shelves(th,SH,span,yTop){const [x,z,ry]=wallPt(th,SH,.2);const g=new TH
    else if(k===3){const r=Math.min(.12,h/2-.01);const sp=new THREE.Mesh(new THREE.CylinderGeometry(r,r,.12,14),std([0xef4444,0x16a34a,0x2563eb][Math.floor(R()*3)],.5));sp.rotation.x=Math.PI/2;sp.position.set(px+r,y+.02+r,0);g.add(sp);px+=2*r+.06}
    else{const r=Math.min(.11,h/2-.01);const hd=new THREE.Mesh(new THREE.SphereGeometry(r,16,12),std(0xcfd6de,.35,.6));hd.position.set(px+r,y+.02+r,0);g.add(hd);const e=new THREE.Mesh(new THREE.CircleGeometry(r*.22,10),glow(0x40e0ff,2));e.position.set(px+r,y+.02+r,r*.98);g.add(e);px+=2*r+.08}}}
  g.userData.tip="Parts shelves: bins, spare robot heads and wire";TIPS.push(g)}
-// small patina-bronze plaque hung half over the bottom edge of a sign (Matt: tagline off the main sign)
-function plaque(sg,txt){const W0=sg.geometry.parameters.width,H0=sg.geometry.parameters.height,pw=W0*.5,ph=pw*.2;
- const [c,g]=cv(1024,205);const gr=g.createLinearGradient(0,0,1024,205);gr.addColorStop(0,'#3f7d6d');gr.addColorStop(.5,'#2f6a5c');gr.addColorStop(1,'#46857a');g.fillStyle=gr;g.fillRect(0,0,1024,205);
- for(let i=0;i<260;i++){const x=R()*1024,y=R()*205,r=4+R()*26;g.fillStyle=R()<.6?`rgba(150,205,185,${.05+R()*.12})`:`rgba(20,50,42,${.05+R()*.15})`;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
- g.strokeStyle='#b07a3c';g.lineWidth=14;g.strokeRect(10,10,1004,185);g.strokeStyle='rgba(255,220,160,.35)';g.lineWidth=3;g.strokeRect(22,22,980,161);
- for(const [x,y] of[[38,38],[986,38],[38,167],[986,167]]){g.fillStyle='#c08a48';g.beginPath();g.arc(x,y,9,0,7);g.fill();g.fillStyle='rgba(255,240,200,.6)';g.beginPath();g.arc(x-3,y-3,3,0,7);g.fill()}
- g.textAlign='center';g.textBaseline='middle';let fs=84;g.font=`800 ${fs}px "DejaVu Sans",sans-serif`;while(g.measureText(txt).width>880){fs-=3;g.font=`800 ${fs}px "DejaVu Sans",sans-serif`}
- g.lineJoin='round';g.strokeStyle='#15241f';g.lineWidth=fs*.16;g.strokeText(txt,512,106);g.fillStyle='#f4ead0';g.fillText(txt,512,106);
- const t=tex(c);const m=new THREE.MeshStandardMaterial({map:t,emissiveMap:t,emissive:0xffffff,emissiveIntensity:OPT.lim?.8:.45,color:OPT.lim?0x222222:0xffffff,roughness:.45,metalness:.3,fog:false});
- const pl=new THREE.Mesh(new THREE.BoxGeometry(pw,ph,.04),[std(0x8a5a2a,.4,.7),std(0x8a5a2a,.4,.7),std(0x8a5a2a,.4,.7),std(0x8a5a2a,.4,.7),m,std(0x2f6a5c)]);pl.position.set(0,-H0/2-ph*.15,.09);sg.parent.add(pl);
+// tall patina-bronze plaque flat on the Tinkerer's wall, left of the shelves, over brick and tile only (Matt)
+function wallPlaque(th,t,lines,pw,ph,yc){const [x,z,ry]=wallPt(th,t,.035);
+ const CW=320,CH=Math.round(320*ph/pw);const [c,g]=cv(CW,CH);const gr=g.createLinearGradient(0,0,CW,CH);gr.addColorStop(0,'#3f7d6d');gr.addColorStop(.5,'#2f6a5c');gr.addColorStop(1,'#46857a');g.fillStyle=gr;g.fillRect(0,0,CW,CH);
+ for(let i=0;i<220;i++){const px=R()*CW,py=R()*CH,r=3+R()*18;g.fillStyle=R()<.6?`rgba(150,205,185,${.05+R()*.12})`:`rgba(20,50,42,${.05+R()*.15})`;g.beginPath();g.arc(px,py,r,0,7);g.fill()}
+ g.strokeStyle='#b07a3c';g.lineWidth=12;g.strokeRect(8,8,CW-16,CH-16);g.strokeStyle='rgba(255,220,160,.35)';g.lineWidth=3;g.strokeRect(20,20,CW-40,CH-40);
+ for(const [rx,ry2] of[[34,34],[CW-34,34],[34,CH-34],[CW-34,CH-34]]){g.fillStyle='#c08a48';g.beginPath();g.arc(rx,ry2,8,0,7);g.fill();g.fillStyle='rgba(255,240,200,.6)';g.beginPath();g.arc(rx-3,ry2-3,3,0,7);g.fill()}
+ g.textAlign='center';g.textBaseline='middle';let fs=74;const F=n=>`800 ${n}px "DejaVu Sans",sans-serif`;g.font=F(fs);while(lines.some(l=>g.measureText(l).width>CW-70)){fs-=2;g.font=F(fs)}
+ const gap=(CH-120)/lines.length;lines.forEach((l,k)=>{const y=60+gap*(k+.5)+(k>=lines.length/2?18:-18);g.lineJoin='round';g.strokeStyle='#15241f';g.lineWidth=fs*.16;g.strokeText(l,CW/2,y);g.fillStyle='#f4ead0';g.fillText(l,CW/2,y)});
+ g.fillStyle='#b07a3c';g.fillRect(CW*.25,CH/2-3,CW*.5,6);
+ const tx=tex(c);const m=new THREE.MeshStandardMaterial({map:tx,emissiveMap:tx,emissive:0xffffff,emissiveIntensity:OPT.lim?.8:.45,color:OPT.lim?0x222222:0xffffff,roughness:.45,metalness:.3,fog:false});const ed=std(0x8a5a2a,.4,.7);
+ const pl=new THREE.Mesh(new THREE.BoxGeometry(pw,ph,.04),[ed,ed,ed,ed,m,ed]);pl.position.set(x,yc,z);pl.rotation.y=ry;scene.add(pl);
  pl.userData.tip="Tinkerer's Table: AI codes. Humans build.";TIPS.push(pl);return pl}
 function tinkerWall(th){FOCUS.k={mats:[],signs:[],lights:[]};
  const SH=N>16?0:.6,span=N>16?6.4:Math.min(FW-1.6,5.2),len=(span-.6)/2; // Matt: keep everything clear of the front-wall doors (shifted toward the back)
@@ -454,21 +455,22 @@ function tinkerWall(th){FOCUS.k={mats:[],signs:[],lights:[]};
  {const [tx,tz,tr]=wallPt(th,SH,1.35);const tg=new THREE.Group();tg.position.set(tx,0,tz);tg.rotation.y=tr;scene.add(tg);const W=span+.2,pm=std(0xf59e0b,.6);
   for(const sx of[-W/2,W/2]){box(.07,.85,.07,pm,sx,.425,0,tg);box(.3,.05,.3,std(0x222222,.8),sx,.025,0,tg)}
   for(const [y,tilt] of[[.76,.02],[.42,-.02]]){const st=tapeStrip(tg,W+.1,0,y,0,tilt);st.userData.tip="Tinkerer's Table: under construction";TIPS.push(st)}}
- const tw2=Math.min(span,3.6*TS);const [x,z,ry]=wallPt(th,0,N>16?RC*(1-Math.cos(tw2/2/RC))+.08:.08);const sY=window.SIGN_Y??3.25,sH=window.SIGN_H??tw2*460/1700,sW=Math.min(tw2,window.SIGN_W??tw2);const sm=signMat(2048,Math.round(2048*sH/sW),{top:'DEPT. 3',main:"TINKERER'S TABLE",col:0xb48cff});const ksg=hangSign(scene,th,sW,sH,sY,sm,'k');FOCUS.k.signs.push(sm);plaque(ksg,'AI CODES. HUMANS BUILD.'); // same height and size as the other dept signs (Matt)
+ const tw2=Math.min(span,3.6*TS);const [x,z,ry]=wallPt(th,0,N>16?RC*(1-Math.cos(tw2/2/RC))+.08:.08);const sY=window.SIGN_Y??3.25,sH=window.SIGN_H??tw2*460/1700,sW=Math.min(tw2,window.SIGN_W??tw2);const sm=signMat(2048,Math.round(2048*sH/sW),{main:"TINKERER'S TABLE",col:0xb48cff});const ksg=hangSign(scene,th,sW,sH,sY,sm,'k');FOCUS.k.signs.push(sm);
+ {const pw=.62,ph=1.9,Wsh=span+.3,tp=Math.max(-FW/2+pw/2+.3,SH-Wsh/2-.3-pw/2);wallPlaque(th,tp,['AI','CODES.','HUMANS','BUILD.'],pw,ph,2.15)} // same height and size as the other dept signs (Matt)
  shelves(th,SH,span,sY+.1);
  const [lx,lz]=wallPt(th,0,1.5);const L=new THREE.PointLight(0xb48cff,4,7,2);L.position.set(lx,4.4,lz);scene.add(L);FOCUS.k.lights.push(L);
  const mat=new THREE.Mesh(new THREE.PlaneGeometry(span,2.6),std(0x1c1c1c,.95));const [mx,mz]=wallPt(th,SH,1.3);mat.rotation.x=-Math.PI/2;mat.rotation.z=ry;mat.position.set(mx,.005,mz);scene.add(mat);
- V.k=camFor(th,{cap:"DEPT. 3 · TINKERER'S TABLE",sub:K_SUB,lbl:'Tinkerers'},1.6)}
+ V.k=camFor(th,{cap:"TINKERER'S TABLE",sub:K_SUB,lbl:'Tinkerers'},1.6)}
 function tinkerIsland(){FOCUS.k={mats:[],signs:[],lights:[]};
  const len=2.6;
  for(const [kind,x,ry] of[['code',-1.55,.38],['bots',1.55,-.38]]){const p=new THREE.Group();p.position.set(x,0,-1.0);p.rotation.y=ry;scene.add(p);
   desk(p,len,kind,false);if(kind==='bots')robot(p,.3,1.4,2.8,{eyes:0x40e0ff,scan:true});
   box(len,2.0,.05,dk,0,1.9,.0,p)}
- const sm=signMat(1700,460,{top:'DEPT. 3',main:"TINKERER'S TABLE",col:0xb48cff});const w=3.4*Math.min(TS,1.3);const sg=new THREE.Mesh(new THREE.PlaneGeometry(w,w*460/1700),sm);sg.position.set(0,4.2,-1.2);scene.add(sg);sg.userData.view='k';PICK.push(sg);FOCUS.k.signs.push(sm);
+ const sm=signMat(1700,460,{main:"TINKERER'S TABLE",col:0xb48cff});const w=3.4*Math.min(TS,1.3);const sg=new THREE.Mesh(new THREE.PlaneGeometry(w,w*460/1700),sm);sg.position.set(0,4.2,-1.2);scene.add(sg);sg.userData.view='k';PICK.push(sg);FOCUS.k.signs.push(sm);
  for(const s of[-1,1]){const c=new THREE.Mesh(new THREE.CylinderGeometry(.012,.012,RH+2-4.6),std(0x333,.4,.8));c.position.set(s*w*.42,(RH+2+4.6)/2-.3,-1.2);scene.add(c)}
  const L=new THREE.PointLight(0xb48cff,4,7,2);L.position.set(0,4.6,-.2);scene.add(L);FOCUS.k.lights.push(L);
  const mat=new THREE.Mesh(new THREE.CircleGeometry(3.2,40),std(0x1c1c1c,.95));mat.rotation.x=-Math.PI/2;mat.position.set(0,.005,-.6);scene.add(mat);
- V.k={p:[0,1.9,3.0],t:[0,1.4,-3],f:64,cap:"DEPT. 3 · TINKERER'S TABLE",sub:K_SUB,lbl:'Tinkerers'}}
+ V.k={p:[0,1.9,3.0],t:[0,1.4,-3],f:64,cap:"TINKERER'S TABLE",sub:K_SUB,lbl:'Tinkerers'}}
 
 // ---------- projector mode: a pulled-down screen, unlabeled doors, and a slide projector that shows one department at a time
 function wornTex(cw,ch,idle){return tex(wornCanvas(cw,ch,idle))}
@@ -507,7 +509,7 @@ function projRoom(){
   const px=26,py=26,pw=CW-52,ph=CH-90;g.save();g.globalAlpha=.93;g.beginPath();g.rect(px,py,pw,ph);g.clip();
   g.drawImage(wallC,0,0,1024,Math.round(1536*(1-2.4/RH)),px,py,pw,ph*.72);g.fillStyle='#7d776a';g.fillRect(px,py+ph*.72,pw,ph*.28);
   for(let y=py+ph*.72,row=0;y<py+ph;y+=22,row++)for(let x=px-(row%2)*22;x<px+pw;x+=44){g.fillStyle='#d9d2c0';g.fillRect(x+2,y+2,40,18)}
-  const sc=signCanvas(1600,Math.round(1600*.24),{top:'DEPT. '+d.n,main:d.name,col:d.col});const sw2=pw*.8,sh2=sw2*.24;g.drawImage(sc,px+(pw-sw2)/2,py+ph*.04,sw2,sh2);
+  const sc=signCanvas(1600,Math.round(1600*.24),{main:d.name,col:d.col});const sw2=pw*.8,sh2=sw2*.24;g.drawImage(sc,px+(pw-sw2)/2,py+ph*.04,sw2,sh2);
   const dn=Math.max(1,d.rooms.length),dh=ph*.6,dw=Math.min(dh*DW/DH,(pw-60)/dn-30),gap=(pw-dn*dw)/(dn+1),dy=py+ph-dh;const rects=[];
   d.rooms.forEach((r,i)=>{const dx=px+gap+i*(dw+gap);g.fillStyle='#24160c';g.fillRect(dx-10,dy-10,dw+20,dh+10);g.drawImage(doorTex(r,d.col)[0].image,dx,dy,dw,dh);rects.push([dx,dy,dw,dh])});
   // projector light falloff and a soft bright centre
@@ -751,7 +753,7 @@ function renderOpts(){optsEl.innerHTML='';for(const key of Object.keys(CHOICES))
  for(const [val,lbl] of CHOICES[key]){const b=document.createElement('button');b.type='button';b.textContent=lbl;b.setAttribute('aria-pressed',OPT[key]===val);b.addEventListener('click',()=>{if(OPT[key]===val)return;OPT[key]=val;rebuild()});row.append(b)}
  optsEl.append(row)}}
 function buildNav(){const pm=!!PROJ;document.body.classList.toggle('proj',pm);document.body.classList.toggle('player',!pm);
- const nav=document.getElementById('nav');nav.innerHTML=(pm?['k','lift']:ORDER.filter(k=>k!=='lobby')).map(k=>`<button type="button" data-k="${k}" data-tip="${({t:'Go to Dept. 1: Teacher Resources',s:'Go to Dept. 2: Student Resources',k:"Go to Dept. 3: Tinkerer's Table",lift:'Go to the elevator'})[k]||''}" aria-pressed="${k===cur}">${V[k].lbl}</button>`).join('')+(pm?'':'<button type="button" data-k="reset" data-tip="Back to the start view" aria-pressed="false" aria-label="Reset view">Reset</button>');
+ const nav=document.getElementById('nav');nav.innerHTML=(pm?['k','lift']:ORDER.filter(k=>k!=='lobby')).map(k=>`<button type="button" data-k="${k}" data-tip="${({t:'Go to the Teacher Resource Department',s:'Go to the Student Resource Department',k:"Go to the Tinkerer's Table",lift:'Go to the elevator'})[k]||''}" aria-pressed="${k===cur}">${V[k].lbl}</button>`).join('')+(pm?'':'<button type="button" data-k="reset" data-tip="Back to the start view" aria-pressed="false" aria-label="Reset view">Reset</button>');
  const sl=document.getElementById('slides');sl.innerHTML=pm?SLIDES.map(k=>{const d=DEPTS[k];return `<button type="button" class="slide" data-s="${k}" aria-pressed="false" aria-label="Slide ${d.n}: ${d.lbl}"><span class="win" style="--c:${hx(d.col)}"><b>${d.n}</b>${d.lbl.toUpperCase()}</span></button>`}).join(''):FILES.map((f,i)=>`<button type="button" class="slide file" data-tip="Projector slide: tap to play ${f.label.toLowerCase()} on the screen" data-f="${i}" aria-pressed="false" aria-label="Play ${f.label.toLowerCase()}"><span class="win" style="--c:${f.col}">${f.label}</span></button>`).join('');projUI();filesUI();navH()}
 function navH(){const n=document.getElementById('nav');document.body.style.setProperty('--navh',n.offsetHeight+'px')}
 function filesUI(){document.querySelectorAll('#slides .file').forEach(b=>{const on=!!PLAY&&PLAY.cur===+b.dataset.f;b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',(on?'Stop ':'Play ')+FILES[+b.dataset.f].label.toLowerCase())})}

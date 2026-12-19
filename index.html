@@ -288,15 +288,17 @@ function screenTex(code){const [c,g]=cv(256,192);g.fillStyle='#08100a';g.fillRec
 const scr=[screenTex(false),screenTex(true)].map(t=>new THREE.MeshStandardMaterial({map:t,emissiveMap:t,emissive:0xffffff,emissiveIntensity:1.3}));
 const box=(w,h,d,m,x,y,z,par)=>{const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);b.position.set(x,y,z);b.castShadow=true;b.receiveShadow=true;par.add(b);return b};
 const sparks=[];
-function robot(par,x,z,ry,o={}){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;par.add(g);
- const y0=o.sit?.32:1.0;box(.4,.18,.26,dk,0,y0,0,g);
- if(!o.sit)for(const s of[-1,1])box(.13,1.0,.16,rust,s*.13,.5,0,g);else for(const s of[-1,1])box(.13,.14,.9,rust,s*.13,.2,.35,g);
- const ch=new THREE.Group();ch.position.y=y0+.12;ch.rotation.x=o.slump?.45:0;g.add(ch);box(.52,.58,.32,rust,0,.3,0,ch);
- for(const s of[-1,1])if(o.noArm!==s){const sh=new THREE.Group();sh.position.set(s*.33,.5,0);ch.add(sh);box(.1,.7,.12,rust,0,-.35,0,sh);
-  if(o.work){sh.rotation.x=-1.15;if(s>0){box(.04,.04,.24,dk,0,-.72,.08,sh);const tip=new THREE.Mesh(new THREE.SphereGeometry(.028,8,6),glow(0xffb347,4));tip.position.set(0,-.72,.21);sh.add(tip)}else box(.08,.05,.14,std(0x9aa0a4,.4,.7),0,-.72,.05,sh);anim.push(t=>sh.rotation.x=-1.15+Math.sin(t*(s>0?3.1:2.2)+s)*.1)}
+// rounded stand-in for box(): a capsule squashed to the same size, so robots read less blocky
+const rbox=(w,h,d,m,x,y,z,par)=>{const r=Math.min(w,d)/2,L=Math.max(h-2*r,.001),b=new THREE.Mesh(new THREE.CapsuleGeometry(r,L,3,PHONE?8:12),m);b.scale.set(w/(2*r),h<2*r?h/(2*r):1,d/(2*r));b.position.set(x,y,z);b.castShadow=true;b.receiveShadow=true;par.add(b);return b};
+function robot(par,x,z,ry,o={}){const B=o.blocky?box:rbox;const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;par.add(g);
+ const y0=o.sit?.32:1.0;B(.4,.18,.26,dk,0,y0,0,g);
+ if(!o.sit)for(const s of[-1,1])B(.13,1.0,.16,rust,s*.13,.5,0,g);else for(const s of[-1,1])B(.13,.14,.9,rust,s*.13,.2,.35,g);
+ const ch=new THREE.Group();ch.position.y=y0+.12;ch.rotation.x=o.slump?.45:0;g.add(ch);B(.52,.58,.32,rust,0,.3,0,ch);
+ for(const s of[-1,1])if(o.noArm!==s){const sh=new THREE.Group();sh.position.set(s*.33,.5,0);ch.add(sh);B(.1,.7,.12,rust,0,-.35,0,sh);
+  if(o.work){sh.rotation.x=-1.15;if(s>0){B(.04,.04,.24,dk,0,-.72,.08,sh);const tip=new THREE.Mesh(new THREE.SphereGeometry(.028,8,6),glow(0xffb347,4));tip.position.set(0,-.72,.21);sh.add(tip)}else B(.08,.05,.14,std(0x9aa0a4,.4,.7),0,-.72,.05,sh);anim.push(t=>sh.rotation.x=-1.15+Math.sin(t*(s>0?3.1:2.2)+s)*.1)}
   if(o.carry)sh.rotation.x=-1.25}
- if(o.carry){const cr=box(.62,.3,.42,std(0x16a34a,.6),0,.47,.6,ch);for(let j=0;j<3;j++)box(.46,.012,.3,std(0x1f5a2c,.5),0,.63+j*.02,.6,ch);box(.3,.08,.2,dk,-.12,.68,.55,ch)}
- const neck=new THREE.Group();neck.position.y=.66;ch.add(neck);box(.34,.28,.3,rust,0,.14,0,neck);
+ if(o.carry){const cr=B(.62,.3,.42,std(0x16a34a,.6),0,.47,.6,ch);for(let j=0;j<3;j++)B(.46,.012,.3,std(0x1f5a2c,.5),0,.63+j*.02,.6,ch);B(.3,.08,.2,dk,-.12,.68,.55,ch)}
+ const neck=new THREE.Group();neck.position.y=.66;ch.add(neck);B(.34,.28,.3,rust,0,.14,0,neck);
  for(const s of[-1,1]){const e=new THREE.Mesh(new THREE.CircleGeometry(.04,12),o.eyes&&!(o.oneEye&&s>0)?glow(o.eyes,3):std(0x0a0a0a));e.position.set(s*.08,.17,.151);neck.add(e)}
  if(o.scan)anim.push(t=>neck.rotation.y=Math.sin(t*.6)*.7);return g}
 // ---------- tech workspace: code, robots, charts (no sub-tables)
@@ -317,6 +319,70 @@ const scrMat=t=>new THREE.MeshStandardMaterial({map:t,emissiveMap:t,emissive:0xf
 function screen(par,w,h,mat,x,y,z,ry=0,rx=0){const g=new THREE.Group();g.position.set(x,y,z);g.rotation.set(rx,ry,0);par.add(g);box(w+.06,h+.06,.05,dk,0,0,-.03,g);const s=new THREE.Mesh(new THREE.PlaneGeometry(w,h),mat);s.position.z=.001;g.add(s);FOCUS.k.mats.push(mat);return g}
 function chair(par,x,z,ry){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;par.add(g);const m=std(0x1d2329,.6,.2);
  box(.5,.08,.5,m,0,.5,0,g);box(.5,.6,.07,m,0,.85,.25,g);box(.06,.45,.06,steel,0,.25,0,g);for(const a of[0,1.26,2.51,3.77,5.03])box(.32,.04,.05,steel,Math.sin(a)*.16,.03,Math.cos(a)*.16,g).rotation.y=a}
+// ---------- Tinkerer's Table clutter: tools, wires, a robot taken apart, small bots doing repeat jobs
+function mess(g,len,kind){
+ const M=(geo,m,x,y,z,rx=0,ry=0,rz=0,par=g,sh=false)=>{const o=new THREE.Mesh(geo,m);o.position.set(x,y,z);o.rotation.set(rx,ry,rz);o.castShadow=sh;o.receiveShadow=true;par.add(o);return o};
+ const Y=.93,hm=[0xdc2626,0xf59e0b,0x2563eb,0x16a34a,0x111827],grey=std(0x9aa3ab,.35,.8),plas=c=>std(c,.45,.05),body=std(0xb8bec4,.35,.6),dark=std(0x30353a,.5,.5);
+ const screwdriver=(x,z,ry,c,par=g,y=Y+.018,up=false)=>{const s=new THREE.Group();s.position.set(x,y,z);s.rotation.set(up?0:Math.PI/2,ry,0);par.add(s);
+  M(new THREE.CapsuleGeometry(.017,.07,3,8),plas(c),0,0,0,0,0,0,s);M(new THREE.CylinderGeometry(.005,.005,.11,6),grey,0,.1,0,0,0,0,s);return s};
+ const wrench=(x,z,ry,par=g,y=Y+.006,rx=-Math.PI/2)=>{const w=new THREE.Group();w.position.set(x,y,z);w.rotation.set(rx,0,ry);par.add(w);
+  M(new THREE.BoxGeometry(.17,.022,.008),grey,0,0,0,0,0,0,w);for(const s of[-1,1])M(new THREE.TorusGeometry(.022,.008,5,10,4.6),grey,s*.095,0,0,0,0,s>0?2.3:-.8,w);return w};
+ const pliers=(x,z,ry)=>{const p=new THREE.Group();p.position.set(x,Y+.008,z);p.rotation.y=ry;g.add(p);for(const s of[-1,1]){M(new THREE.BoxGeometry(.012,.008,.09),grey,s*.008,0,-.05,0,s*.08,0,p);M(new THREE.CapsuleGeometry(.009,.07,3,6),plas(0xdc2626),s*.022,0,.05,Math.PI/2,0,s*.0,p).rotation.z=0;}return p};
+ const wire=(pts,c,r=.006,par=g)=>{const cv=new THREE.CatmullRomCurve3(pts.map(p=>new THREE.Vector3(...p)));return M(new THREE.TubeGeometry(cv,PHONE?16:28,r,5,false),plas(c),0,0,0,0,0,0,par)};
+ // loose screws and nuts (one instanced mesh)
+ {const n=PHONE?14:26,im=new THREE.InstancedMesh(new THREE.CylinderGeometry(.007,.007,.02,6),grey,n),d=new THREE.Object3D();
+  for(let i=0;i<n;i++){d.position.set((R()-.5)*(len-.4),Y+.006,.35+R()*.5);d.rotation.set(Math.PI/2,0,R()*6);d.updateMatrix();im.setMatrixAt(i,d.matrix)}g.add(im)}
+ // papers and sticky notes
+ const paper=std(0xf3efe2,.9,0),sticky=std(0xffe066,.9,0);
+ for(let i=0;i<(kind==='code'?6:3);i++)M(new THREE.PlaneGeometry(.21,.28),paper,(R()-.5)*(len-.6),Y+.002+i*.002,.55+R()*.25,-Math.PI/2,0,R()*1.2-.6);
+ // spaghetti of wires across the bench and down the back
+ for(let i=0;i<3;i++){const x0=(R()-.5)*(len-.6),x1=x0+(R()-.5)*1.2;wire([[x0,Y+.01,.15],[x0+(x1-x0)*.3,Y+.02,.45+R()*.2],[x0+(x1-x0)*.7,Y+.012,.3+R()*.4],[x1,Y+.01,.75]],[0xdc2626,0x2563eb,0xeab308,0x16a34a][i%4])}
+ wire([[-len/2+.3,Y,.1],[-len/2+.35,.6,.05],[-len/2+.5,.12,.2],[-len/2+.9,.02,.7]],0x111827,.01);
+ if(kind==='bots'){
+  // pegboard with hanging tools
+  const [pc,pg]=cv(256,128);pg.fillStyle='#b08452';pg.fillRect(0,0,256,128);pg.fillStyle='#5a3d1e';for(let y=8;y<128;y+=16)for(let x=8;x<256;x+=16){pg.beginPath();pg.arc(x,y,2.4,0,7);pg.fill()}
+  const pb=new THREE.Group();pb.position.set(-.05,1.55,.03);g.add(pb);M(new THREE.PlaneGeometry(1.5,.75),new THREE.MeshStandardMaterial({map:tex(pc),roughness:.9}),0,0,0,0,0,0,pb);
+  [-.6,-.5,-.4,-.3].forEach((x,i)=>screwdriver(x,.03,0,hm[i],pb,-.05,true).rotation.z=Math.PI);
+  wrench(-.1,.02,Math.PI/2,pb,.05,0);wrench(.02,.02,Math.PI/2,pb,.0,0);
+  {const h=new THREE.Group();h.position.set(.25,0,.03);pb.add(h);M(new THREE.CylinderGeometry(.013,.013,.3,8),std(0x8b5a2b,.7),0,0,0,0,0,0,h);M(new THREE.BoxGeometry(.12,.04,.04),dark,0,.15,0,0,0,0,h)}
+  {const sp=M(new THREE.TorusGeometry(.09,.025,8,18),plas(0xdc2626),.5,0,.03,0,0,0,pb);M(new THREE.TorusGeometry(.09,.025,8,18),plas(0x2563eb),.5,-.2,.03,0,0,0,pb)}
+  // a robot taken apart on the bench: torso open, head and arm off, wires out
+  const tr=new THREE.Group();tr.position.set(.3,Y,.5);tr.rotation.y=.3;g.add(tr);
+  const torso=M(new THREE.CapsuleGeometry(.13,.22,4,12),body,0,.13,0,0,0,Math.PI/2,tr,true);
+  M(new THREE.PlaneGeometry(.18,.13),std(0x1f5a2c,.5),0,.265,0,-Math.PI/2,0,0,tr);
+  M(new THREE.BoxGeometry(.2,.012,.16),body,.0,.21,-.17,-1.1,0,0,tr); // chest lid flipped open
+  for(let i=0;i<3;i++)wire([[(i-1)*.05,.27,0],[(i-1)*.06,.33,.07],[(i-1)*.1+.05,.27,.2],[(i-1)*.12+.08,.01,.26]],[0xdc2626,0xeab308,0x2563eb][i],.005,tr);
+  const head=new THREE.Group();head.position.set(-.38,.1,.12);head.rotation.set(0,.8,.25);tr.add(head);M(new THREE.SphereGeometry(.1,14,10),body,0,0,0,0,0,0,head,true).scale.set(1.2,.9,1);
+  M(new THREE.CircleGeometry(.025,12),glow(0x40e0ff,2),-.04,.01,.1,0,0,0,head);M(new THREE.CircleGeometry(.025,12),std(0x0a0a0a),.05,.01,.1,0,0,0,head);
+  M(new THREE.CapsuleGeometry(.035,.22,3,8),body,.42,.04,.16,0,.4,Math.PI/2,tr,true);
+  sparks.push({par:tr,p:new THREE.Vector3(.02,.27,.02)});
+  // small welding arm bolted to the back of the bench, dipping into the open chest again and again
+  const wa=new THREE.Group();wa.position.set(.3,Y,.12);g.add(wa);M(new THREE.CylinderGeometry(.07,.09,.05,14),dark,0,.025,0,0,0,0,wa);
+  const j1=new THREE.Group();j1.position.y=.05;wa.add(j1);M(new THREE.CapsuleGeometry(.03,.22,3,8),std(0xff9f1c,.45,.3),0,.14,0,0,0,0,j1);
+  const j2=new THREE.Group();j2.position.y=.28;j1.add(j2);M(new THREE.SphereGeometry(.04,10,8),dark,0,0,0,0,0,0,j2);M(new THREE.CapsuleGeometry(.025,.2,3,8),std(0xff9f1c,.45,.3),0,.12,0,0,0,0,j2);
+  const tipm=M(new THREE.SphereGeometry(.018,8,6),glow(0xbfe9ff,5),0,.25,0,0,0,0,j2);
+  anim.push(t=>{const c=(t*.9)%2.2,dip=c<.6?1:c<1.1?1-(c-.6)/.5:c>1.7?(c-1.7)/.5:0;j1.rotation.x=.5+dip*.25;j2.rotation.x=1.2+dip*.45;tipm.visible=c<.6});
+  // tools lying around
+  screwdriver(-.15,.78,.7,hm[0]);screwdriver(.75,.8,-1.2,hm[2]);wrench(.95,.62,.4);pliers(-.35,.7,1.1);
+  {const s=new THREE.Group();s.position.set(-len/2+1.0,Y,.2);g.add(s);M(new THREE.CylinderGeometry(.05,.06,.03,12),dark,0,.015,0,0,0,0,s);M(new THREE.TorusGeometry(.035,.006,5,12),grey,0,.08,0,.4,0,0,s);M(new THREE.CapsuleGeometry(.012,.14,3,6),plas(0x111827),.02,.11,0,0,0,.8,s)} // soldering iron stand
+  // floor: toolbox, cardboard box of parts, a robot leg, coiled cable
+  {const tb=new THREE.Group();tb.position.set(len/2-.35,0,1.05);tb.rotation.y=-.3;g.add(tb);M(new THREE.BoxGeometry(.5,.24,.26),plas(0xc81e1e),0,.12,0,0,0,0,tb,true);M(new THREE.TorusGeometry(.08,.012,5,12,Math.PI),grey,0,.24,0,0,0,0,tb)}
+  {const cb=new THREE.Group();cb.position.set(.15,0,1.15);cb.rotation.y=.5;g.add(cb);M(new THREE.BoxGeometry(.42,.3,.34),std(0xb98a52,.9),0,.15,0,0,0,0,cb,true);for(const s of[-1,1])M(new THREE.PlaneGeometry(.42,.15),std(0xa77a45,.9),0,.32,s*.22,s*.9,0,0,cb);M(new THREE.CapsuleGeometry(.035,.2,3,8),body,.06,.34,0,.5,0,1.1,cb)}
+  M(new THREE.CapsuleGeometry(.05,.34,3,10),body,-.6,.05,1.15,0,.9,Math.PI/2,g,true);
+  M(new THREE.TorusGeometry(.16,.014,5,24),plas(0x111827),-len/2+.45,.015,1.1,-Math.PI/2,0,0);M(new THREE.TorusGeometry(.12,.014,5,20),plas(0x111827),-len/2+.45,.04,1.1,-Math.PI/2,0,0);
+ }else{
+  // code bench: cans, a spare robot head with a blinking eye, and a tiny bot driving screws into a board, over and over
+  for(const [x,z] of[[-len/2+.4,.4],[len/2-.7,.35]])M(new THREE.CylinderGeometry(.033,.033,.12,12),plas(0xe63946),x,Y+.06,z);
+  const rh=new THREE.Group();rh.position.set(-len/2+.75,Y+.09,.4);rh.rotation.y=.5;g.add(rh);M(new THREE.SphereGeometry(.1,14,10),body,0,0,0,0,0,0,rh,true).scale.set(1.25,.9,1);
+  const eyeM=glow(0xffb347,3);for(const s of[-1,1])M(new THREE.CircleGeometry(.024,12),eyeM,s*.05,.01,.098,0,0,0,rh);anim.push(t=>eyeM.emissiveIntensity=(t%3)<.15?0:3);
+  const tb=new THREE.Group();tb.position.set(len/2-.3,Y,.5);tb.rotation.y=-.4;g.add(tb);M(new THREE.BoxGeometry(.3,.02,.22),std(0x1f5a2c,.5),0,.01,0,0,0,0,tb);
+  M(new THREE.CylinderGeometry(.06,.07,.06,14),dark,-.16,.03,-.08,0,0,0,tb);const col=new THREE.Group();col.position.set(-.16,.06,-.08);tb.add(col);M(new THREE.CapsuleGeometry(.02,.18,3,8),std(0x38bdf8,.4,.3),0,.11,0,0,0,0,col);
+  const boom=new THREE.Group();boom.position.y=.22;col.add(boom);M(new THREE.CapsuleGeometry(.016,.2,3,8),std(0x38bdf8,.4,.3),.1,0,0,0,0,Math.PI/2,boom);
+  const drv=new THREE.Group();drv.position.set(.2,0,0);boom.add(drv);M(new THREE.CylinderGeometry(.022,.022,.06,10),dark,0,-.03,0,0,0,0,drv);const bit=M(new THREE.CylinderGeometry(.005,.005,.08,6),grey,0,-.1,0,0,0,0,drv);
+  anim.push(t=>{const k=Math.floor(t/1.6),c=(t%1.6)/1.6;col.rotation.y=-.9+(k%3)*.45;drv.position.y=c<.3?-c/.3*.06:c<.7?-.06:-.06+(c-.7)/.3*.06;drv.rotation.y=c>.3&&c<.7?t*25:0});
+  screwdriver(.1,.8,2.2,hm[1]);wrench(-.6,.78,-.5);
+ }
+}
 function desk(par,len,kind,wall){
  const g=new THREE.Group();par.add(g);const top=std(0x3a3f44,.5,.4);
  box(len,.06,.9,top,0,.9,.45,g);for(const sx of[-len/2+.06,len/2-.06])box(.06,.9,.84,dk,sx,.45,.45,g);
@@ -353,11 +419,11 @@ const K_SUB='Code · Robots · Charts';
 function tinkerWall(th){FOCUS.k={mats:[],signs:[],lights:[]};
  const span=N>16?6.4:Math.min(FW-.4,6.4),len=(span-.6)/2;
  for(const [kind,t] of[['code',-(len/2+.3)],['bots',len/2+.3]]){const [x,z,ry]=wallPt(th,t,N>16?RC*(1-Math.cos(len/2/RC))+.05:.02);const p=new THREE.Group();p.position.set(x,0,z);p.rotation.y=ry;scene.add(p);
-  p.userData.tip=kind==='code'?'Code bench: screens of code and charts for new builds':'Robot bench: a robot solders a circuit board while the arm sorts parts';TIPS.push(p);desk(p,len,kind,true);if(kind==='bots')robot(p,-len/2+1.3+.33,1.08,Math.PI,{eyes:0x40e0ff,work:true})}
+  p.userData.tip=kind==='code'?'Code bench: screens of code and charts for new builds':'Robot bench: one robot solders a board while another is taken apart for repair';TIPS.push(p);desk(p,len,kind,true);mess(p,len,kind);if(kind==='bots')robot(p,-len/2+1.3+.33,1.08,Math.PI,{eyes:0x40e0ff,work:true}).scale.setScalar(.82)}
  // tape across the Tinkerer's Table: two posts with sagging strips, between the benches and the rover lane
  {const [tx,tz,tr]=wallPt(th,0,1.35);const tg=new THREE.Group();tg.position.set(tx,0,tz);tg.rotation.y=tr;scene.add(tg);const W=span+.4,pm=std(0xf59e0b,.6);
-  for(const sx of[-W/2,W/2]){box(.07,1.15,.07,pm,sx,.575,0,tg);box(.3,.05,.3,std(0x222222,.8),sx,.025,0,tg)}
-  for(const [y,tilt] of[[1.02,.03],[.62,-.025]]){const st=tapeStrip(tg,W+.1,0,y,0,tilt);st.userData.tip="Tinkerer's Table: under construction";TIPS.push(st)}}
+  for(const sx of[-W/2,W/2]){box(.07,.85,.07,pm,sx,.425,0,tg);box(.3,.05,.3,std(0x222222,.8),sx,.025,0,tg)}
+  for(const [y,tilt] of[[.76,.02],[.42,-.02]]){const st=tapeStrip(tg,W+.1,0,y,0,tilt);st.userData.tip="Tinkerer's Table: under construction";TIPS.push(st)}}
  // a delivery rover hauls a parts crate back and forth in front of the benches
  {const [rx,rz,rry]=wallPt(th,0,2.1);const lane=new THREE.Group();lane.position.set(rx,0,rz);lane.rotation.y=rry;scene.add(lane);const rv=new THREE.Group();lane.add(rv);rv.userData.tip='Delivery rover: hauls a crate of parts';TIPS.push(rv);
   box(.56,.14,.4,std(0x2563eb,.5,.3),0,.13,0,rv);box(.5,.24,.36,std(0xf59e0b,.6),0,.33,0,rv);for(let j=0;j<2;j++)box(.36,.012,.26,std(0x1f5a2c,.5),0,.46+j*.02,0,rv);

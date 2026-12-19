@@ -184,8 +184,8 @@ function doorTex(name,hex){
 const SLIDES=['s','t'];
 // files in the projector's carousel, in tray order. Sample content for now: swap in real files/links later (kind: video or slides)
 const FILES=[
- {label:'WELCOME',kind:'video',col:'#7fe6ff',title:'WELCOME TO ROBOTZ4GOOD',sub:'Write. Play. Build. Share.'},
- {label:'HOW IT WORKS',kind:'slides',col:'#ffd27a',pages:[['1','Pick a department'],['2','Open a door'],['3','Write. Play. Build. Share.']]},
+ {label:'WELCOME',kind:'carousel',col:'#7fe6ff',imgs:[1,2,3,4,5,6,7].map(i=>`slides/w${i}.jpg`),dur:4.6},
+ {label:'HOW IT WORKS',kind:'carousel',col:'#ffd27a',imgs:[1,2,3,4].map(i=>`slides/h${i}.jpg`),dur:4.2,caps:['1  Pick a department','2  Open a door','3  Play, take notes, learn','4  Write. Play. Build. Share.']},
  {label:'SAMPLE CLIP',kind:'video',col:'#d9c2ff',title:'SAMPLE CLIP',sub:'Your video plays here'},
 ];
 // doors that open a real page (new tab). Add more here: 'DOOR NAME':'https://...'
@@ -279,7 +279,7 @@ function dept(d,th){const n=d.rooms.length;let top=0;
  d.rooms.forEach((r,i)=>{top=office(d,r,th,(i-(n-1)/2)*SP)});
  const sw=Math.min(n*SP,(N>16?A*RC-.35:FW-.3)),shh=Math.min(1.1*TS,RH-.9-(top+.3));
  const sag=N>16?RC*(1-Math.cos(Math.min(1.5,sw/2/RC)))+.08:.08;const [x,z,ry]=wallPt(th,0,sag);const sm=signMat(2048,Math.round(2048*shh/sw),{top:'DEPT. '+d.n,main:d.name,col:d.col});
- hangSign(scene,th,sw,shh,top+.3,sm,d.view);FOCUS[d.view].signs.push(sm);
+ hangSign(scene,th,sw,shh,top+.3,sm,d.view);FOCUS[d.view].signs.push(sm);window.SIGN_Y=top+.3;window.SIGN_H=shh;window.SIGN_W=sw;
  // floor band in the department colour
  const [bx,bz]=wallPt(th,0,1.3);const band=new THREE.Mesh(new THREE.PlaneGeometry(n*SP,.45),new THREE.MeshStandardMaterial({color:d.col,roughness:.85,transparent:true,opacity:.5}));band.rotation.x=-Math.PI/2;band.rotation.z=ry;band.position.set(bx,.006,bz);scene.add(band);
  V[d.view]=camFor(th,d,2.6+(DH-2.6)*1.1+(TS-1)*.6);V[d.view].p[1]+=(DH-2.6)*.6}
@@ -423,6 +423,19 @@ function desk(par,len,kind,wall){
 function messAround(par,x0,x1,z0,z1,n){if(OPT.clean)return;for(let i=0;i<n;i++){const x=x0+R()*(x1-x0),z=z0+R()*(z1-z0);const k=Math.floor(R()*3);
  if(k===0)box(.4,.35,.4,beige,x,.175,z,par).rotation.y=R()*6;else if(k===1)box(.55,.4,.4,std(0x6e5232,.9),x,.2,z,par).rotation.y=R()*6;else box(.34,.02,.28,std(0x1f5a2c,.5),x,.01,z,par).rotation.y=R()*6}}
 const K_SUB='Code · Robots · Charts';
+// tall metal shelving over the benches, up to the sign, so no bare brick shows above the screens (Matt)
+function shelves(th,SH,span,yTop){const [x,z,ry]=wallPt(th,SH,.2);const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;scene.add(g);
+ const met=std(0x30343a,.45,.7),board=std(0x6b5a44,.8),W=span+.3,D=.36;
+ for(const sx of[-W/2,0,W/2])box(.05,yTop,.05,met,sx,yTop/2,0,g);
+ const ys=[2.86,Math.max(3.2,yTop-.32)].filter(y=>y<yTop-.12);
+ const cols=[0xef4444,0x2563eb,0xf59e0b,0x16a34a,0x9333ea,0xe5e7eb];
+ for(const y of ys){box(W,.04,D,board,0,y,0,g);box(W,.06,.02,met,0,y+.01,D/2,g);
+  let px=-W/2+.12;while(px<W/2-.2){const k=Math.floor(R()*5),h=Math.min(.26,yTop-y-.1);
+   if(k<2){const w=.26+R()*.12;box(w,h*.8,.28,std(cols[Math.floor(R()*cols.length)],.6),px+w/2,y+.02+h*.4,0,g);box(w*.6,.05,.01,std(0xffffff,.5),px+w/2,y+h*.55,.145,g);px+=w+.05}
+   else if(k===2){const w=.34;box(w,h*.85,.3,std(0xb08850,.9),px+w/2,y+.02+h*.42,0,g);px+=w+.05}
+   else if(k===3){const r=Math.min(.12,h/2-.01);const sp=new THREE.Mesh(new THREE.CylinderGeometry(r,r,.12,14),std([0xef4444,0x16a34a,0x2563eb][Math.floor(R()*3)],.5));sp.rotation.x=Math.PI/2;sp.position.set(px+r,y+.02+r,0);g.add(sp);px+=2*r+.06}
+   else{const r=Math.min(.11,h/2-.01);const hd=new THREE.Mesh(new THREE.SphereGeometry(r,16,12),std(0xcfd6de,.35,.6));hd.position.set(px+r,y+.02+r,0);g.add(hd);const e=new THREE.Mesh(new THREE.CircleGeometry(r*.22,10),glow(0x40e0ff,2));e.position.set(px+r,y+.02+r,r*.98);g.add(e);px+=2*r+.08}}}
+ g.userData.tip="Parts shelves: bins, spare robot heads and wire";TIPS.push(g)}
 function tinkerWall(th){FOCUS.k={mats:[],signs:[],lights:[]};
  const SH=N>16?0:.6,span=N>16?6.4:Math.min(FW-1.6,5.2),len=(span-.6)/2; // Matt: keep everything clear of the front-wall doors (shifted toward the back)
  for(const [kind,t] of[['code',SH-(len/2+.3)],['bots',SH+len/2+.3]]){const [x,z,ry]=wallPt(th,t,N>16?RC*(1-Math.cos(len/2/RC))+.05:.02);const p=new THREE.Group();p.position.set(x,0,z);p.rotation.y=ry;scene.add(p);
@@ -437,7 +450,8 @@ function tinkerWall(th){FOCUS.k={mats:[],signs:[],lights:[]};
   const eye=new THREE.Mesh(new THREE.CircleGeometry(.035,12),glow(0x40e0ff,3));eye.position.set(.285,.15,0);eye.rotation.y=Math.PI/2;rv.add(eye);
   for(const sx of[-.2,.2])for(const sz of[-.22,.22]){const w=new THREE.Mesh(new THREE.CylinderGeometry(.07,.07,.05,14),dk);w.rotation.x=Math.PI/2;w.position.set(sx,.07,sz);rv.add(w)}
   const run=span/2-.6;anim.push(t=>{const c=(t*.18)%2,u=c<1?c:2-c,e=u*u*(3-2*u);rv.position.x=-run+2*run*e;rv.rotation.y=c<1?0:Math.PI});rv.position.x=-run*.2}
- const tw2=Math.min(span,3.6*TS);const [x,z,ry]=wallPt(th,0,N>16?RC*(1-Math.cos(tw2/2/RC))+.08:.08);const sm=signMat(1700,460,{top:'DEPT. 3',main:"TINKERER'S TABLE",col:0xb48cff});hangSign(scene,th,tw2,tw2*460/1700,3.25,sm,'k');FOCUS.k.signs.push(sm);
+ const tw2=Math.min(span,3.6*TS);const [x,z,ry]=wallPt(th,0,N>16?RC*(1-Math.cos(tw2/2/RC))+.08:.08);const sY=window.SIGN_Y??3.25,sH=window.SIGN_H??tw2*460/1700,sW=Math.min(tw2,window.SIGN_W??tw2);const sm=signMat(2048,Math.round(2048*sH/sW),{top:'DEPT. 3',main:"TINKERER'S TABLE",col:0xb48cff});hangSign(scene,th,sW,sH,sY,sm,'k');FOCUS.k.signs.push(sm); // same height and size as the other dept signs (Matt)
+ shelves(th,SH,span,sY+.1);
  const [lx,lz]=wallPt(th,0,1.5);const L=new THREE.PointLight(0xb48cff,4,7,2);L.position.set(lx,4.4,lz);scene.add(L);FOCUS.k.lights.push(L);
  const mat=new THREE.Mesh(new THREE.PlaneGeometry(span,2.6),std(0x1c1c1c,.95));const [mx,mz]=wallPt(th,SH,1.3);mat.rotation.x=-Math.PI/2;mat.rotation.z=ry;mat.position.set(mx,.005,mz);scene.add(mat);
  V.k=camFor(th,{cap:"DEPT. 3 · TINKERER'S TABLE",sub:K_SUB,lbl:'Tinkerers'},1.6)}
@@ -514,7 +528,14 @@ function player(){
  const {x:cx}=C;V.play={p:[0,2.2,AP-1.2],t:[cx,yTop-fh*.62,-AP],f:72,cap:'NOW PLAYING',sub:'',lbl:'Screen'};
  function draw(f,t){const g=cg;g.fillStyle='#0d0f14';g.fillRect(0,0,CW,CH);g.textAlign='center';g.textBaseline='middle';const F=(w,px)=>`${w} ${px}px "DejaVu Sans",Inter,sans-serif`;
   const fit=(txt,w,px,max)=>{g.font=F(800,px);while(g.measureText(txt).width>max&&px>12){px-=2;g.font=F(800,px)}return px};
-  if(f.kind==='slides'){const n=f.pages.length,i=Math.floor(t/2.6)%n,[num,txt]=f.pages[i],u=(t%2.6)/2.6;
+  if(f.kind==='carousel'){const n=f.imgs.length,D=f.dur,i=Math.floor(t/D)%n,u=(t%D)/D,b=Math.max(0,Math.min(1,u*D/.5,(1-u)*D/.45));
+   if(!f._im)f._im=f.imgs.map(src=>{const im=new Image();im.src=src;return im});const im=f._im[i];g.fillStyle='#000';g.fillRect(0,0,CW,CH);g.globalAlpha=b;
+   if(im.complete&&im.naturalWidth){const z=1+.035*u,dx=Math.sin(t*9)*1.2,dy=Math.cos(t*7)*.8;g.drawImage(im,CW/2-CW*z/2+dx,CH/2-CH*z/2+dy,CW*z,CH*z)}
+   else{g.fillStyle=f.col;g.font=F(800,48);g.fillText('Loading slide...',CW/2,CH/2)}
+   if(f.caps){const c=f.caps[i];g.font=F(800,40);const w=g.measureText(c).width+60;g.fillStyle='rgba(10,20,60,.85)';g.fillRect(CW/2-w/2,CH-92,w,64);g.strokeStyle='#fff';g.lineWidth=4;g.strokeRect(CW/2-w/2,CH-92,w,64);g.fillStyle='#fff';g.fillText(c,CW/2,CH-59)}
+   const vg=g.createRadialGradient(CW/2,CH/2,CH*.45,CW/2,CH/2,CW*.62);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.45)');g.fillStyle=vg;g.fillRect(0,0,CW,CH);
+   g.globalAlpha=1;f._b=b;f._i=i}
+  else if(f.kind==='slides'){const n=f.pages.length,i=Math.floor(t/2.6)%n,[num,txt]=f.pages[i],u=(t%2.6)/2.6;
    g.fillStyle=f.col;g.fillRect(0,0,CW,CH);g.fillStyle='rgba(255,255,255,.35)';g.fillRect(0,0,CW,CH*.08);
    g.globalAlpha=Math.min(1,u*6,(1-u)*8);g.fillStyle='#111';g.font=F(800,200);g.fillText(num,CW/2,CH*.36);fit(txt,CW,72,CW*.86);g.fillText(txt,CW/2,CH*.68);g.globalAlpha=1;
    for(let k=0;k<n;k++){g.beginPath();g.arc(CW/2+(k-(n-1)/2)*40,CH*.9,10,0,7);g.fillStyle=k===i?'#111':'rgba(0,0,0,.25)';g.fill()}}
@@ -524,16 +545,18 @@ function player(){
    const L=8,u=(t%L)/L;g.fillStyle='rgba(255,255,255,.25)';g.fillRect(80,CH*.86,CW-160,10);g.fillStyle=f.col;g.fillRect(80,CH*.86,(CW-160)*u,10);
    g.beginPath();g.moveTo(44,CH*.86-12);g.lineTo(66,CH*.86+5);g.lineTo(44,CH*.86+22);g.fillStyle='#fff';g.fill()}
   ct.needsUpdate=true}
- let st='idle',t0=0,file=null,last=-1;
+ let st='idle',t0=0,file=null,last=-1,slideI=-1;
  PLAY={cur:null,
-  start(i,now){const f=FILES[i];if(!f)return;this.cur=i;file=f;st='eject';t0=now;PJ.eject(i,f.col);target=.015;filesUI()},
+  start(i,now){const f=FILES[i];if(!f)return;this.cur=i;file=f;slideI=-1;if(f.imgs&&!f._im)f._im=f.imgs.map(src=>{const im=new Image();im.src=src;return im});st='eject';t0=now;PJ.eject(i,f.col);target=.015;filesUI()},
   stop(silent){this.cur=null;file=null;st='idle';target=.015;beam.visible=false;beamM.opacity=0;sm.emissiveIntensity=0;sm.map=null;sm.emissiveMap=null;sm.needsUpdate=true;PJ.glass.emissiveIntensity=.25;PJ.eject(-1);if(!silent)filesUI()},
   snap(i){this.start(i,0);st='play';t0=-2;rv=target=1;scr.scale.y=1;this.on();draw(file,3.2)},
   on(){sm.map=ct;sm.emissiveMap=ct;sm.emissiveIntensity=.55;sm.color.set(0xffffff);sm.needsUpdate=true;PJ.glass.emissiveIntensity=2.4;beam.visible=true;beamM.opacity=.05},
   tick(now){rv+=(target-rv)*.06;scr.scale.y=Math.max(.015,rv);PJ.tick(now);
    if(st==='eject'&&now-t0>1.3){st='drop';target=1;this.on();draw(file,0);if(cur!=='play')go('play')}
    if(st==='drop'&&rv>.97){st='play';t0=now}
-   if(st==='play'&&now-last>.07){last=now;draw(file,now-t0)}
+   if(st==='play'&&now-last>.07){last=now;draw(file,now-t0);
+    if(file.kind==='carousel'){const b=file._b??1;sm.emissiveIntensity=.55*b;beamM.opacity=.05*b;PJ.glass.emissiveIntensity=.4+2*b;
+     if(file._i!==slideI){if(slideI>=0)PJ.eject(this.cur,file.col);slideI=file._i}}}
    if(beam.visible){PJ.lensObj.getWorldPosition(P0);const L=P0.distanceTo(C);beam.position.copy(P0);beam.scale.set(fw/2*Math.SQRT2*.98,fh*rv/2*Math.SQRT2*.98,L);C.y=yTop-fh*rv/2;beam.lookAt(C)}}};
 }
 // ---------- layouts

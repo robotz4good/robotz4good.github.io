@@ -10,7 +10,7 @@
  window.__r4gBuild=function(){try{var pub=function(v){return String(v).toLowerCase()==='true'},ok=function(u){return /^https:\/\/\S+$/.test(u||'')},L={};
   if(__R4G.R&&__R4G.R.length){var D=[{n:'Term 1',f:[]},{n:'Term 2',f:[]},{n:'Term 3',f:[]},{n:'Projects',f:[]}];__R4G.R.forEach(function(x){if(!pub(x[5]))return;var u=ok(x[3])?x[3]:x[2];if(!x[1]||!ok(u))return;var i=['Term 1','Term 2','Term 3'].indexOf(x[0]);if(i<0)i=0;D[i].f.push([x[1],u])});
    (__R4G.P||[]).forEach(function(x){if(x[0]&&pub(x[2]))D[3].f.push([x[0],ok(x[1])?x[1]:''])});L.drawers=D}
-  if(__R4G.G&&__R4G.G.length){L.games=__R4G.G.filter(function(x){return x[0]&&x[1]&&String(x[4]).toLowerCase()!=='false'}).map(function(x){return [x[0],x[1],ok(x[2])?x[2]:'']})}
+  if(__R4G.G&&__R4G.G.length){L.games=__R4G.G.filter(function(x){return x[0]&&x[1]&&String(x[4]).toLowerCase()!=='false'}).map(function(x){var n=String(x[1]),u=String(x[2]||'');var R={'Grand Theft Throne':'Seize the Throne','Choose Your Own Afterlife':'The Road West'};if(R[n])n=R[n];u=u.replace('grand-theft-throne','seize-the-throne').replace('choose-your-own-afterlife','the-road-west');if(/isis-quest|osiris-myth-part-1/.test(u))u='';return [x[0],n,ok(u)?u:'']})} /* old sheet names/links mapped to the renamed public games */
   if(L.drawers||L.games){L.liveAt='robotz4good234control';window.__LIVE=L}}catch(e){}};
 })();</script><script>window.__r4gBuild&&window.__r4gBuild()</script>
 <script>/* links leave the page through a real <a> the viewer taps: Safari blocks window.open from inside the Claude viewer */

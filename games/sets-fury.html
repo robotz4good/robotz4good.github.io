@@ -218,27 +218,27 @@ function meter(x,y,w,v,col="#7dffb0"){rr(x,y,w,16,8,"rgba(20,14,40,.6)");rr(x+3,
 const QS=[
  /* ---- CHAPTER 1: SET'S FURY ---- */
  {q:"Where was Set when he came upon the box that Isis had hidden?",o:["Hunting in the desert by moonlight","Sailing on the Nile at sunrise","Feasting in his palace at noon","Searching the swamps by bright torchlight"],
-  why:"Set was hunting in the desert by moonlight one night when he came upon the box.",p:"It came to pass that Set was hunting in the desert by moonlight one night when he accidentally came upon the box that Isis had hidden."},
+  why:"Set was hunting in the desert by moonlight one night when he came upon the box.",p:"Look back at the reading and your notes."},
  {q:"How did Set find the box?",o:["He came upon it by accident","Nephthys told him where it was","A scorpion led him right to it","He secretly followed Isis there"],
-  why:"Set came upon the box accidentally. He wasn't even looking for it.",p:"Set was hunting in the desert by moonlight one night when he accidentally came upon the box that Isis had hidden. He recognized it instantly and opened it at once."},
+  why:"Set came upon the box accidentally. He wasn't even looking for it.",p:"Look back at the reading and your notes."},
  {q:"Into how many pieces did Set tear the body of Osiris?",o:["Fourteen","Seventy-two","Seven","Forty"],
-  why:"In a mad fury, Set tore the body of Osiris into fourteen pieces.",p:"As he gazed upon the corpse of his rival, Set's heart filled with implacable hatred and rage. In a mad fury, the evil god tore the corpse of Osiris into fourteen pieces."},
+  why:"In a mad fury, Set tore the body of Osiris into fourteen pieces.",p:"Look back at the reading and your notes."},
  {q:"What did Set do with the pieces?",o:["Scattered them across Egypt","Threw them into the sea","Buried them beneath his palace","Hid them all in a single tomb"],
-  why:"Set traveled throughout Egypt, scattering the pieces wherever his whim led him.",p:"Then Set traveled throughout the kingdom of Egypt, scattering the pieces of Osiris wherever his whim led him."},
+  why:"Set traveled throughout Egypt, scattering the pieces wherever his whim led him.",p:"Look back at the reading and your notes."},
  /* ---- CHAPTER 2: THE SEARCH ---- */
  {q:"Nephthys was married to Set. Why did she join the search?",o:["She was always loyal to Isis","Set ordered her to spy on them","Thoth commanded her to go along","She wanted to rule Egypt herself"],
-  why:"Although Nephthys was married to Set, she was always loyal to her sister Isis.",p:"Her sister Nephthys, although married to Set, was always loyal to Isis. Therefore, Nephthys accompanied Isis and Horus on the search for Osiris."},
+  why:"Although Nephthys was married to Set, she was always loyal to her sister Isis.",p:"Look back at the reading and your notes."},
  {q:"How did Isis, Nephthys, and Horus travel during the search?",o:["In a papyrus boat on the Nile","On camels across the desert","In Re's sun boat across the sky","On foot along the Red Sea coast"],
-  why:"They sailed up and down the Nile in a papyrus boat and wandered throughout the country.",p:"They sailed up and down the Nile in a papyrus boat, and wandered throughout the country until they had located the various fragments of Osiris' body."},
+  why:"They sailed up and down the Nile in a papyrus boat and wandered throughout the country.",p:"Look back at the reading and your notes."},
  {q:"What did Isis do at each place where she found a piece?",o:["Buried a figurine and built a tomb over it","Planted a tamarisk tree to mark the spot","Carved the name of Osiris into the nearest rock","Left a scorpion-helper behind to guard it"],
-  why:"Wherever Isis found a piece, she buried a small figurine of Osiris at that spot and placed a tomb over it.",p:"Wherever they found a piece, Isis collected it. Then she buried a small figurine of Osiris at that spot and placed a tomb over it."},
+  why:"Wherever Isis found a piece, she buried a small figurine of Osiris at that spot and placed a tomb over it.",p:"Look back at the reading and your notes."},
  {q:"Why did Isis build a tomb at every one of those places?",o:["To mislead Set and buy time","To honor each town's own god","To mark the way back home","To scare the desert animals"],
-  why:"She hoped the tombs would mislead Set and give them the time they needed to find and heal Osiris.",p:"She hoped that this device would mislead Set and give them the time they needed to find and heal Osiris."},
+  why:"She hoped the tombs would mislead Set and give them the time they needed to find and heal Osiris.",p:"Look back at the reading and your notes."},
  /* ---- CHAPTER 3: ABYDOS ---- */
  {q:"Where did Isis find the head of Osiris, the very last piece?",o:["Abydos","Byblos","Memphis","Chemmis"],
-  why:"When Isis found Osiris' head at Abydos, she had all fourteen pieces.",p:"When Isis found Osiris' head at Abydos, she possessed all fourteen pieces of his body."},
+  why:"When Isis found Osiris' head at Abydos, she had all fourteen pieces.",p:"Look back at the reading and your notes."},
  {q:"Why did the goddesses sprinkle spices on the linen cloth?",o:["To keep Osiris's body from decaying","To keep Set's jackals far away","To make the linen cloth shine like gold","To show which god the body was"],
-  why:"They smeared the linen with sweet-smelling ointments and sprinkled it with spices that would preserve Osiris' body from decay.",p:"Then, they prepared a long piece of linen cloth by smearing sweet-smelling ointments upon it and sprinkling it with spices that would preserve Osiris' body from decay. Finally, they wrapped Osiris' body in the treated linen cloth and buried it."}
+  why:"They smeared the linen with sweet-smelling ointments and sprinkled it with spices that would preserve Osiris' body from decay.",p:"Look back at the reading and your notes."}
 ];
 const SLOTS=(()=>{for(;;){const c=[0,0,0,0],s=[];let ok=true;for(let i=0;i<QS.length;i++){const opts=[0,1,2,3].filter(k=>k!==s[i-1]&&c[k]<4);if(!opts.length){ok=false;break}const k=pick(opts);c[k]++;s.push(k)}if(ok)return s}})();
 function arrange(i){const q=QS[i],rest=shuffle(q.o.slice(1));rest.splice(SLOTS[i],0,q.o[0]);return rest}
@@ -615,9 +615,9 @@ const GAMES=[G1,G2,G3];
 const FORM_LINK="https://docs.google.com/forms/d/e/1FAIpQLSexHrH2colKDQdeSKhlKxDuWnrc7EL_wPRi-4P93F2vnVcg0g/viewform?usp=pp_url&entry.718226309=LAST&entry.168965934=FIRST&entry.572898618=SECTION&entry.2004249970=999&entry.1841713249=RESULT";
 const WHO={last:"",first:"",sec:""};let T0=0;
 const INTRO=[
- {h:"SET'S FURY",p:"One moonlit night, Set goes hunting in the desert, and he finds something he was never supposed to find. Then his creatures come after Isis and Horus. Time for your first battle!"},
- {h:"THE SEARCH",p:"Isis gets help from someone surprising. Then the party sails the Nile across Egypt, battling Set's creatures and collecting the scattered pieces."},
- {h:"ABYDOS",p:"The last piece is somewhere in a strange, dark place. Find it, then help Isis and Nephthys make Osiris ready for burial."}];
+ {h:"SET'S FURY",p:"Look back at the reading and your notes."},
+ {h:"THE SEARCH",p:"Look back at the reading and your notes."},
+ {h:"ABYDOS",p:"Look back at the reading and your notes."}];
 const ACT=[[0,4],[4,8],[8,10]],NQ=[4,4,2];
 function signIn(msg){PAUSE=true;$("ov").innerHTML=`<div class="card"><h1>SET'S FURY</h1><h2>THE OSIRIS MYTH · SET'S FURY AND THE DISMEMBERMENT OF OSIRIS · 10 QUESTIONS</h2>${msg?`<p style="color:#c03a2a;font-weight:700">${msg}</p>`:"<p>Sign in: LAST name first, then FIRST name. Then choose your section.</p>"}
   <div class="form"><label for="last">LAST NAME</label><label for="first">FIRST NAME</label><input id="last" value="${esc(WHO.last)}" autocomplete="off"><input id="first" value="${esc(WHO.first)}" autocomplete="off">

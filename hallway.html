@@ -90,7 +90,7 @@ html,body{overscroll-behavior:none;-webkit-text-size-adjust:100%}input{font-size
 </style></head>
 <body>
 
-<div id="hstart"><div id="avp" role="dialog" aria-modal="true" aria-labelledby="avt"><div class="avc"><h2 id="avt">🎒 Hallway Backpack Buddies · Make your avatar <small class="hver">version: Dec 5 · sebold unlock</small></h2><div class="avwrap"><div class="avprev"><canvas id="avcv" width="300" height="400"></canvas><small>Drag to spin</small><div class="avbtns"><button id="avrand" type="button">Surprise me</button><button id="avwalk" type="button" class="primary">🚪 Walk into the hallway</button></div><p class="avnote">Saved in this browser automatically.</p><div class="avcode" hidden><button id="avcopy" type="button"></button><input id="avcodein" type="text" aria-hidden="true" tabindex="-1"><button id="avload" type="button"></button><small id="avcodem"></small></div><a id="hroom" class="hlink" href="https://robotz4good.github.io/room.html" target="_blank" rel="noopener">↩ Room 234</a></div><div class="avctl" id="avctl"></div></div><div class="hfoot"><button id="avgo" type="button">🚪 Walk into the hallway</button></div></div></div></div>
+<div id="hstart"><div id="avp" role="dialog" aria-modal="true" aria-labelledby="avt"><div class="avc"><h2 id="avt">🎒 Hallway Backpack Buddies · Make your avatar <small class="hver">version: Dec 5 · teacher unlock</small></h2><div class="avwrap"><div class="avprev"><canvas id="avcv" width="300" height="400"></canvas><small>Drag to spin</small><div class="avbtns"><button id="avrand" type="button">Surprise me</button><button id="avwalk" type="button" class="primary">🚪 Walk into the hallway</button></div><p class="avnote">Saved in this browser automatically.</p><div class="avcode" hidden><button id="avcopy" type="button"></button><input id="avcodein" type="text" aria-hidden="true" tabindex="-1"><button id="avload" type="button"></button><small id="avcodem"></small></div><a id="hroom" class="hlink" href="https://robotz4good.github.io/room.html" target="_blank" rel="noopener">↩ Room 234</a></div><div class="avctl" id="avctl"></div></div><div class="hfoot"><button id="avgo" type="button">🚪 Walk into the hallway</button></div></div></div></div>
 <div id="hback" hidden><div class="hcard"><h1>↩ Back to Room 234</h1><p>Room 234 is still open in your other tab. Close this tab to go back.</p><div class="hrow"><button type="button" id="hstay">Stay in the hallway</button></div></div></div>
 <style>
 #hstart{position:fixed;inset:0;z-index:50;font:16px/1.4 Inter,system-ui,sans-serif}#hstart[hidden],#hback[hidden]{display:none}
@@ -157,7 +157,7 @@ html,body{overscroll-behavior:none;-webkit-text-size-adjust:100%}input{font-size
 </style>
 <script>
 window.__STANDALONE=true;
-// avatars look about 60% of the way to Mr. Sebold's flat paper cut-out: flatter body, flatter colour, a dark cut-out edge
+// avatars look about 60% of the way to Mr. S's flat paper cut-out: flatter body, flatter colour, a dark cut-out edge
 window.__cutout=function(g){if(!g||g.userData.cutout)return g;g.userData.cutout=true;g.scale.z*=0.5;
  const OL=new THREE.MeshBasicMaterial({color:0x1c1a1a,side:THREE.BackSide});OL.onBeforeCompile=sh=>{sh.vertexShader=sh.vertexShader.replace('#include <begin_vertex>','vec3 transformed = position + normal * 0.04;')};
  const meshes=[];g.traverse(o=>{if(o.isMesh&&!o.userData.isOutline)meshes.push(o)});
@@ -302,7 +302,7 @@ window.__cutout=function(g){if(!g||g.userData.cutout)return g;g.userData.cutout=
   inp.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter')$('avload').click()});
   $('avrand').onclick=()=>{AV.random();changed()};
   $('avwalk').onclick=()=>{changed();open=false;const cfg=cfgOut();if(cur){try{cur.g.userData.dispose()}catch(_){}}if(R){try{R.dispose();R.forceContextLoss()}catch(_){}}R=null;
-   window.__hallAvatar=true;window.__hallSebold=false;window.__avCfg=cfg;try{localStorage.setItem('room234-avatar',JSON.stringify(cfg))}catch(_){}
+   window.__hallAvatar=true;window.__hallTeach=false;window.__avCfg=cfg;try{localStorage.setItem('room234-avatar',JSON.stringify(cfg))}catch(_){}
    $('hstart').hidden=true;const sc=document.createElement('script');sc.textContent=$('hallmain').textContent;document.body.appendChild(sc)};
   $('avgo').onclick=()=>$('avwalk').click();
   $('hstay').onclick=()=>{$('hback').hidden=true};
@@ -556,7 +556,7 @@ function rideMove(f,spd,dt){if(RPOPEN||CRASH||HIDE)return;if(!RIDE){moveBy(-Math
  if(RIDE==='skates'){RV.x+=(Math.random()-0.5)*dt*9;RV.z+=(Math.random()-0.5)*dt*9}
  const ox=pos.x,oz=pos.z;moveBy(RV.x*dt,RV.z*dt);const moved=Math.hypot(pos.x-ox,pos.z-oz),want=RV.length()*dt;RDIST+=moved*(RV.x*fx+RV.z*fz<0?-1:1);const lost=(want-moved)/Math.max(dt,1e-4),lim=RIDE==='bigwheel'?5:4.2;if(want>0.02&&lost>=lim&&RV.length()>=5){crashStart(Math.max(RV.length(),9));return}if(want>0.05&&moved<want*0.4){RV.multiplyScalar(-0.35);if(RIDE==='skates')RAV+=(Math.random()-0.5)*4}}
 function ridePose(t,ay){if(!RIDER||CRASH)return;ridePose0(t,ay);const dr=(pad.dl||keys.q?1:0)-(pad.dr||keys.e?1:0);RIDER.W.rotation.z+=dr*0.22;
- // Mr. Sebold rides facing forward (turned around, so forward/back swings are mirrored), legs tucked into the bin
+ // Mr. S rides facing forward (turned around, so forward/back swings are mirrored), legs tucked into the bin
  if(AVM&&AVM.cut){const{R,W}=RIDER;for(const L of[...R.S,...R.Hp,...R.K])L.rotation.x*=-1;const inBin=RIDE==='bin';for(const L of R.Hp){L.scale.y=inBin?0.4:1;if(inBin)L.rotation.set(0,0,L.rotation.z)}}}
 function ridePose0(t,ay){const{R,W}=RIDER,sp=RV.length();W.position.set(pos.x,GY+(ay||0),pos.z);W.rotation.y=yaw;W.rotation.z=0;
  if(RIDE==='scooter'){const push=sp>2&&sp<21?Math.sin(t*4.2):-1,kick=Math.max(0,push);
@@ -624,7 +624,7 @@ function chaseStart(){chaseBuild();CH.on=true;CH.x=PX0+8.1;CH.z=Z0+1.6;CH.gy=0;C
 function chaseStop(){CH.on=false;if(CH.g)CH.g.visible=false}
 function chaseTick(dt,t){if(!CH.on)return;const L=CH.trail[CH.trail.length-1];const d0=Math.hypot(pos.x-L.x,pos.z-L.z);
  if(d0>1.0||Math.abs(GY-L.gy)>0.5){CH.trail.push({x:pos.x,z:pos.z,gy:GY,jump:d0>6});if(CH.trail.length>700)CH.trail.shift()}
- if(CH.delay>0){CH.delay-=dt;if(CH.delay<=0){CH.g.visible=true;chaseBubble(window.__hallSebold?'Hey! Who said YOU could be me?!':CHLINES[0])}return}
+ if(CH.delay>0){CH.delay-=dt;if(CH.delay<=0){CH.g.visible=true;chaseBubble(window.__hallTeach?'Hey! Who said YOU could be me?!':CHLINES[0])}return}
  if(!HIDE)CH.say-=dt;if(CH.say<=0){CH.say=4+Math.random()*3;chaseBubble(CHLINES[1+Math.floor(Math.random()*(CHLINES.length-1))])}
  // follow the exact path you took, so the chase works around corners and up and down stairs
  CH.t=(CH.t||0)+dt;const mx=RIDE?RIDEINFO[RIDE].max:15,fr=Math.min(1.35,0.72+CH.t/45*0.63);let budget=mx*fr*dt;const far=Math.hypot(pos.x-CH.x,pos.z-CH.z);if(far>40)budget*=1.3;
@@ -648,8 +648,8 @@ function chaseTick(dt,t){if(!CH.on)return;const L=CH.trail[CH.trail.length-1];co
  // a cut-out always turns its flat face to you, then flaps its arms and legs like a paper doll
  CH.g.position.set(CH.x,CH.gy,CH.z);CH.g.rotation.y=Math.atan2(camera.position.x-CH.x,camera.position.z-CH.z);const P=CH.P,w=Math.sin(t*10);
  P.lL.rotation.z=w*0.42;P.rL.rotation.z=-w*0.42;P.lA.rotation.z=-0.25-w*0.6;P.rA.rotation.z=0.25-w*0.6;P.flat.position.y=Math.abs(w)*0.22;P.flat.rotation.z=Math.sin(t*5)*0.07;P.head.rotation.z=Math.sin(t*5+1)*0.1;
- if(!HIDE&&Math.hypot(pos.x-CH.x,pos.z-CH.z)<3.1&&Math.abs(GY-CH.gy)<1.5){if(allBuddies()){puffAt(CH.x,CH.z);chaseStop();CH.resume=false;chaseBubble(['Your buddy crew blocks him! 🛡️','He bounced right off your buddies! 🛡️','Sebold-proof! Nice try, Mr. Sebold. 🛡️'][Math.floor(Math.random()*3)]);setTimeout(()=>{if(RIDE&&!CH.on)chaseStart()},6000)}else chaseCaught()}}
-function chaseCaught(){if(allBuddies()||window.__hallSebold){chaseStop();CH.resume=false;puffAt(CH.x,CH.z);chaseBubble('🛡️ Sebold-proof! He bounced right off your buddy crew.');return}chaseStop();try{scatterBuddies()}catch(e){console.error(e)}setRide(null);RV.set(0,0,0);const d=document.createElement('div');d.style.cssText='position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.92);border:2px solid #1f3a52;border-radius:12px;font:800 14px Inter,system-ui,sans-serif;color:#1f3a52;padding:4px 12px 4px 4px;box-shadow:0 3px 10px rgba(0,0,0,.25);pointer-events:none;transition:opacity .8s';
+ if(!HIDE&&Math.hypot(pos.x-CH.x,pos.z-CH.z)<3.1&&Math.abs(GY-CH.gy)<1.5){if(allBuddies()){puffAt(CH.x,CH.z);chaseStop();CH.resume=false;chaseBubble(['Your buddy crew blocks him! 🛡️','He bounced right off your buddies! 🛡️','Teacher-proof! Nice try, Mr. S. 🛡️'][Math.floor(Math.random()*3)]);setTimeout(()=>{if(RIDE&&!CH.on)chaseStart()},6000)}else chaseCaught()}}
+function chaseCaught(){if(allBuddies()||window.__hallTeach){chaseStop();CH.resume=false;puffAt(CH.x,CH.z);chaseBubble('🛡️ Teacher-proof! He bounced right off your buddy crew.');return}chaseStop();try{scatterBuddies()}catch(e){console.error(e)}setRide(null);RV.set(0,0,0);const d=document.createElement('div');d.style.cssText='position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.92);border:2px solid #1f3a52;border-radius:12px;font:800 14px Inter,system-ui,sans-serif;color:#1f3a52;padding:4px 12px 4px 4px;box-shadow:0 3px 10px rgba(0,0,0,.25);pointer-events:none;transition:opacity .8s';
  if(window.__mattFace){const im=new Image();im.src=window.__mattFace;im.alt='';im.style.cssText='width:40px;height:auto';d.appendChild(im)}const p=document.createElement('div');p.textContent='Caught you! Wheels go back to the equipment room.';d.appendChild(p);document.body.appendChild(d);setTimeout(()=>d.style.opacity='0',2200);setTimeout(()=>d.remove(),3100)}
 // ---------- crashing: wreck the lockers / doors / windows, tumble off, nurse's office, back to your seat ----------
 let CRASH=null;const DEBRIS=[];
@@ -818,10 +818,10 @@ function swapBud(id){const old=BUD.active;let at=null;if(old){at=old.sp.position
 const ESC={play:0,cd:25,on:null};try{localStorage.removeItem('hall-lost')}catch(_){}
 (function(){const st=document.createElement('style');st.textContent=`#escbar{position:fixed;left:50%;top:calc(78px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:8;background:#fff3c4;color:#5a1f24;border:3px solid #5a1f24;border-radius:14px;padding:7px 14px;font:800 15px Inter,system-ui,sans-serif;text-align:center;box-shadow:0 4px 12px rgba(0,0,0,.25);max-width:92vw}#escbar[hidden]{display:none}#escbar b{display:inline-block;min-width:2ch;color:#d9412b}
 #sproof{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:6;background:#2b2140;color:#ffe27a;border:2px solid #ffe27a;border-radius:999px;padding:5px 12px;font:800 13px Inter,system-ui,sans-serif}#sproof[hidden]{display:none}`;document.head.appendChild(st);
- const b=document.createElement('div');b.id='escbar';b.hidden=true;document.body.appendChild(b);const p=document.createElement('div');p.id='sproof';p.hidden=true;p.textContent='🛡️ Sebold-proof! Now go to the trophy case…';document.body.appendChild(p)})();
+ const b=document.createElement('div');b.id='escbar';b.hidden=true;document.body.appendChild(b);const p=document.createElement('div');p.id='sproof';p.hidden=true;p.textContent='🛡️ Teacher-proof! Now go to the trophy case…';document.body.appendChild(p)})();
 const nm=id=>SPRITES.find(x=>x.id===id).name.replace(/^an? /,'the ');
 function allBuddies(){const have=new Set(budList());if(ESC.on)have.add(ESC.on.id);return SPRITES.every(S=>have.has(S.id))}
-function sproofUpdate(){const e=document.getElementById('sproof');if(!e)return;e.hidden=!allBuddies()&&!window.__hallSebold;e.textContent=window.__hallSebold?'👓 You are Mr. Sebold (until you leave)':'🛡️ Sebold-proof! Now go to the trophy case…'}
+function sproofUpdate(){const e=document.getElementById('sproof');if(!e)return;e.hidden=!allBuddies()&&!window.__hallTeach;e.textContent=window.__hallTeach?'👓 You are Mr. S (until you leave)':'🛡️ Teacher-proof! Now go to the trophy case…'}
 // who runs off: writing utensils are the most mischievous, then the notebook; the agenda never does (total rule follower)
 const MISCHIEF={pencil:6,pen:6,notebook:3,binder:1,textbook:1,novel:1,agenda:0};
 function escStart(){const cands=BUD.pack.filter(x=>(!BUD.active||x!==BUD.active.id)&&(MISCHIEF[x]===undefined?1:MISCHIEF[x])>0);if(!cands.length)return;
@@ -896,7 +896,7 @@ function hideOut(){if(!HIDE)return;const H=HIDE;HIDE=null;document.getElementByI
  else{CH.mode='trail';CH.trail=[{x:H.g.position.x,z:H.g.position.z,gy:0},{x:pos.x,z:pos.z,gy:GY}];chaseBubble('THERE you are!')}}
 function hideTick(dt,t){{const on=!!RIDE&&!HIDE&&!CRASH,wa=document.getElementById('wheelact'),aa=document.getElementById('avact');if(wa.hidden===on){wa.hidden=!on;if(AVM)aa.hidden=on}}{const bi=document.getElementById('binin');const nb=(!HIDE&&!CRASH&&!RIDE&&!RPOPEN&&!(typeof FIGHT!=='undefined'&&FIGHT.on))?nearBin(3.4):null;const showIn=!!nb&&!(nb.userData.kind==='sprite'&&PEEK);if(bi.hidden===showIn)bi.hidden=!showIn;if(nb){const L={ride:'🗑️ Get in the bin (ride it!)',hide:'🙈 Hide in the bin',sprite:'👀 Look in the bin'}[nb.userData.kind];if(bi.textContent!==L)bi.textContent=L}const ro=document.getElementById('rideoff'),lab=RIDE==='bin'?'🗑️ Get out of the bin':'Get off';if(ro.textContent!==lab)ro.textContent=lab}const hb=document.getElementById('hidebtn');if(hb){const show=!HIDE&&!CRASH&&RIDE&&RIDE!=='bin'&&!!nearBin(3.4,['hide']);if(hb.hidden===show)hb.hidden=!show}
  if(!HIDE)return;const H=HIDE;H.t+=dt;H.g.rotation.z=Math.sin(t*3)*0.01;
- if(H.seen&&H.t>0.7&&CH.on){HIDE=null;document.getElementById('hidev').hidden=true;document.getElementById('hideout').hidden=true;if(AVM)AVM.g.visible=true;if(allBuddies()||window.__hallSebold){chaseStop();chaseBubble('🛡️ He saw you… but your buddies have your back.')}else{chaseBubble('Nice try. I SAW that!');chaseCaught()}return}
+ if(H.seen&&H.t>0.7&&CH.on){HIDE=null;document.getElementById('hidev').hidden=true;document.getElementById('hideout').hidden=true;if(AVM)AVM.g.visible=true;if(allBuddies()||window.__hallTeach){chaseStop();chaseBubble('🛡️ He saw you… but your buddies have your back.')}else{chaseBubble('Nice try. I SAW that!');chaseCaught()}return}
  if(!CH.on){return}}
 function ridePick(open){RPOPEN=open;document.getElementById('ridesel').hidden=!open;for(const k in keys)keys[k]=0}
 
@@ -1105,7 +1105,7 @@ const FIGHT=(()=>{const fs=new THREE.Scene();fs.background=new THREE.Color(0xeef
  function brute(kind){const fur={mouse:0x9aa0a8,platypus:0x7a4b2a,nose:0xf0bd96}[kind],dk={mouse:0x6d727a,platypus:0x5a3820,nose:0xd99c74}[kind],tr={mouse:0xc62828,platypus:0x1565c0,nose:0x6a1b9a}[kind];
   let tail=null;if(kind==='mouse'){tail=new THREE.Mesh(new THREE.CylinderGeometry(0.06,0.02,2.6,8),L(0xff9fb0));tail.rotation.x=1.1;const t=new THREE.Group();t.add(tail);tail.position.set(0,-0.4,0.9);tail=t}else if(kind==='platypus'){const t=new THREE.Group();const m=Sp(t,L(fur),0.6,0,-0.6,0.6,1,0.25,1.5);m.rotation.x=0.5;tail=t}
   const R=rig({bulk:1,skin:fur,top:fur,bottom:tr,shoe:dk,dk,shorts:true,head:head(kind,L(fur),L(dk)),tail});R.g.scale.setScalar(1.02);return R}
- function seboldFighter(){const hd=new THREE.Group(),src=window.__mattFace;const sp=new THREE.Sprite(new THREE.SpriteMaterial({transparent:true,alphaTest:0.5}));sp.scale.set(1.45,1.7,1);sp.position.y=0.15;hd.add(sp);
+ function teachFighter(){const hd=new THREE.Group(),src=window.__mattFace;const sp=new THREE.Sprite(new THREE.SpriteMaterial({transparent:true,alphaTest:0.5}));sp.scale.set(1.45,1.7,1);sp.position.y=0.15;hd.add(sp);
   if(src){const im=new Image();im.onload=()=>{const t=new THREE.Texture(im);t.magFilter=THREE.NearestFilter;t.needsUpdate=true;sp.material.map=t;sp.material.needsUpdate=true};im.src=src}
   const plaid=(()=>{const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d');g.fillStyle='#a3242b';g.fillRect(0,0,128,128);g.fillStyle='rgba(20,20,24,.55)';for(let x=0;x<128;x+=18)g.fillRect(x,0,7,128);for(let y=0;y<128;y+=18)g.fillRect(0,y,128,7);g.fillStyle='rgba(240,220,200,.35)';for(let x=14;x<128;x+=18)g.fillRect(x,0,1,128);for(let y=14;y<128;y+=18)g.fillRect(0,y,128,1);const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(2,2);return t})();
   const R=rig({bulk:0,skin:0xb0b0b0,top:0xa3242b,bottom:0x3d5f8f,shoe:0x6b1a2c,dk:0,sleeves:true,head:hd});
@@ -1121,9 +1121,9 @@ const FIGHT=(()=>{const fs=new THREE.Scene();fs.background=new THREE.Color(0xeef
   for(const m of R.nk.children)if(m.isMesh)m.visible=false;hd.position.y=0.8;R.nk.position.y-=0.12;
   for(const h of R.Hp)for(const m of h.children)if(m.isMesh&&m.geometry.type==='CylinderGeometry'){m.geometry=new THREE.CylinderGeometry(0.27,0.26,1.25,14)}
   for(const k of R.K)for(const m of k.children)if(m.isMesh&&m.geometry.type==='CylinderGeometry'){m.geometry=new THREE.CylinderGeometry(0.25,0.24,1.2,14)}
-  R.hipH+=0.32;R.sebold=true;
+  R.hipH+=0.32;R.teach=true;
   return R}
- function player(){if(window.__hallSebold)return seboldFighter();let cfg=window.__avCfg||{},hd=null,skin=0xc98f6a;try{if(window.__mkAV){const A=window.__mkAV();for(const k in cfg)A.set(k,cfg[k]);const built=A.build(A.cfg);hd=built.head;hd.parent.remove(hd);hd.scale.setScalar(1.15);hd.traverse(m=>{if(m.isMesh&&m.geometry.type==='SphereGeometry'&&m.material.color&&!hd.userData.sk&&m.position.length()<0.01){hd.userData.sk=1;skin=m.material.color.getHex()}})}}catch(e){console.error(e)}
+ function player(){if(window.__hallTeach)return teachFighter();let cfg=window.__avCfg||{},hd=null,skin=0xc98f6a;try{if(window.__mkAV){const A=window.__mkAV();for(const k in cfg)A.set(k,cfg[k]);const built=A.build(A.cfg);hd=built.head;hd.parent.remove(hd);hd.scale.setScalar(1.15);hd.traverse(m=>{if(m.isMesh&&m.geometry.type==='SphereGeometry'&&m.material.color&&!hd.userData.sk&&m.position.length()<0.01){hd.userData.sk=1;skin=m.material.color.getHex()}})}}catch(e){console.error(e)}
   if(!hd){hd=new THREE.Group();Sp(hd,L(skin),0.55,0,0,0);Sp(hd,L(0x3b271a),0.58,0,0.25,0.08,1,0.75,1)}
   const top=cfg.tc||'#1e88e5',bot=cfg.pc||'#1f3a5f';return rig({bulk:0.25,skin,top,bottom:bot,shoe:cfg.sh||'#fafafa',dk:0,sleeves:cfg.top&&cfg.top!=='tee',shorts:cfg.bot==='shorts',head:hd})}
  window.__riderRig=player;window.__mkRig=rig;
@@ -1155,8 +1155,8 @@ const FIGHT=(()=>{const fs=new THREE.Scene();fs.background=new THREE.Color(0xeef
  const el=id=>document.getElementById(id);let S0=null,on=false;
  function clear(){if(!S0)return;fs.remove(S0.p.g);fs.remove(S0.e.g);S0=null}
  function begin(kind){clear();const p=player(),e=brute(kind);p.lead=1;e.lead=0;p.g.position.set(-3.6,0,0.5);p.g.rotation.y=-Math.PI/2;e.g.position.set(3.6,0,0.5);e.g.rotation.y=Math.PI/2;fs.add(p.g,e.g);
-  S0={kind,p,e,php:100,ehp:100,px:-3.6,ex:3.6,pm:null,em:null,pcd:0,ecd:1.2,pblock:false,pbT:-9,eblock:0,t:0,time:60,win:Math.random()<(window.__hallSebold?0.6:1/3),scd:1.5,str:0,frz:0,over:false,taunt:3+Math.random()*3,meter:1,chain:0,lastP:-9,pHit:0,eHit:0,shake:0,flex:0};
-  el('fsel').hidden=true;el('fend').hidden=true;el('fhud').hidden=false;el('fsuper').hidden=!window.__hallSebold;el('flaser').hidden=!window.__hallSebold;S0.lcd=0;el('fname').textContent=NAME[kind];el('fsay').hidden=true;bars();banner('ROUND 1 · FIGHT!');snd(220,880,0.5,'sawtooth',0.06)}
+  S0={kind,p,e,php:100,ehp:100,px:-3.6,ex:3.6,pm:null,em:null,pcd:0,ecd:1.2,pblock:false,pbT:-9,eblock:0,t:0,time:60,win:Math.random()<(window.__hallTeach?0.6:1/3),scd:1.5,str:0,frz:0,over:false,taunt:3+Math.random()*3,meter:1,chain:0,lastP:-9,pHit:0,eHit:0,shake:0,flex:0};
+  el('fsel').hidden=true;el('fend').hidden=true;el('fhud').hidden=false;el('fsuper').hidden=!window.__hallTeach;el('flaser').hidden=!window.__hallTeach;S0.lcd=0;el('fname').textContent=NAME[kind];el('fsay').hidden=true;bars();banner('ROUND 1 · FIGHT!');snd(220,880,0.5,'sawtooth',0.06)}
  function banner(t,c){const b=el('fban');b.textContent=t;b.style.color=c||'';b.className='';void b.offsetWidth;b.className='on'}
  function say(t,ms=2000){const b=el('fsay');b.textContent=t;b.hidden=false;clearTimeout(say.t);say.t=setTimeout(()=>b.hidden=true,ms)}
  function bars(){el('fhp1').style.width=Math.max(0,S0.php)+'%';el('fhp2').style.width=Math.max(0,S0.ehp)+'%';el('ftime').textContent=Math.ceil(Math.max(0,S0.time));el('fmeter').style.width=Math.round(S0.meter*100)+'%';const rd=S0.meter>=1;el('fmeterw').classList.toggle('ready',rd);el('fcombo').classList.toggle('ready',rd);el('fcombo').disabled=!rd}
@@ -1168,15 +1168,15 @@ const FIGHT=(()=>{const fs=new THREE.Scene();fs.background=new THREE.Color(0xeef
  function startMove(who,name,combo){const S=S0;const m={k:name,t:0,done:false,combo:combo||null,ci:0};if(who==='p'){S.pm=m;snd(520,320,0.05,'triangle',0.035)}else S.em=m}
  function land(who,m){const S=S0,M=MOVES[m.k];const atk=who==='p'?S.p:S.e,def=who==='p'?S.e:S.p,dist=S.ex-S.px;if(dist>M.reach+0.3)return;
   const limb=m.k.endsWith('kick')?(m.k==='fkick'?atk.K[atk.lead]:atk.K[1-atk.lead]):atk.E[m.k==='jab'||m.k==='hook'?atk.lead:1-atk.lead];const hp=limb.localToWorld(new THREE.Vector3(0,-1.1,0));
-  let dmg=M.dmg*(m.combo?1.25:1);if(m.combo&&m.ci===m.combo.length-1)dmg*=1.6;if(window.__hallSebold){if(who==='p'){dmg*=1.25;if(S.str>0){dmg*=2;S.str--;spark(hp,16,0xff3030)}}else dmg*=0.8}
+  let dmg=M.dmg*(m.combo?1.25:1);if(m.combo&&m.ci===m.combo.length-1)dmg*=1.6;if(window.__hallTeach){if(who==='p'){dmg*=1.25;if(S.str>0){dmg*=2;S.str--;spark(hp,16,0xff3030)}}else dmg*=0.8}
   if(who==='p'){if(S.eblock>0&&!m.combo){dmg*=0.15;spark(hp,6,0x9fd8ff);snd(380,280,0.06,'triangle',0.05)}else{spark(hp,m.combo?14:9,m.combo?0xffb020:0xffffff);snd(180,60,0.16,'square',0.12);S.eHit=0.22;S.ex=Math.min(9,S.ex+(m.combo?0.55:0.35));S.shake=m.combo?0.18:0.06}
    let n=S.ehp-dmg;if(!S.win&&n<14){n=14+Math.random()*6;if(!m.combo&&Math.random()<0.4){say('Ha! That tickled. *flexes*',1600);S.ehp=Math.min(100,n+12);S.flex=0.9;bars();return}}S.ehp=n}
   else{if((S.pjy>0.6&&m.k.endsWith('kick'))||(S.crouch&&['jab','cross','hook'].includes(m.k)&&!m.combo)){spark(hp,5,0xffffff);say(S.pjy>0.6?'Jumped it!':'Ducked it!',900);bars();return}if(S.pblock){const perfect=S.t-S.pbT<0.3;dmg*=S.win?0.1:0.3;spark(hp,6,0x9fd8ff);snd(420,300,0.06,'triangle',0.06);const add=perfect?0.5:0.25;S.meter=Math.min(1,S.meter+add);if(perfect)banner('PERFECT BLOCK!','#7fd4ff');else if(S.meter>=1)banner('COMBO READY!','#ffb020')}
    else{spark(hp,9,0xff6a6a);snd(120,50,0.18,'square',0.13);S.pHit=0.22;S.px=Math.max(-9,S.px-(m.combo?0.6:0.4));S.shake=m.combo?0.2:0.08}let n=S.php-dmg;if(S.win&&n<12)n=12;S.php=n}
   bars()}
- // Mr. Sebold's super powers (one at random each time, then it recharges)
+ // Mr. S's super powers (one at random each time, then it recharges)
  function hurtE(d){const S=S0;let n=S.ehp-d;if(!S.win&&n<14)n=14+Math.random()*6;S.ehp=n;S.eHit=0.3;bars()}
- // laser eyes, any time (short recharge): two red beams from Mr. Sebold's eyes
+ // laser eyes, any time (short recharge): two red beams from Mr. S's eyes
  function laserEyes(){const S=S0;if(!S||S.over)return;if(S.lcd>0){say('Eyes recharging…',700);return}S.lcd=2.2;const P=S.p,E=S.e;const head=P.nk.getWorldPosition(new THREE.Vector3()).add(new THREE.Vector3(0,0.8,0)),chest=E.sp.getWorldPosition(new THREE.Vector3()).add(new THREE.Vector3(0,1,0));
   for(const off of[-0.16,0.16]){const a=head.clone().add(new THREE.Vector3(0,0,off)),len=a.distanceTo(chest),beam=new THREE.Mesh(new THREE.CylinderGeometry(0.06,0.06,len,8),new THREE.MeshBasicMaterial({color:0xff2020,transparent:true,opacity:0.95,blending:THREE.AdditiveBlending}));beam.position.copy(a).lerp(chest,0.5);beam.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),chest.clone().sub(a).normalize());fs.add(beam);setTimeout(()=>fs.remove(beam),380)}
   spark(chest,14,0xff3030);snd(2000,500,0.35,'sawtooth',0.06);banner('LASER EYES!','#ff2a2a');hurtE(10)}
@@ -1194,7 +1194,7 @@ const FIGHT=(()=>{const fs=new THREE.Scene();fs.background=new THREE.Color(0xeef
    if(!S.pblock&&!S.pm&&S.pHit<=0)S.px=Math.max(-9,Math.min(S.ex-2.0,S.px+mv*5.5*dt));
    S.pcd-=dt;const up=!!S.crouch;
    if(pressed('combo',['h','e','c'])){if(S.meter>=1&&!S.pm&&S.pHit<=0){S.meter=0;startMove('p','jab',COMBO);banner('COMBO!','#ffb020');snd(300,1200,0.4,'sawtooth',0.07)}else if(S.meter<1)say('Block well to charge your combo!',1400)}
-   S.scd-=dt;if(S.frz>0)S.frz-=dt;if(window.__hallSebold&&pressed('super',['u']))superPower();if(S.lcd>0)S.lcd-=dt;if(window.__hallSebold&&pressed('laser',['i']))laserEyes();
+   S.scd-=dt;if(S.frz>0)S.frz-=dt;if(window.__hallTeach&&pressed('super',['u']))superPower();if(S.lcd>0)S.lcd-=dt;if(window.__hallTeach&&pressed('laser',['i']))laserEyes();
    if(!S.pblock&&S.pcd<=0&&!S.pm&&S.pHit<=0){
     if(pressed('p',['j','f','space'])){if(t-S.lastP>0.6)S.chain=0;const k=up?'upper':['jab','cross','hook','upper'][S.chain%4];S.chain=up?0:S.chain+1;S.lastP=t;startMove('p',k);S.pcd=0.06}
     else if(pressed('k',['k'])){startMove('p',t-S.lastP<0.55?'rkick':'fkick');S.chain=0;S.pcd=0.1}}else{pressed('p',['j','f','space']);pressed('k',['k'])}
@@ -1232,20 +1232,20 @@ function groundY(T){if(!T||pos.x>=T.LX)return 0;const up=pos.z>=T.c,c=[];const d
 // when you come out of the room as your avatar, you stay your avatar out here
 const AV2={y:0,vy:0,crouch:false,st:0,ce:false,se:false};const STRESS=['My GRADES!','Is that a C-minus?!','Did I even turn that in?','Missing assignment?! Nooo','I need to check Aspen…','Okay. Breathe. Make-up work exists.'];
 function stressSay(){const b=document.getElementById('sbub');b.textContent=STRESS[Math.floor(Math.random()*STRESS.length)]+' 😰';b.hidden=false;clearTimeout(stressSay.t);stressSay.t=setTimeout(()=>b.hidden=true,2400)}
-let AVM=null;if(window.__hallSebold){try{const c=mkCut(true);c.flat.rotation.y=Math.PI;c.g.scale.setScalar(0.82);AVM={g:c.g,legs:[c.lL,c.rL],arms:[c.lA,c.rA],body:c.flat,head:c.head,cut:c};scene.add(c.g);document.getElementById('avact').hidden=false;camera.position.set(pos.x+Math.sin(yaw)*3.4,6.6,pos.z+Math.cos(yaw)*3.4)}catch(e){console.error(e)}}
+let AVM=null;if(window.__hallTeach){try{const c=mkCut(true);c.flat.rotation.y=Math.PI;c.g.scale.setScalar(0.82);AVM={g:c.g,legs:[c.lL,c.rL],arms:[c.lA,c.rA],body:c.flat,head:c.head,cut:c};scene.add(c.g);document.getElementById('avact').hidden=false;camera.position.set(pos.x+Math.sin(yaw)*3.4,6.6,pos.z+Math.cos(yaw)*3.4)}catch(e){console.error(e)}}
 else if(window.__hallAvatar&&window.__mkAV){try{const A=window.__mkAV();const c=window.__avCfg||{};for(const k in c)A.set(k,c[k]);AVM=A.build(A.cfg);AVM.g.scale.multiplyScalar(0.82);if(window.__cutout)window.__cutout(AVM.g);scene.add(AVM.g);document.getElementById('avact').hidden=false;camera.position.set(pos.x+Math.sin(yaw)*3.4,6.6,pos.z+Math.cos(yaw)*3.4)}catch(e){console.error(e)}}
-function becomeSebold(){try{setRide(null);if(AVM){scene.remove(AVM.g)}PACK=null;window.__hallSebold=true;window.__hallAvatar=false;
+function becomeTeach(){try{setRide(null);if(AVM){scene.remove(AVM.g)}PACK=null;window.__hallTeach=true;window.__hallAvatar=false;
  const c=mkCut(true);c.flat.rotation.y=Math.PI;c.g.scale.setScalar(0.82);AVM={g:c.g,legs:[c.lL,c.rL],arms:[c.lA,c.rA],body:c.flat,head:c.head,cut:c};scene.add(c.g);refreshPack();
- sproofUpdate();chaseBubble('🏆 Every buddy + a ride into the trophy case… you ARE Mr. Sebold now! 👀 Laser eyes unlocked.')}catch(e){console.error(e)}}
+ sproofUpdate();chaseBubble('🏆 Every buddy + a ride into the trophy case… you ARE Mr. S now! 👀 Laser eyes unlocked.')}catch(e){console.error(e)}}
 const SAFE={x:null,z:null},CAMS={dd:8,lx:null,ly:0,lz:0};
 function loop(now){const dt=Math.min(0.05,(now-last)/1000);last=now;
  if(FIGHT.on){FIGHT.tick(dt);requestAnimationFrame(loop);return}
- if(pos.z<Z0+3.4&&pos.x>0.9&&pos.x<WX-1.6){if(!window.__hallSebold&&allBuddies())becomeSebold();FIGHT.open()}
+ if(pos.z<Z0+3.4&&pos.x>0.9&&pos.x<WX-1.6){if(!window.__hallTeach&&allBuddies())becomeTeach();FIGHT.open()}
  const f=(keys.w||keys.arrowup||pad.f?1:0)-(keys.s||keys.arrowdown||pad.b?1:0),turn=(keys.a||keys.arrowleft||pad.l?1:0)-(keys.d||keys.arrowright||pad.r?1:0);
  rideTurn(turn,dt);// avatar extras: jump, run, crouch, stress about grades
  if(AVM){const ce=!!(keys.c||pad.c);if(ce&&!AV2.ce)AV2.crouch=!AV2.crouch;AV2.ce=ce;const se=!!(keys.g||pad.g);if(se&&!AV2.se&&AV2.st<=0){AV2.st=2.6;stressSay()}AV2.se=se;if(AV2.st>0)AV2.st-=dt;
   if((keys.space||pad.u)&&AV2.y<=0.001){AV2.vy=7}AV2.vy-=25*dt;AV2.y=Math.max(0,AV2.y+AV2.vy*dt);if(AV2.y===0)AV2.vy=Math.max(0,AV2.vy)}
- const spd=9*(AVM?(AV2.crouch?0.45:(keys.shift||keys.r||pad.run)?(allBuddies()?2.25:1.9):1)*(AV2.st>0?0.25:1):1);// with every buddy you run as fast as Mr. Sebold
+ const spd=9*(AVM?(AV2.crouch?0.45:(keys.shift||keys.r||pad.run)?(allBuddies()?2.25:1.9):1)*(AV2.st>0?0.25:1):1);// with every buddy you run as fast as Mr. S
  rideMove(f,spd,dt);doorTick(dt);chaseTick(dt,now/1000);crashTick(dt,now/1000);hideTick(dt,now/1000);
  peekTick(dt);buddyTick(dt,now/1000);escTick(dt,now/1000);if(!HIDE)for(const g of BINS){if(!g.visible||g.userData.kind==='ride')continue;const dx=pos.x-g.position.x,dz=pos.z-g.position.z,d=Math.hypot(dx,dz);if(d<1.6&&d>1e-4){const qx=g.position.x+dx/d*1.6,qz=g.position.z+dz/d*1.6;if(walkOK(qx,qz)){pos.x=qx;pos.z=qz}}}
   if(walkOK(pos.x,pos.z)){SAFE.x=pos.x;SAFE.z=pos.z}else if(SAFE.x!==null){pos.x=SAFE.x;pos.z=SAFE.z}

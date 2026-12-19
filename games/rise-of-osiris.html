@@ -218,27 +218,27 @@ function meter(x,y,w,v,col="#7dffb0"){rr(x,y,w,16,8,"rgba(20,14,40,.6)");rr(x+3,
 const QS=[
  /* ---- LEVEL 1: INTO THE OTHER WORLD ---- */
  {q:"Once Osiris was buried, who led Isis and Nephthys to the world of the dead?",o:["Horus","Thoth","Anubis","Re"],
-  why:"Horus prepared to do his part to return his father to life. He led Isis and Nephthys to the world of the dead.",p:"Once Osiris was properly buried, Horus prepared to do his part to return his father to life. He led Isis and Nephthys to the world of the dead, where they found Osiris."},
+  why:"Horus prepared to do his part to return his father to life. He led Isis and Nephthys to the world of the dead.",p:"Look back at the reading and your notes."},
  {q:"Who spoke the magical words of power that gave Osiris new life?",o:["Isis and Nephthys","Thoth and Horus","Re and Geb","Nut and Thoth"],
-  why:"The two goddesses, Isis and Nephthys, pronounced the magical words of power.",p:"Then the two goddesses pronounced the magical words of power that would bring Osiris new life."},
+  why:"The two goddesses, Isis and Nephthys, pronounced the magical words of power.",p:"Look back at the reading and your notes."},
  {q:"As Osiris slowly came back to life, what happened first?",o:["He began to breathe","He stood up and walked","He spoke to his son","He climbed to the gods"],
-  why:"First he began to breathe, then his eyelids fluttered, and then he moved his limbs.",p:"Gradually, the dead god came back to life; he began to breathe, his eyelids fluttered, and he moved his limbs."},
+  why:"First he began to breathe, then his eyelids fluttered, and then he moved his limbs.",p:"Look back at the reading and your notes."},
  /* ---- LEVEL 2: A GIFT FROM HORUS ---- */
  {q:"What did Horus give to his father?",o:["His eternal eye","His golden crown","His magic staff","His royal throne"],
-  why:"Horus removed his eternal eye and placed it in his father's mouth.",p:"Horus then removed his eternal eye, placed it in his father's mouth, and directed him to swallow it."},
+  why:"Horus removed his eternal eye and placed it in his father's mouth.",p:"Look back at the reading and your notes."},
  {q:"What did Horus tell Osiris to do with the gift?",o:["Swallow it","Wear it","Bury it","Guard it"],
-  why:"Horus placed his eye in his father's mouth and directed him to swallow it.",p:"Horus then removed his eternal eye, placed it in his father's mouth, and directed him to swallow it."},
+  why:"Horus placed his eye in his father's mouth and directed him to swallow it.",p:"Look back at the reading and your notes."},
  {q:"After he swallowed the eye, what could Osiris do again?",o:["See, speak, and walk","Fly, swim, and hide","Hear, smell, and taste","Run, jump, and climb"],
-  why:"Osiris immediately became much stronger and regained the ability to see, speak, and walk.",p:"Osiris immediately became much stronger and regained the ability to see, speak, and walk."},
+  why:"Osiris immediately became much stronger and regained the ability to see, speak, and walk.",p:"Look back at the reading and your notes."},
  /* ---- LEVEL 3: THE LADDER ---- */
  {q:"Who helped Horus set up the very tall ladder?",o:["Re","Thoth","Geb","Nut"],
-  why:"With the help of Re, Horus set up a ladder so tall that it reached the world of the gods.",p:"With the help of Re, Horus set up a ladder so tall that it reached from the Other World up to the world of the gods above the earth."},
+  why:"With the help of Re, Horus set up a ladder so tall that it reached the world of the gods.",p:"Look back at the reading and your notes."},
  {q:"How far did the ladder reach?",o:["From the Other World to the gods","From the Nile up to the Moon","From Abydos to the top of a temple","From the desert to Re's boat"],
-  why:"The ladder reached from the Other World up to the world of the gods above the earth.",p:"With the help of Re, Horus set up a ladder so tall that it reached from the Other World up to the world of the gods above the earth."},
+  why:"The ladder reached from the Other World up to the world of the gods above the earth.",p:"Look back at the reading and your notes."},
  {q:"As Osiris climbed the ladder, who led the way and who came behind?",o:["Isis led and Nephthys followed","Horus led and Isis followed","Nephthys led and Thoth followed","Re led and Horus followed"],
-  why:"Osiris slowly climbed up to join the gods, with Isis leading the way and Nephthys behind him.",p:"Osiris slowly climbed up to join the gods, with Isis leading the way and Nephthys behind him."},
+  why:"Osiris slowly climbed up to join the gods, with Isis leading the way and Nephthys behind him.",p:"Look back at the reading and your notes."},
  {q:"Once Osiris rejoined the gods, what did Re make him?",o:["King of the gods and the Other World","King of Upper and Lower Egypt","Keeper of the sun god's boat","Judge of the floods of the Nile"],
-  why:"Re made Osiris king of the gods and king of the Other World. Horus became king of Upper and Lower Egypt.",p:"Once Osiris had rejoined the gods, Re made him king of the gods and king of the Other World. Horus then became king of Upper and Lower Egypt in his father's place."}
+  why:"Re made Osiris king of the gods and king of the Other World. Horus became king of Upper and Lower Egypt.",p:"Look back at the reading and your notes."}
 ];
 const SLOTS=(()=>{for(;;){const c=[0,0,0,0],s=[];let ok=true;for(let i=0;i<QS.length;i++){const opts=[0,1,2,3].filter(k=>k!==s[i-1]&&c[k]<4);if(!opts.length){ok=false;break}const k=pick(opts);c[k]++;s.push(k)}if(ok)return s}})();
 function arrange(i){const q=QS[i],rest=shuffle(q.o.slice(1));rest.splice(SLOTS[i],0,q.o[0]);return rest}
@@ -458,9 +458,9 @@ const GAMES=[{name:"INTO THE OTHER WORLD",phases:[level(L1)]},{name:"A GIFT FROM
 const FORM_LINK="https://docs.google.com/forms/d/e/1FAIpQLSexHrH2colKDQdeSKhlKxDuWnrc7EL_wPRi-4P93F2vnVcg0g/viewform?usp=pp_url&entry.718226309=LAST&entry.168965934=FIRST&entry.572898618=SECTION&entry.2004249970=999&entry.1841713249=RESULT";
 const WHO={last:"",first:"",sec:""};let T0=0;
 const INTRO=[
- {h:"INTO THE OTHER WORLD",p:"Osiris has been buried with care. Now you will guide Isis and Nephthys down into the world of the dead. Shadows drift through the dark. Zap them before they touch you!"},
- {h:"A GIFT FROM HORUS",p:"Osiris is back, but he is very weak. Something will make him strong again. Answer the gates, find it, and bring it back to him."},
- {h:"THE LADDER",p:"A ladder rises from the Other World toward the sky. Climb it, answer the gates, and see where it leads."}];
+ {h:"INTO THE OTHER WORLD",p:"Look back at the reading and your notes."},
+ {h:"A GIFT FROM HORUS",p:"Look back at the reading and your notes."},
+ {h:"THE LADDER",p:"Look back at the reading and your notes."}];
 const ACT=[[0,3],[3,6],[6,10]],NQ=[3,3,4];
 function signIn(msg){PAUSE=true;$("ov").innerHTML=`<div class="card"><h1>RISE OF OSIRIS</h1><h2>THE OSIRIS MYTH · THE RESURRECTION OF OSIRIS AND HORUS'S ASCENSION · 10 QUESTIONS</h2>${msg?`<p style="color:#c03a2a;font-weight:700">${msg}</p>`:"<p>Sign in: LAST name first, then FIRST name. Then choose your section.</p>"}
   <div class="form"><label for="last">LAST NAME</label><label for="first">FIRST NAME</label><input id="last" value="${esc(WHO.last)}" autocomplete="off"><input id="first" value="${esc(WHO.first)}" autocomplete="off">

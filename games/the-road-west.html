@@ -14,7 +14,7 @@
 })();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Choose Your Own Afterlife</title>
+<title>The Road West</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Pixelify+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -98,7 +98,7 @@ input{font:700 28px/1.2 "Pixelify Sans",monospace;background:#000;color:var(--li
 </head>
 <body>
 <main class="band"><div class="wrap">
-  <h1>CHOOSE YOUR OWN AFTERLIFE</h1>
+  <h1>THE ROAD WEST</h1>
   <p class="sub">~ The Weighing of the Heart ~</p>
   <div class="win"><div class="bar"><span>SCALE.EXE</span><span>HEART vs FEATHER</span></div><canvas id="sc" width="160" height="72" aria-label="Pixel balance scale: your heart on the left, the feather of truth on the right"></canvas></div>
   <div class="hud"><span class="chip">SCORE <b id="nR">0</b>/<b id="nT">16</b></span><span class="chip">STRIKES <span class="strikes"><i id="s1"></i><i id="s2"></i></span></span><span class="chip" id="where">TRIAL 1/4</span></div>
@@ -218,18 +218,18 @@ const BASE=[
  {t:1,name:"TRIAL 1: SHADOWS ON THE ROAD",story:"The road bends through papyrus swamps. A second shadow kneels by the water:",quote:"I searched the whole land for my husband's body, and I raised my son here in these swamps.",p:"WHO STANDS BEFORE YOU?",a:"isis",o:GODS,why:"Isis, the Great Goddess, never gave up searching for Osiris. Egyptians loved her for it."},
  {t:1,name:"TRIAL 1: SHADOWS ON THE ROAD",story:"A shadow with a crown lands in front of you:",quote:"I avenged my father. I defeated my uncle. Now I rule on earth.",p:"WHO STANDS BEFORE YOU?",a:"horus",o:GODS,why:"Horus is the avenger of Osiris. Every living pharaoh was believed to be Horus on earth."},
  {t:1,name:"TRIAL 1: SHADOWS ON THE ROAD",story:"The sky goes dark. Sand stings your face. A shadow laughs from the dunes:",quote:"The desert is mine. Storms, darkness and destruction are mine.",p:"WHO STANDS BEFORE YOU?",a:"set",o:GODS,why:"Set, Osiris's brother and enemy, stands for the evil in the universe. The gods never destroyed him."},
- {t:2,name:"TRIAL 2: RIVER OR WASTELAND",story:"You picture:",quote:"Lush, fertile farmland",p:"DOES IT BELONG TO THE NILE OR THE DESERT?",a:"nile",why:"The river's water turned the land green."},
- {t:2,name:"TRIAL 2: RIVER OR WASTELAND",story:"Something whispers from the dark beyond the hall:",quote:"Evil spirits",p:"DOES IT BELONG TO THE NILE OR THE DESERT?",a:"desert",why:"Egyptians believed the desert sheltered evil spirits."},
- {t:2,name:"TRIAL 2: RIVER OR WASTELAND",story:"You remember drums, dancing and full bellies:",quote:"Relief and celebration",p:"DOES IT BELONG TO THE NILE OR THE DESERT?",a:"nile",why:"Egyptians celebrated when the yearly flood arrived."},
- {t:2,name:"TRIAL 2: RIVER OR WASTELAND",story:"You remember the year the river ran low:",quote:"The fear of famine",p:"DOES IT BELONG TO THE NILE OR THE DESERT?",a:"desert",why:"The desert reminded Egyptians that their existence was fragile. No flood meant starvation."},
- {t:3,name:"TRIAL 3: DECLARE YOUR DEEDS",story:"",quote:"\"While my neighbor was away, I stole grain from his storehouse.\"",p:"WILL THIS MAKE YOUR HEART LIGHTER OR HEAVIER?",a:"Heavier",o:["Lighter","Heavier"],why:"Stealing is the opposite of a good life on earth."},
- {t:3,name:"TRIAL 3: DECLARE YOUR DEEDS",story:"",quote:"\"During the famine, I shared my grain with a hungry family.\"",p:"WILL THIS MAKE YOUR HEART LIGHTER OR HEAVIER?",a:"Lighter",o:["Lighter","Heavier"],why:"A good life on earth is the key to new life. Feeding the hungry counts."},
- {t:3,name:"TRIAL 3: DECLARE YOUR DEEDS",story:"",quote:"\"I blocked the canal so my neighbor's field stayed dry.\"",p:"WILL THIS MAKE YOUR HEART LIGHTER OR HEAVIER?",a:"Heavier",o:["Lighter","Heavier"],why:"Water was life in Egypt. Keeping it from a neighbor is a serious wrong."},
- {t:3,name:"TRIAL 3: DECLARE YOUR DEEDS",story:"",quote:"\"I told the scribe the truth about my harvest, even though it raised my taxes.\"",p:"WILL THIS MAKE YOUR HEART LIGHTER OR HEAVIER?",a:"Lighter",o:["Lighter","Heavier"],why:"The feather on the scale stands for truth."},
+ {t:2,name:"TRIAL 2: RIVER OR WASTELAND",story:"You picture:",quote:"Lush, fertile farmland",p:"Look back at the reading and your notes.",a:"nile",why:"The river's water turned the land green."},
+ {t:2,name:"TRIAL 2: RIVER OR WASTELAND",story:"Something whispers from the dark beyond the hall:",quote:"Evil spirits",p:"Look back at the reading and your notes.",a:"desert",why:"Egyptians believed the desert sheltered evil spirits."},
+ {t:2,name:"TRIAL 2: RIVER OR WASTELAND",story:"You remember drums, dancing and full bellies:",quote:"Relief and celebration",p:"Look back at the reading and your notes.",a:"nile",why:"Egyptians celebrated when the yearly flood arrived."},
+ {t:2,name:"TRIAL 2: RIVER OR WASTELAND",story:"You remember the year the river ran low:",quote:"The fear of famine",p:"Look back at the reading and your notes.",a:"desert",why:"The desert reminded Egyptians that their existence was fragile. No flood meant starvation."},
+ {t:3,name:"TRIAL 3: DECLARE YOUR DEEDS",story:"",quote:"\"While my neighbor was away, I stole grain from his storehouse.\"",p:"Look back at the reading and your notes.",a:"Heavier",o:["Lighter","Heavier"],why:"Stealing is the opposite of a good life on earth."},
+ {t:3,name:"TRIAL 3: DECLARE YOUR DEEDS",story:"",quote:"\"During the famine, I shared my grain with a hungry family.\"",p:"Look back at the reading and your notes.",a:"Lighter",o:["Lighter","Heavier"],why:"A good life on earth is the key to new life. Feeding the hungry counts."},
+ {t:3,name:"TRIAL 3: DECLARE YOUR DEEDS",story:"",quote:"\"I blocked the canal so my neighbor's field stayed dry.\"",p:"Look back at the reading and your notes.",a:"Heavier",o:["Lighter","Heavier"],why:"Water was life in Egypt. Keeping it from a neighbor is a serious wrong."},
+ {t:3,name:"TRIAL 3: DECLARE YOUR DEEDS",story:"",quote:"\"I told the scribe the truth about my harvest, even though it raised my taxes.\"",p:"Look back at the reading and your notes.",a:"Lighter",o:["Lighter","Heavier"],why:"The feather on the scale stands for truth."},
  {t:4,name:"TRIAL 4: THE HALL OF JUDGMENT",story:"Torches flicker. A tall figure takes your hand, leads you to the great scale and lifts out your heart.",p:"WHO IS IT?",a:"anubis",o:J,why:"Anubis, the jackal-headed god who watched over mummies, does the weighing."},
  {t:4,name:"TRIAL 4: THE HALL OF JUDGMENT",story:"Beside the scale, a god dips his reed pen in ink, ready to write.",p:"WHO WRITES DOWN THE RESULT?",a:"thoth",o:J,why:"Thoth, the god of writing and wisdom, records the verdict."},
- {t:4,name:"TRIAL 4: THE HALL OF JUDGMENT",story:"In the corner, something with a crocodile's jaws licks its lips and stares at your heart.",p:"WHO EATS A HEART HEAVIER THAN THE FEATHER?",a:"ammit",o:J,why:"Ammit, the Devourer of the Dead, is part crocodile, part lion and part hippo."},
- {t:4,name:"TRIAL 4: THE HALL OF JUDGMENT",story:"The scale wobbles... and balances! You are led to a throne at the end of the hall. The figure on it raises a hand.",p:"WHO JUDGES THE DEAD AND GRANTS NEW LIFE?",a:"osiris",o:J,why:"Osiris died and returned, so he can give others new life."}
+ {t:4,name:"TRIAL 4: THE HALL OF JUDGMENT",story:"In the corner, something with a crocodile's jaws licks its lips and stares at your heart.",p:"Look back at the reading and your notes.",a:"ammit",o:J,why:"Ammit, the Devourer of the Dead, is part crocodile, part lion and part hippo."},
+ {t:4,name:"TRIAL 4: THE HALL OF JUDGMENT",story:"The scale wobbles... and balances! You are led to a throne at the end of the hall. The figure on it raises a hand.",p:"Look back at the reading and your notes.",a:"osiris",o:J,why:"Osiris died and returned, so he can give others new life."}
 ];
 
 

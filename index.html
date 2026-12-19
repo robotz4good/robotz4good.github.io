@@ -63,6 +63,13 @@ body.proj nav{left:auto;right:0;margin:0;max-width:min(460px,55vw);grid-template
 #nav button[data-k=t]{grid-area:1/1}#nav button[data-k=reset]{grid-area:1/2}#nav button[data-k=s]{grid-area:2/1}#nav button[data-k=k]{grid-area:2/2}
 @media(max-width:560px){#nav{width:min(220px,50vw);gap:6px;padding:8px 8px calc(8px + env(safe-area-inset-bottom))}#nav button{min-height:38px;font-size:13px}}
 @media(max-width:560px){#slides{gap:8px}#slides .file{width:68px}#slides .file .win{font-size:9px;letter-spacing:0;padding:1px}#slides .slide{padding:6px}}
+/* file chips float low, just right of the projector, so they never cover it or a door label (Matt) */
+body.player #slides{position:fixed;left:clamp(72px,18vw,250px);bottom:calc(14px + env(safe-area-inset-bottom));gap:10px;z-index:3}
+body.player #slides .file{width:clamp(58px,min(6.4vw,11vh),84px);padding:6px;--r:-3deg;animation:bob 3.2s ease-in-out infinite}
+body.player #slides .file:nth-child(even){--r:3deg;animation-delay:-1.6s}
+body.player #slides .file .win{font-size:clamp(9px,.9vw,12px);letter-spacing:0}
+body.player #slides .file:hover{animation-play-state:paused}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(var(--r))}50%{transform:translateY(-6px) rotate(var(--r))}}
 </style></head><body>
 <div id="wrap"><canvas id="gl"></canvas><canvas id="fx"></canvas>
 <button id="optBtn" type="button" aria-expanded="false" aria-controls="opts">Views</button>
@@ -185,7 +192,7 @@ function doorTex(name,hex){
 const SLIDES=['s','t'];
 // files in the projector's carousel, in tray order. Sample content for now: swap in real files/links later (kind: video or slides)
 const FILES=[
- {label:'WELCOME',kind:'carousel',col:'#7fe6ff',imgs:[1,2,3,4,5,6,7].map(i=>`slides/w${i}.jpg`),dur:4.6},
+ {label:'WELCOME',kind:'carousel',col:'#7fe6ff',imgs:[1,2,3,4,5,6,7,8,9].map(i=>`slides/w${i}.jpg`),dur:4.6},
  {label:'HOW IT WORKS',kind:'carousel',col:'#ffd27a',imgs:[1,2,3,4].map(i=>`slides/h${i}.jpg`),dur:4.2,caps:['1  Pick a department','2  Open a door','3  Play, take notes, learn','4  Write. Play. Build. Share.']},
 ];
 // doors that open a real page (new tab). Add more here: 'DOOR NAME':'https://...'
@@ -266,7 +273,7 @@ function office(d,name,th,t){const [x,z,ry]=wallPt(th,t,.06);
  const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;scene.add(g);const cm=new THREE.MeshStandardMaterial({color:0x24160c,roughness:.6});
  for(const s of[-1,1]){const b=new THREE.Mesh(new THREE.BoxGeometry(.12,DH+.2,.12),cm);b.position.set(s*(DW/2+.07),(DH+.2)/2,.04);g.add(b)}
  if(!LINKS[name]){const a=Math.atan2(DH*.62,DW),L=Math.hypot(DW,DH*.62)+.3;tapeStrip(g,L,0,DH*.5,.09,a);tapeStrip(g,L,0,DH*.5,.11,-a)}
- door.userData.view=d.view;if(TIP[name]){door.userData.tip=TIP[name]+(LINKS[name]?'':' (coming soon)');TIPS.push(door)}if(LINKS[name]){door.userData.link=LINKS[name];door.userData.linkName=name.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase())}PICK.push(door);office.last=door;const F=(FOCUS[d.view]=FOCUS[d.view]||{mats:[],signs:[],lights:[]});F.mats.push(dm);
+ door.userData.view=d.view;door.userData.door=name;if(TIP[name]){door.userData.tip=TIP[name]+(LINKS[name]?'':' (coming soon)');TIPS.push(door)}if(LINKS[name]){door.userData.link=LINKS[name];door.userData.linkName=name.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase())}PICK.push(door);office.last=door;const F=(FOCUS[d.view]=FOCUS[d.view]||{mats:[],signs:[],lights:[]});F.mats.push(dm);
  return DH+.16}
 // a department sign hanging on two chains from the ceiling, out from the wall
 function hangSign(scene,th,w,h,yBot,sm,view){const k=.8;w*=k;h*=k;yBot+=.1;const out=1.1;const [x,z,ry]=wallPt(th,0,N>16?RC*(1-Math.cos(Math.min(1.5,w/2/RC)))+out:out);
@@ -428,6 +435,17 @@ function shelves(th,SH,span,yTop){const [x,z,ry]=wallPt(th,SH,.2);const g=new TH
    else if(k===3){const r=Math.min(.12,h/2-.01);const sp=new THREE.Mesh(new THREE.CylinderGeometry(r,r,.12,14),std([0xef4444,0x16a34a,0x2563eb][Math.floor(R()*3)],.5));sp.rotation.x=Math.PI/2;sp.position.set(px+r,y+.02+r,0);g.add(sp);px+=2*r+.06}
    else{const r=Math.min(.11,h/2-.01);const hd=new THREE.Mesh(new THREE.SphereGeometry(r,16,12),std(0xcfd6de,.35,.6));hd.position.set(px+r,y+.02+r,0);g.add(hd);const e=new THREE.Mesh(new THREE.CircleGeometry(r*.22,10),glow(0x40e0ff,2));e.position.set(px+r,y+.02+r,r*.98);g.add(e);px+=2*r+.08}}}
  g.userData.tip="Parts shelves: bins, spare robot heads and wire";TIPS.push(g)}
+// small patina-bronze plaque hung half over the bottom edge of a sign (Matt: tagline off the main sign)
+function plaque(sg,txt){const W0=sg.geometry.parameters.width,H0=sg.geometry.parameters.height,pw=W0*.5,ph=pw*.2;
+ const [c,g]=cv(1024,205);const gr=g.createLinearGradient(0,0,1024,205);gr.addColorStop(0,'#3f7d6d');gr.addColorStop(.5,'#2f6a5c');gr.addColorStop(1,'#46857a');g.fillStyle=gr;g.fillRect(0,0,1024,205);
+ for(let i=0;i<260;i++){const x=R()*1024,y=R()*205,r=4+R()*26;g.fillStyle=R()<.6?`rgba(150,205,185,${.05+R()*.12})`:`rgba(20,50,42,${.05+R()*.15})`;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
+ g.strokeStyle='#b07a3c';g.lineWidth=14;g.strokeRect(10,10,1004,185);g.strokeStyle='rgba(255,220,160,.35)';g.lineWidth=3;g.strokeRect(22,22,980,161);
+ for(const [x,y] of[[38,38],[986,38],[38,167],[986,167]]){g.fillStyle='#c08a48';g.beginPath();g.arc(x,y,9,0,7);g.fill();g.fillStyle='rgba(255,240,200,.6)';g.beginPath();g.arc(x-3,y-3,3,0,7);g.fill()}
+ g.textAlign='center';g.textBaseline='middle';let fs=84;g.font=`800 ${fs}px "DejaVu Sans",sans-serif`;while(g.measureText(txt).width>880){fs-=3;g.font=`800 ${fs}px "DejaVu Sans",sans-serif`}
+ g.lineJoin='round';g.strokeStyle='#15241f';g.lineWidth=fs*.16;g.strokeText(txt,512,106);g.fillStyle='#f4ead0';g.fillText(txt,512,106);
+ const t=tex(c);const m=new THREE.MeshStandardMaterial({map:t,emissiveMap:t,emissive:0xffffff,emissiveIntensity:OPT.lim?.8:.45,color:OPT.lim?0x222222:0xffffff,roughness:.45,metalness:.3,fog:false});
+ const pl=new THREE.Mesh(new THREE.BoxGeometry(pw,ph,.04),[std(0x8a5a2a,.4,.7),std(0x8a5a2a,.4,.7),std(0x8a5a2a,.4,.7),std(0x8a5a2a,.4,.7),m,std(0x2f6a5c)]);pl.position.set(0,-H0/2-ph*.15,.09);sg.parent.add(pl);
+ pl.userData.tip="Tinkerer's Table: AI codes. Humans build.";TIPS.push(pl);return pl}
 function tinkerWall(th){FOCUS.k={mats:[],signs:[],lights:[]};
  const SH=N>16?0:.6,span=N>16?6.4:Math.min(FW-1.6,5.2),len=(span-.6)/2; // Matt: keep everything clear of the front-wall doors (shifted toward the back)
  for(const [kind,t] of[['code',SH-(len/2+.3)],['bots',SH+len/2+.3]]){const [x,z,ry]=wallPt(th,t,N>16?RC*(1-Math.cos(len/2/RC))+.05:.02);const p=new THREE.Group();p.position.set(x,0,z);p.rotation.y=ry;scene.add(p);
@@ -436,7 +454,7 @@ function tinkerWall(th){FOCUS.k={mats:[],signs:[],lights:[]};
  {const [tx,tz,tr]=wallPt(th,SH,1.35);const tg=new THREE.Group();tg.position.set(tx,0,tz);tg.rotation.y=tr;scene.add(tg);const W=span+.2,pm=std(0xf59e0b,.6);
   for(const sx of[-W/2,W/2]){box(.07,.85,.07,pm,sx,.425,0,tg);box(.3,.05,.3,std(0x222222,.8),sx,.025,0,tg)}
   for(const [y,tilt] of[[.76,.02],[.42,-.02]]){const st=tapeStrip(tg,W+.1,0,y,0,tilt);st.userData.tip="Tinkerer's Table: under construction";TIPS.push(st)}}
- const tw2=Math.min(span,3.6*TS);const [x,z,ry]=wallPt(th,0,N>16?RC*(1-Math.cos(tw2/2/RC))+.08:.08);const sY=window.SIGN_Y??3.25,sH=window.SIGN_H??tw2*460/1700,sW=Math.min(tw2,window.SIGN_W??tw2);const sm=signMat(2048,Math.round(2048*sH/sW),{top:'DEPT. 3',main:"TINKERER'S TABLE",col:0xb48cff,sub:'AI CODES. HUMANS BUILD.'});hangSign(scene,th,sW,sH,sY,sm,'k');FOCUS.k.signs.push(sm); // same height and size as the other dept signs (Matt)
+ const tw2=Math.min(span,3.6*TS);const [x,z,ry]=wallPt(th,0,N>16?RC*(1-Math.cos(tw2/2/RC))+.08:.08);const sY=window.SIGN_Y??3.25,sH=window.SIGN_H??tw2*460/1700,sW=Math.min(tw2,window.SIGN_W??tw2);const sm=signMat(2048,Math.round(2048*sH/sW),{top:'DEPT. 3',main:"TINKERER'S TABLE",col:0xb48cff});const ksg=hangSign(scene,th,sW,sH,sY,sm,'k');FOCUS.k.signs.push(sm);plaque(ksg,'AI CODES. HUMANS BUILD.'); // same height and size as the other dept signs (Matt)
  shelves(th,SH,span,sY+.1);
  const [lx,lz]=wallPt(th,0,1.5);const L=new THREE.PointLight(0xb48cff,4,7,2);L.position.set(lx,4.4,lz);scene.add(L);FOCUS.k.lights.push(L);
  const mat=new THREE.Mesh(new THREE.PlaneGeometry(span,2.6),std(0x1c1c1c,.95));const [mx,mz]=wallPt(th,SH,1.3);mat.rotation.x=-Math.PI/2;mat.rotation.z=ry;mat.position.set(mx,.005,mz);scene.add(mat);
@@ -446,7 +464,7 @@ function tinkerIsland(){FOCUS.k={mats:[],signs:[],lights:[]};
  for(const [kind,x,ry] of[['code',-1.55,.38],['bots',1.55,-.38]]){const p=new THREE.Group();p.position.set(x,0,-1.0);p.rotation.y=ry;scene.add(p);
   desk(p,len,kind,false);if(kind==='bots')robot(p,.3,1.4,2.8,{eyes:0x40e0ff,scan:true});
   box(len,2.0,.05,dk,0,1.9,.0,p)}
- const sm=signMat(1700,460,{top:'DEPT. 3',main:"TINKERER'S TABLE",col:0xb48cff,sub:'AI CODES. HUMANS BUILD.'});const w=3.4*Math.min(TS,1.3);const sg=new THREE.Mesh(new THREE.PlaneGeometry(w,w*460/1700),sm);sg.position.set(0,4.2,-1.2);scene.add(sg);sg.userData.view='k';PICK.push(sg);FOCUS.k.signs.push(sm);
+ const sm=signMat(1700,460,{top:'DEPT. 3',main:"TINKERER'S TABLE",col:0xb48cff});const w=3.4*Math.min(TS,1.3);const sg=new THREE.Mesh(new THREE.PlaneGeometry(w,w*460/1700),sm);sg.position.set(0,4.2,-1.2);scene.add(sg);sg.userData.view='k';PICK.push(sg);FOCUS.k.signs.push(sm);
  for(const s of[-1,1]){const c=new THREE.Mesh(new THREE.CylinderGeometry(.012,.012,RH+2-4.6),std(0x333,.4,.8));c.position.set(s*w*.42,(RH+2+4.6)/2-.3,-1.2);scene.add(c)}
  const L=new THREE.PointLight(0xb48cff,4,7,2);L.position.set(0,4.6,-.2);scene.add(L);FOCUS.k.lights.push(L);
  const mat=new THREE.Mesh(new THREE.CircleGeometry(3.2,40),std(0x1c1c1c,.95));mat.rotation.x=-Math.PI/2;mat.position.set(0,.005,-.6);scene.add(mat);
@@ -711,10 +729,14 @@ function place(pos,tgt,f){cam.position.copy(pos);// wide screens: keep the HORIZ
 function focusDept(k){for(const [key,f] of Object.entries(FOCUS)){const on=key===k,any=!!FOCUS[k];const sb=OPT.lim?.85:OPT.look!=='gritty'?.4:.15;
  f.signs.forEach(m=>m.emissiveIntensity=OPT.lim?(on?1:any?.55:sb):on?sb+.4:any?sb*.3:sb);f.mats.forEach(m=>m.emissiveIntensity=on?1.7:any?.6:1.1);f.lights.forEach((l,i)=>l.intensity=f.base[i]*(on?1.6:any?.45:1))}}
 const curT=new THREE.Vector3();
-function go(k,instant){if(!V[k])return;if(k!=='play'&&PLAY&&PLAY.cur!==null)PLAY.stop();if(PROJ&&SLIDES.includes(k))PROJ.show(k);focusDept(k);const v=V[k];
+// a door pulls the camera to face it (Matt): one view per door, built on first use
+function doorView(o){const DH=o.geometry.parameters.height;const p=new THREE.Vector3(),n=new THREE.Vector3();o.getWorldPosition(p);o.getWorldDirection(n);n.y=0;n.normalize();const c=p.clone().addScaledVector(n,DH*1.55);
+ const nm=o.userData.door.toLowerCase().replace(/\b\w/g,x=>x.toUpperCase());return {p:[c.x,DH*.62,c.z],t:[p.x,DH*.55,p.z],f:58,cap:nm,sub:o.userData.link?'Tap the door again to open it':'Coming soon',lbl:nm,dept:o.userData.view}}
+function focusDoor(o){const k='door:'+o.userData.door;if(!V[k])V[k]=doorView(o);go(k);return k}
+function go(k,instant){if(!V[k])return;if(k!=='play'&&PLAY&&PLAY.cur!==null)PLAY.stop();if(PROJ&&SLIDES.includes(k))PROJ.show(k);focusDept(V[k].dept||k);const v=V[k];
  if(instant){cam.position.set(...v.p);curT.set(...v.t);cam.fov=v.f;tw=1}else{from={p:cam.position.clone(),t:curT.clone(),f:cam.fov};to={p:new THREE.Vector3(...v.p),t:new THREE.Vector3(...v.t),f:v.f};tw=0}
- cur=k;yaw=0;pitch=0;setCap(k);document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
- if(!STILL&&location.hash!=='#'+k)try{history.replaceState(null,'','#'+k)}catch(e){/* blocked in embeds (srcdoc, Google Sites): fine to skip */}}
+ cur=k;yaw=0;pitch=0;setCap(k);document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===(V[k].dept||k)));
+ if(!STILL&&!V[k].dept&&location.hash!=='#'+k)try{history.replaceState(null,'','#'+k)}catch(e){/* blocked in embeds (srcdoc, Google Sites): fine to skip */}}
 
 const clock=new THREE.Clock();
 function frame(t){for(const f of anim)f(t)}
@@ -776,7 +798,7 @@ if(ADJ&&!STILL){const box2=document.createElement('div');box2.id='adj';box2.styl
  cp.onclick=async()=>{try{await navigator.clipboard.writeText('projector '+out.textContent);cp.textContent='Copied'}catch{cp.textContent='Copy failed: type the numbers'}setTimeout(()=>cp.textContent='Copy numbers',1800)};
  box2.append(out,cp);document.getElementById('wrap').append(box2);show()}
 buildNav();
-if(STILL){navH();logoZ();if(q.get('slide')&&PROJ)PROJ.show(q.get('slide'));let k=q.get('view')||ORDER[STILL-1]||'lobby';if(q.has('play')&&PLAY){PLAY.snap(+q.get('play'));k=q.get('view')||'play'};cam.aspect=W/H;go(k,true);place(cam.position.clone(),curT,cam.fov);if(PLAY&&PLAY.cur!==null)PLAY.tick(3);frame(1.3);renderer.render(SCENE,cam);drawFx();document.title='done'}
+if(STILL){navH();logoZ();if(q.get('focus')){const o=PICK.filter(m=>m.userData.door===q.get('focus')&&isFinite(m.position.x)).pop();if(o){V['door:'+o.userData.door]=doorView(o);q.set('view','door:'+o.userData.door)}}if(q.get('slide')&&PROJ)PROJ.show(q.get('slide'));let k=q.get('view')||ORDER[STILL-1]||'lobby';if(q.has('play')&&PLAY){PLAY.snap(+q.get('play'));k=q.get('view')||'play'};cam.aspect=W/H;go(k,true);place(cam.position.clone(),curT,cam.fov);if(PLAY&&PLAY.cur!==null)PLAY.tick(3);frame(1.3);renderer.render(SCENE,cam);drawFx();document.title='done'}
 else{
  const nav=document.getElementById('nav');
  nav.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.k==='reset'){if(PLAY)PLAY.stop();go('lobby');return}go(b.dataset.k===cur?'lobby':b.dataset.k)});
@@ -792,7 +814,7 @@ else{
  cvs.addEventListener('pointermove',e=>{if(!drag)return;yaw=drag.yaw+(e.clientX-drag.x)*.004;pitch=drag.pitch-(e.clientY-drag.y)*.004});
  const ray=new THREE.Raycaster(),ndc=new THREE.Vector2();
  cvs.addEventListener('pointerup',e=>{const moved=drag&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>6;drag=null;if(moved)return;const r=cvs.getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(ndc,cam);
-  const hit=ray.intersectObjects(PICK,false)[0];if(hit&&hit.object.userData.link&&cur===hit.object.userData.view){window.__go(hit.object.userData.link,'Open '+(hit.object.userData.linkName||'the page'));return}if(hit&&hit.object.userData.view)go(hit.object.userData.view===cur?'lobby':hit.object.userData.view)});
+  const hit=ray.intersectObjects(PICK,false)[0];if(hit&&hit.object.userData.door){const o=hit.object,k='door:'+o.userData.door;if(cur!==k)focusDoor(o);else if(o.userData.link)window.__go(o.userData.link,'Open '+(o.userData.linkName||'the page'));else go(o.userData.view);return}if(hit&&hit.object.userData.view)go(hit.object.userData.view===cur?'lobby':hit.object.userData.view)});
  // hover explainers: mouse hover shows them; on touch a tap shows them for a moment
  {const tipEl=document.getElementById('tip');let tt=null,lastXY=null,hovering=null;const tr=new THREE.Raycaster(),tn=new THREE.Vector2();
   const show=(txt,x,y,ms)=>{if(!txt){tipEl.classList.remove('on');return}tipEl.textContent=txt;const r=tipEl.getBoundingClientRect();let L=x+16,T=y+18;if(L+r.width>innerWidth-8)L=x-r.width-16;if(T+r.height>innerHeight-8)T=y-r.height-14;tipEl.style.left=Math.max(8,L)+'px';tipEl.style.top=Math.max(8,T)+'px';tipEl.classList.add('on');clearTimeout(tt);if(ms)tt=setTimeout(()=>tipEl.classList.remove('on'),ms)};

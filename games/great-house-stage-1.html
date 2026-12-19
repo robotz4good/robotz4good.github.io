@@ -545,7 +545,7 @@ const GAMES=MODES.map(m=>({name:m.name,phases:[m.phase]}));
 /* ================= FLOW: sign in, three games, results, form ================= */
 const FORM_LINK="https://docs.google.com/forms/d/e/1FAIpQLSexHrH2colKDQdeSKhlKxDuWnrc7EL_wPRi-4P93F2vnVcg0g/viewform?usp=pp_url&entry.718226309=LAST&entry.168965934=FIRST&entry.572898618=SECTION&entry.2004249970=999&entry.1841713249=RESULT";
 const WHO={last:"",first:"",sec:""};let T0=0;
-const INTRO=[{h:"THE GREAT HOUSE",p:"Look back at the reading and your notes."}];
+const INTRO=[{h:"THE GREAT HOUSE",p:"Stage 1 · Pharaohs, Gods, and Pyramids (5.2)"}];
 const MNAMES=["The Pharaoh's Power","Gods and the Afterlife","Mummies and Medicine","Building the Pyramids","Daily Life"];
 const ACT=[[0,5],[5,11],[11,14],[14,18],[18,20]],NQ=ACT.map(a=>a[1]-a[0]);
 function signIn(msg){PAUSE=true;$("ov").innerHTML=`<div class="card"><h1 style="font-family:Cinzel,Georgia,serif;font-weight:900;color:#a8740a">THE GREAT HOUSE</h1><h2>STAGE 1 · PHARAOHS, GODS, AND PYRAMIDS (5.2) · 20 QUESTIONS</h2>${msg?`<p style="color:#c03a2a;font-weight:700">${msg}</p>`:"<p>Sign in: LAST name first, then FIRST name. Then choose your section.</p>"}

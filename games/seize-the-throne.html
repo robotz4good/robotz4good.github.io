@@ -726,7 +726,7 @@ const GAMES=[{name:"SEIZE THE THRONE",phases:[WORLD]}];
 /* ================= FLOW: sign in, three games, results, form ================= */
 const FORM_LINK="https://docs.google.com/forms/d/e/1FAIpQLSexHrH2colKDQdeSKhlKxDuWnrc7EL_wPRi-4P93F2vnVcg0g/viewform?usp=pp_url&entry.718226309=LAST&entry.168965934=FIRST&entry.572898618=SECTION&entry.2004249970=999&entry.1841713249=RESULT";
 const WHO={last:"",first:"",sec:""};let T0=0;
-const INTRO=[{h:"SEIZE THE THRONE",p:"Look back at the reading and your notes."}];
+const INTRO=[{h:"SEIZE THE THRONE",p:"Ancient Egypt. You are Horus, and Set wants to steal the throne of Upper and Lower Egypt. Ride your chariot to the yellow markers to start each mission. Eight missions, forty questions."}];
 const MNAMES=["The Test","Weapons of War","Three Days, Three Nights","Drop Your Weapons","Some Other Way","The Accusation","Twice More","Lord of All the Earth"];
 const ACT=[[0,5],[5,7],[7,13],[13,21],[21,25],[25,30],[30,35],[35,40]],NQ=ACT.map(a=>a[1]-a[0]);
 function signIn(msg){PAUSE=true;$("ov").innerHTML=`<div class="card"><h1 style="font-family:Cinzel,Georgia,serif;font-weight:900;color:#a8740a">SEIZE THE THRONE</h1><h2>THE OSIRIS MYTH · THE BATTLE BETWEEN HORUS AND SET · THE FINAL JUDGMENT · 40 QUESTIONS</h2>${msg?`<p style="color:#c03a2a;font-weight:700">${msg}</p>`:"<p>Sign in: LAST name first, then FIRST name. Then choose your section.</p>"}

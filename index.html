@@ -875,13 +875,47 @@ function openShelf(k){const S=SHELF[k],el=document.getElementById('shelfP');if(!
  el.classList.toggle('nobooks',!S.books);el.hidden=false}
 
 // opening a door (Matt): the door swings open, light spills out, the camera walks in, then the page goes straight to the room (no preview link)
+
+// office behind a door (Matt): low-poly people at work, seen as the door swings open; built once per door, flat colors, one light
+// the office lives in its own little scene and is drawn into the doorway like a portal (the lobby wall is solid behind each door)
+let OFFICE=null;
+function buildOffice(DW,DH){if(OFFICE)return OFFICE;const OS=new THREE.Scene();OS.background=new THREE.Color(0xf4efe4);OS.add(new THREE.AmbientLight(0xffffff,.9));const g=new THREE.Group();OS.add(g);const D=3.4,W=3.4,H=Math.max(DH+.6,2.9);
+ const L=c=>new THREE.MeshLambertMaterial({color:c}),bx=(w,h,d,m,x,y,z,par=g)=>{const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);b.position.set(x,y,z);par.add(b);return b};
+ const wallM=L(0xe9e2d0),floorM=L(0x5b6b7a);
+ bx(W,.02,D,floorM,0,.01,0);bx(W,.02,D,L(0xf4f1ea),0,H,0);bx(W,H,.05,wallM,0,H/2,-D/2);for(const sx of[-1,1])bx(.05,H,D,L(0xdfd6c2),sx*W/2,H/2,0);
+ bx(1.2,.04,.4,new THREE.MeshBasicMaterial({color:0xffffff}),0,H-.03,-.2); // ceiling panel
+ const lt=new THREE.PointLight(0xfff1d6,6,8,1.4);lt.position.set(0,H-.4,0);g.add(lt);
+ // whiteboard with colorful notes
+ const [wc,wg]=cv(512,256);wg.fillStyle='#fbfbf8';wg.fillRect(0,0,512,256);const cols=['#2563eb','#dc2626','#16a34a','#f59e0b'];for(let i=0;i<9;i++){wg.strokeStyle=cols[i%4];wg.lineWidth=6;wg.beginPath();let x=30+(i%3)*160,y=40+Math.floor(i/3)*70;wg.moveTo(x,y);for(let k=0;k<6;k++)wg.lineTo(x+k*20,y+(k%2?-14:10));wg.stroke()}
+ for(let i=0;i<5;i++){wg.fillStyle=['#fde68a','#a7f3d0','#bfdbfe','#fecaca','#ddd6fe'][i];wg.fillRect(380+(i%2)*60,30+i*40,50,34)}
+ const wb=new THREE.Mesh(new THREE.PlaneGeometry(1.8,.9),new THREE.MeshBasicMaterial({map:tex(wc)}));wb.position.set(.3,1.55,-D/2+.04);g.add(wb);
+ const skins=[0x8d5524,0xe0ac69,0xc68642,0xf1c27d],shirts=[0x2563eb,0x16a34a,0xdc2626,0x9333ea],people=[];
+ const person=(x,z,ry,k,sit)=>{const q=new THREE.Group();q.position.set(x,0,z);q.rotation.y=ry;g.add(q);const sh=L(shirts[k]),sk=L(skins[k]);
+  if(sit){bx(.42,.05,.42,L(0x333333),0,.45,0,q);bx(.42,.45,.05,L(0x333333),0,.68,.2,q)}
+  bx(.12,sit?.45:.8,.14,L(0x1f2937),-.08,sit?.22:.4,sit?-.12:0,q);bx(.12,sit?.45:.8,.14,L(0x1f2937),.08,sit?.22:.4,sit?-.12:0,q);
+  const torso=bx(.36,.5,.22,sh,0,sit?.75:1.05,0,q);const head=new THREE.Mesh(new THREE.SphereGeometry(.13,10,8),sk);head.position.set(0,sit?1.13:1.43,0);q.add(head);
+  const hair=new THREE.Mesh(new THREE.SphereGeometry(.135,10,6,0,Math.PI*2,0,Math.PI/2),L([0x1a1a1a,0x4a2a12,0x2a1a0a,0x6b4423][k]));hair.position.copy(head.position);hair.position.y+=.02;q.add(hair);
+  const arms=[-1,1].map(sx=>{const a=new THREE.Group();a.position.set(sx*.23,sit?.95:1.25,0);q.add(a);bx(.09,.42,.09,sh,0,-.2,0,a);return a});people.push({q,head,arms,sit,ph:Math.random()*6});return q};
+ const desk=(x,z,ry,k)=>{const d=new THREE.Group();d.position.set(x,0,z);d.rotation.y=ry;g.add(d);bx(1.1,.05,.6,L(0xb08850),0,.74,0,d);for(const sx of[-.5,.5])for(const sz of[-.25,.25])bx(.05,.72,.05,L(0x555555),sx,.36,sz,d);
+  bx(.5,.32,.03,L(0x111111),0,1.0,-.2,d);const sc=new THREE.Mesh(new THREE.PlaneGeometry(.46,.28),new THREE.MeshBasicMaterial({color:[0x7dd3fc,0x86efac,0xfde68a,0xc4b5fd][k]}));sc.position.set(0,1.0,-.183);d.add(sc);bx(.4,.02,.14,L(0x222222),0,.775,.08,d);person(0,.5,Math.PI,k,true).position.set(0,0,.5);d.add(people[people.length-1].q);people[people.length-1].q.position.set(0,0,.48);people[people.length-1].q.rotation.y=Math.PI};
+ desk(-1.0,-.4,0,0);desk(1.0,-.1,0,1);desk(-.9,.95,0,2);
+ const st=person(.5,-D/2+.75,0,3,false);st.rotation.y=Math.PI*.15; // standing at the whiteboard
+ const plant=new THREE.Mesh(new THREE.ConeGeometry(.25,.6,6),L(0x2f855a));plant.position.set(W/2-.35,.6,-D/2+.35);g.add(plant);bx(.3,.3,.3,L(0x8b5a2b),W/2-.35,.15,-D/2+.35);
+ anim.push(t=>{if(!g.visible)return;for(const P of people){if(P.sit){P.arms.forEach((a,i)=>a.rotation.x=-1.1+Math.sin(t*14+P.ph+i*2)*.18);P.head.rotation.x=Math.sin(t*1.3+P.ph)*.08}else{P.arms[1].rotation.x=-1.6+Math.sin(t*2+P.ph)*.3;P.arms[1].rotation.z=.3;P.head.rotation.y=Math.sin(t*.8)*.4}}});
+ const rt=new THREE.WebGLRenderTarget(4,4);const vc=new THREE.PerspectiveCamera();vc.matrixAutoUpdate=false;const OF=new THREE.Matrix4().makeTranslation(0,0,D/2),tmpM=new THREE.Matrix4();
+ const mat=new THREE.ShaderMaterial({uniforms:{map:{value:rt.texture},res:{value:new THREE.Vector2(1,1)}},vertexShader:'void main(){gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',fragmentShader:'uniform sampler2D map;uniform vec2 res;void main(){gl_FragColor=texture2D(map,gl_FragCoord.xy/res);}',toneMapped:false,fog:false});
+ OFFICE={OS,g,rt,vc,mat,draw(doorM){const sz=renderer.getDrawingBufferSize(new THREE.Vector2());const k=PHONE?.6:1;const w=Math.max(4,Math.round(sz.x*k)),h=Math.max(4,Math.round(sz.y*k));if(rt.width!==w||rt.height!==h)rt.setSize(w,h);mat.uniforms.res.value.set(sz.x,sz.y);
+  cam.updateMatrixWorld();tmpM.copy(doorM).invert();vc.matrixWorld.copy(OF).multiply(tmpM).multiply(cam.matrixWorld);vc.matrixWorldInverse.copy(vc.matrixWorld).invert();vc.projectionMatrix.copy(cam.projectionMatrix);vc.projectionMatrixInverse.copy(cam.projectionMatrixInverse);
+  const was=renderer.getRenderTarget();renderer.setRenderTarget(rt);renderer.render(OS,vc);renderer.setRenderTarget(was)}};
+ return OFFICE}
 function enterDoor(o){if(o.userData.opening)return;o.userData.opening=1;const DH=o.geometry.parameters.height,DW=o.geometry.parameters.width,link=o.userData.link;
  const p=new THREE.Vector3(),n=new THREE.Vector3();o.getWorldPosition(p);o.getWorldDirection(n);n.y=0;n.normalize();
- let lt=o.userData.lightP;if(!lt){lt=new THREE.Mesh(new THREE.PlaneGeometry(DW*.98,DH*.99),new THREE.MeshBasicMaterial({color:0xfff2cc,toneMapped:false,fog:false}));lt.position.copy(p).addScaledVector(n,-.03);lt.rotation.copy(o.rotation);SCENE.add(lt);o.userData.lightP=lt}lt.visible=true;
+ const OFc=buildOffice(DW,DH);let lt=o.userData.lightP;if(!lt){lt=new THREE.Mesh(new THREE.PlaneGeometry(DW,DH),OFc.mat);lt.position.copy(p).addScaledVector(n,-.035);lt.rotation.copy(o.rotation);lt.frustumCulled=false;SCENE.add(lt);o.userData.lightP=lt;
+  const dm=new THREE.Matrix4().compose(new THREE.Vector3(p.x-n.x*.035,0,p.z-n.z*.035),o.quaternion.clone(),new THREE.Vector3(1,1,1));anim.push(()=>{if(lt.visible)OFc.draw(dm)})}lt.visible=true;
  let pv=o.userData.pivot;if(!pv){pv=new THREE.Group();const side=new THREE.Vector3(1,0,0).applyQuaternion(o.quaternion);pv.position.copy(p).addScaledVector(side,-DW/2);pv.position.y=0;pv.rotation.copy(o.rotation);SCENE.add(pv);pv.attach(o);o.userData.pivot=pv;o.userData.ry0=pv.rotation.y}
- const c=p.clone().addScaledVector(n,.25),k='enter:'+o.userData.door;V[k]={p:[c.x,DH*.5,c.z],t:[p.x-n.x*3,DH*.48,p.z-n.z*3],f:62,cap:o.userData.linkName||'',sub:'Opening...',lbl:o.userData.linkName||'',dept:o.userData.view};
+ const c=p.clone().addScaledVector(n,.3),k='enter:'+o.userData.door;V[k]={p:[c.x,DH*.52,c.z],t:[p.x-n.x*4,DH*.45,p.z-n.z*4],f:70,cap:o.userData.linkName||'',sub:'Opening...',lbl:o.userData.linkName||'',dept:o.userData.view};
  const fx=document.getElementById('enterFx');const t0=performance.now();
- const step=()=>{const u=(performance.now()-t0)/1000;pv.rotation.y=o.userData.ry0+Math.min(1,u/.7)**.7*1.75; /* swings in, away from the viewer */if(u>.35&&cur!==k)go(k);fx.style.opacity=Math.max(0,Math.min(1,(u-.95)/.45));if(u<1.45)requestAnimationFrame(step);else leave()};requestAnimationFrame(step);
+ const step=()=>{const u=(performance.now()-t0)/1000;pv.rotation.y=o.userData.ry0+Math.min(1,u/.7)**.7*1.75; /* swings in, away from the viewer */if(u>.35&&cur!==k)go(k);fx.style.opacity=Math.max(0,Math.min(1,(u-1.75)/.4));if(u<2.15)requestAnimationFrame(step);else leave()};requestAnimationFrame(step);
  const leave=()=>{if(window.top===window){location.href=link;return}let w=null;try{w=window.open(link,'_blank','noopener')}catch(e){}if(!w&&window.__go)window.__go(link,'Open '+(o.userData.linkName||'the page'));setTimeout(()=>resetDoor(o),900)}}
 function resetDoor(o){if(o.userData.pivot)o.userData.pivot.rotation.y=o.userData.ry0;if(o.userData.lightP)o.userData.lightP.visible=false;o.userData.opening=0;const fx=document.getElementById('enterFx');if(fx)fx.style.opacity=0;if(cur&&String(cur).startsWith('enter:'))go('door:'+o.userData.door,true)}
 addEventListener('pageshow',()=>{for(const o of PICK)if(o.userData.pivot)resetDoor(o)});

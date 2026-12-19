@@ -953,7 +953,7 @@ JLS.forEach(sideCut);JRS.forEach(J=>glassDoors(J));
   else{const J=JLS[Math.floor(Math.random()*JLS.length)],top=Math.random()<0.5;x=WX+5+Math.random()*(BL-10);z=top?J.z0+1.1:J.z1-1.1;ry=top?Math.PI/2:-Math.PI/2}
   if(picks.some(q=>Math.hypot(q[0]-x,q[1]-z)<GAP))continue;picks.push([x,z,ry])}
  const NSP=Math.max(3,SPRITES.length),NR=Math.max(3,Math.min(Math.round(picks.length/3),picks.length-NSP-3));// about a third of the bins are ridable
- const kinds=picks.map((_,i)=>i<NR?'ride':i<NR+NSP?'sprite':'hide');for(let i=kinds.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[kinds[i],kinds[j]]=[kinds[j],kinds[i]]}
+ const NRS=Math.max(0,picks.length-NR-NSP);const kinds=picks.map((_,i)=>i<NRS?'ride':i<NRS+NSP?'sprite':'hide');for(let i=kinds.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[kinds[i],kinds[j]]=[kinds[j],kinds[i]]}
  // never hide a buddy where one was hidden last visit
  let last=[];try{last=JSON.parse(localStorage.getItem('hall-lastsp')||'[]')}catch(_){}const wasUsed=q=>last.some(l=>Math.hypot(l[0]-q[0],l[1]-q[1])<5);
  kinds.forEach((k,i)=>{if(k==='sprite'&&wasUsed(picks[i])){const j=kinds.findIndex((k2,j)=>k2==='hide'&&!wasUsed(picks[j]));if(j>=0){kinds[j]='sprite';kinds[i]='hide'}}});

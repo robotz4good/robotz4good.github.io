@@ -450,14 +450,16 @@ function shelves(th,SH,span,yTop){const [x,z,ry]=wallPt(th,SH,.2);const g=new TH
   mesh(new THREE.CylinderGeometry(.042,.06,.11,16),std(o.coat,.7),0,.09,0,q);
   if(o.toga){const t=mesh(new THREE.CylinderGeometry(.044,.062,.1,16,1,true,-.6,2.2),std(0xf5f0e1,.8),0,.09,.003,q)}
   if(o.collar)mesh(new THREE.BoxGeometry(.05,.025,.02),std(o.collar,.6),0,.135,.04,q);
+  if(o.tie)mesh(new THREE.BoxGeometry(.012,.05,.01),std(o.tie,.6),0,.115,.05,q);
+  if(o.arms){const cm=std(o.coat,.7);const a1=mesh(new THREE.CapsuleGeometry(.016,.085,4,8),cm,0,.095,.055,q);a1.rotation.z=Math.PI/2+.12;const a2=mesh(new THREE.CapsuleGeometry(.016,.085,4,8),cm,0,.083,.06,q);a2.rotation.z=Math.PI/2-.12;for(const sx of[-1,1])mesh(new THREE.SphereGeometry(.014,10,8),std(o.skin,.6),sx*.05,sx>0?.098:.08,.062,q)}
   mesh(new THREE.CylinderGeometry(.012,.012,.03,8),std(o.skin,.6),0,.155,0,q);
   const hd=grp(0,.215);q.add(hd);hd.position.set(0,.215,0);g.remove(hd);q.add(hd);
   mesh(new THREE.SphereGeometry(.07,20,16),std(o.skin,.55),0,0,0,hd);
   const [fc,fq]=cv(128,128);fq.fillStyle='#1b1b1b';for(const ex of[44,84]){fq.beginPath();fq.arc(ex,58,7,0,7);fq.fill()}fq.fillStyle='#fff';for(const ex of[46,86]){fq.beginPath();fq.arc(ex,55,2.4,0,7);fq.fill()}
-  fq.strokeStyle='#5a2a1a';fq.lineWidth=4;fq.beginPath();fq.arc(64,74,16,.2,Math.PI-.2);fq.stroke();
+  fq.strokeStyle='#5a2a1a';fq.lineWidth=4;fq.beginPath();if(o.scowl){fq.arc(64,98,16,Math.PI+.5,-.5)}else fq.arc(64,74,16,.2,Math.PI-.2);fq.stroke();
   if(o.beard){fq.fillStyle=o.beard;fq.beginPath();fq.moveTo(26,78);fq.quadraticCurveTo(64,140,102,78);fq.quadraticCurveTo(64,104,26,78);fq.fill();fq.fillRect(44,76,40,8)}
   if(o.mous){fq.fillStyle=o.mous;fq.fillRect(46,74,36,7)}
-  if(o.brows){fq.strokeStyle=o.brows;fq.lineWidth=5;for(const ex of[44,84]){fq.beginPath();fq.moveTo(ex-10,42);fq.lineTo(ex+10,42);fq.stroke()}}
+  if(o.brows){fq.strokeStyle=o.brows;fq.lineWidth=o.scowl?7:5;for(const ex of[44,84]){const d=ex<64?1:-1;fq.beginPath();if(o.scowl){fq.moveTo(ex-15*d,16);fq.lineTo(ex+13*d,30)}else{fq.moveTo(ex-10,42);fq.lineTo(ex+10,42)}fq.stroke()}}
   const ft=new THREE.CanvasTexture(fc);ft.colorSpace=THREE.SRGBColorSpace;const face=mesh(new THREE.CircleGeometry(.062,24),new THREE.MeshStandardMaterial({map:ft,transparent:true,roughness:.6}),0,-.004,.068,hd);
   const hm=std(o.hairCol,.8);
   if(o.hair==='cap'||o.hair==='bun'||o.hair==='side'){const c=mesh(new THREE.SphereGeometry(.074,20,12,0,Math.PI*2,0,Math.PI*.42),hm,0,.004,-.004,hd);c.rotation.x=-.25}
@@ -465,6 +467,10 @@ function shelves(th,SH,span,yTop){const [x,z,ry]=wallPt(th,SH,.2);const g=new TH
   if(o.hair==='side')mesh(new THREE.BoxGeometry(.05,.02,.05),hm,-.03,.065,.03,hd).rotation.z=.4;
   if(o.hair==='wig'){mesh(new THREE.SphereGeometry(.075,20,12,0,Math.PI*2,0,Math.PI*.4),hm,0,.004,-.006,hd);for(const sx of[-1,1])for(const sy of[.0,-.035,-.07])mesh(new THREE.SphereGeometry(.026,10,8),hm,sx*.07,sy,-.012,hd)}
   if(o.hair==='tied'){mesh(new THREE.SphereGeometry(.075,20,12,0,Math.PI*2,0,Math.PI*.45),hm,0,.004,-.008,hd);for(const sx of[-1,1])mesh(new THREE.CylinderGeometry(.016,.016,.04,10),hm,sx*.068,-.01,-.01,hd).rotation.x=Math.PI/2;mesh(new THREE.BoxGeometry(.03,.03,.01),std(0x111111,.6),0,-.02,-.078,hd)}
+  if(o.hair==='full'){const c=mesh(new THREE.SphereGeometry(.076,20,12,0,Math.PI*2,0,Math.PI*.5),hm,0,.002,-.006,hd);c.rotation.x=-.3;for(const sx of[-1,1]){const t=mesh(new THREE.SphereGeometry(.03,10,8),hm,sx*.062,-.012,-.018,hd);t.scale.set(.7,1.3,1)}}
+  if(o.glasses){const gm=std(0x1b1b1b,.3,.6),lm=new THREE.MeshStandardMaterial({color:0x8fb3c9,roughness:.1,metalness:.2,transparent:true,opacity:.45});for(const sx of[-1,1]){mesh(new THREE.TorusGeometry(.017,.0035,6,18),gm,sx*.023,.008,.069,hd);mesh(new THREE.CircleGeometry(.016,16),lm,sx*.023,.008,.068,hd)}mesh(new THREE.BoxGeometry(.012,.003,.003),gm,0,.012,.07,hd)}
+  if(o.hat){const hb=std(0x111111,.6),hr=std(0xc81e1e,.6);mesh(new THREE.CylinderGeometry(.105,.105,.007,28),hb,0,.042,-.004,hd);mesh(new THREE.CylinderGeometry(.06,.068,.065,24),hb,0,.078,-.004,hd);mesh(new THREE.CylinderGeometry(.069,.069,.016,24),hr,0,.055,-.004,hd);
+   const pc=mesh(new THREE.PlaneGeometry(.034,.022),label('PRESS',.034,.022,'#111','#f4e9a8'),.03,.068,.058,hd);pc.rotation.set(-.15,.35,.12)}
   if(o.hair==='bald'){const f=mesh(new THREE.TorusGeometry(.066,.014,8,20,Math.PI*1.2),hm,0,-.012,-.005,hd);f.rotation.set(Math.PI/2,0,Math.PI*.9)}
   hd.userData.bob=R()*6;(window.__BOBS=window.__BOBS||[]).push(hd);
   return tip(q,o.tip)};
@@ -489,6 +495,7 @@ function shelves(th,SH,span,yTop){const [x,z,ry]=wallPt(th,SH,.2);const g=new TH
  const metronome=(px,py)=>{const q=grp(px,py);const b2=mesh(new THREE.ConeGeometry(.08,.24,4),std(0x6b3a1f,.6),0,.12,0,q);b2.rotation.y=Math.PI/4;const arm=mesh(new THREE.BoxGeometry(.008,.18,.008),std(0xd4d4d4,.3,.8),0,.15,.045,q);arm.rotation.z=.25;(window.__METRO=window.__METRO||[]).push(arm);return tip(q,'Music theory: a metronome')};
  const owl=(px,py)=>{const q=grp(px,py);const br=std(0x8a6a44,.7);mesh(new THREE.CapsuleGeometry(.05,.06,4,12),br,0,.08,0,q);mesh(new THREE.SphereGeometry(.05,16,12),br,0,.17,0,q);for(const sx of[-1,1]){mesh(new THREE.CircleGeometry(.02,14),std(0xfff1c1,.5),sx*.022,.175,.047,q);mesh(new THREE.CircleGeometry(.009,10),std(0x111111,.5),sx*.022,.175,.049,q);mesh(new THREE.ConeGeometry(.012,.03,6),br,sx*.03,.22,0,q)}mesh(new THREE.ConeGeometry(.008,.02,6),std(0xe0a030,.5),0,.155,.05,q).rotation.x=Math.PI/2;return tip(q,'Mythology: the owl of wisdom from Greek myths')};
  const L0=ys[0],L1=ys[1]??null,hw=W/2,SB=Math.min(1.45,Hs[0]/.3);
+ window.__bobble=bobble;
  // lower shelf (tallest gap): big bobbleheads of long-dead thinkers + objects
  bobble(-hw+.3,L0+.02,{plate:'SOCRATES',skin:0xe0b48f,coat:0xf5f0e1,toga:true,hair:'bald',hairCol:0xdedede,beard:'#e6e6e6',brows:'#cfcfcf',tip:'Socrates (c. 470-399 BC): philosophy by asking questions',s:SB});
  bobble(-hw+.8,L0+.02,{plate:'JAMES MADISON',skin:0xf1d3bd,coat:0x111111,collar:0xffffff,hair:'tied',hairCol:0xe5e5e5,tip:'James Madison (1751-1836): chief drafter of the U.S. Constitution',s:SB});
@@ -524,7 +531,7 @@ function wallPlaque(th,t,lines,pw,ph,yc){const [x,z,ry]=wallPt(th,t,.035);
 function tinkerWall(th){FOCUS.k={mats:[],signs:[],lights:[]};
  const SH=N>16?0:.6,span=N>16?6.4:Math.min(FW-1.6,5.2),len=(span-.6)/2; // Matt: keep everything clear of the front-wall doors (shifted toward the back)
  for(const [kind,t] of[['code',SH-(len/2+.3)],['bots',SH+len/2+.3]]){const [x,z,ry]=wallPt(th,t,N>16?RC*(1-Math.cos(len/2/RC))+.05:.02);const p=new THREE.Group();p.position.set(x,0,z);p.rotation.y=ry;scene.add(p);
-  p.userData.tip=kind==='code'?'Code bench: screens of code and charts for new builds':'Robot bench: one robot solders a board while another is taken apart for repair';TIPS.push(p);p.position.y=.2;for(const sx of[-len/2+.06,len/2-.06])box(.06,.2,.84,dk,sx,-.1,.45,p);desk(p,len,kind,true);mess(p,len,kind)} // standing-height benches, clear floor, no chairs or floor robots (Matt)
+  p.userData.tip=kind==='code'?'Code bench: screens of code and charts for new builds':'Robot bench: one robot solders a board while another is taken apart for repair';TIPS.push(p);if(kind==='code')window.__codeBench=[p,len];p.position.y=.2;for(const sx of[-len/2+.06,len/2-.06])box(.06,.2,.84,dk,sx,-.1,.45,p);desk(p,len,kind,true);mess(p,len,kind)} // standing-height benches, clear floor, no chairs or floor robots (Matt)
  // tape across the Tinkerer's Table: two posts with sagging strips, between the benches and the rover lane
  {const [tx,tz,tr]=wallPt(th,SH,1.35);const tg=new THREE.Group();tg.position.set(tx,0,tz);tg.rotation.y=tr;scene.add(tg);const W=span+.2,pm=std(0xf59e0b,.6);
   for(const sx of[-W/2,W/2]){box(.07,.85,.07,pm,sx,.425,0,tg);box(.3,.05,.3,std(0x222222,.8),sx,.025,0,tg)}
@@ -532,6 +539,8 @@ function tinkerWall(th){FOCUS.k={mats:[],signs:[],lights:[]};
  const tw2=Math.min(span,3.6*TS);const [x,z,ry]=wallPt(th,0,N>16?RC*(1-Math.cos(tw2/2/RC))+.08:.08);const sY=window.SIGN_Y??3.25,sH=window.SIGN_H??tw2*460/1700,sW=Math.min(tw2,window.SIGN_W??tw2);const sm=signMat(2048,Math.round(2048*sH/sW),{main:"TINKERER'S TABLE",col:0xb48cff});const ksg=hangSign(scene,th,sW,sH,sY,sm,'k');FOCUS.k.signs.push(sm);
  {const Wsh=span+.3,room=(SH-Wsh/2-.1)-(-FW/2+.15),pw=Math.min(1.15,room),ph=1.8,tp=(SH-Wsh/2-.1)-pw/2;wallPlaque(th,tp,['AI','CODES.','HUMANS','BUILD.'],pw,ph,2.1)} // wide plaque, big text, fills the brick/tile gap left of the shelves (Matt)
  shelves(th,SH,span,sY+.1);
+ // standalone reporter bobblehead on the code bench (Matt): bald, scowling, original face, plain round glasses, fedora with PRESS card, arms crossed; no tattoos, no name
+ if(window.__bobble&&window.__codeBench){const [cb,cl]=window.__codeBench;const rb=window.__bobble(0,0,{plate:'REPORTER',skin:0xd9a88a,coat:0x111111,collar:0xdde8ee,tie:0x111111,arms:true,hair:'none',hairCol:0x4a3426,glasses:true,brows:'#2a1e16',scowl:true,hat:true,tip:'Reporter: ask hard questions.',s:1.7});rb.parent.remove(rb);cb.add(rb);rb.position.set(-cl/2+.2,.93,.5);rb.rotation.y=.35}
  const [lx,lz]=wallPt(th,0,1.5);const L=new THREE.PointLight(0xb48cff,4,7,2);L.position.set(lx,4.4,lz);scene.add(L);FOCUS.k.lights.push(L);
  const mat=new THREE.Mesh(new THREE.PlaneGeometry(span,2.6),std(0x1c1c1c,.95));const [mx,mz]=wallPt(th,SH,1.3);mat.rotation.x=-Math.PI/2;mat.rotation.z=ry;mat.position.set(mx,.005,mz);scene.add(mat);
  V.k=camFor(th,{cap:"TINKERER'S TABLE",sub:K_SUB,lbl:'Tinkerers'},1.6)}

@@ -54,12 +54,14 @@ body.player #slides{bottom:calc(var(--navh,80px) + 10px);gap:10px}
 @keyframes ej{0%{transform:translateY(0)}30%,55%{transform:translateY(-34px) rotate(0)}100%{transform:translateY(0)}}
 body.proj nav{left:auto;right:0;margin:0;max-width:min(460px,55vw);grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:560px){body.proj nav{grid-template-columns:1fr;max-width:44vw}}
+#tip{position:fixed;z-index:20;pointer-events:none;max-width:min(300px,80vw);padding:10px 14px;border-radius:12px;background:rgba(12,14,18,.62);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.28);color:#fff;font:700 17px/1.3 Inter,system-ui,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.35);opacity:0;transition:opacity .12s}
+#tip.on{opacity:1}
 </style></head><body>
 <div id="wrap"><canvas id="gl"></canvas><canvas id="fx"></canvas>
 <button id="optBtn" type="button" aria-expanded="false" aria-controls="opts">Views</button>
 <div id="opts"></div>
 <div id="proj"><div id="slides" role="group" aria-label="Slides"></div><canvas id="projC" width="600" height="500" aria-hidden="true"></canvas></div>
-<nav id="nav"></nav></div>
+<nav id="nav"></nav><div id="tip" role="tooltip"></div></div>
 <script>/* links leave the page through a real <a> the viewer taps: Safari blocks window.open from inside the Claude viewer */
 (function(){let b=null,a=null;
  function mk(){b=document.createElement('div');b.id='golink';b.setAttribute('role','dialog');b.setAttribute('aria-label','Open link');
@@ -91,7 +93,7 @@ const CHOICES={shape:[['projector','Projector'],['hex','Hexagon'],['oct','Octago
 const LABEL={shape:'SHAPE',layout:'LAYOUT',door:'DOORS',text:'TEXT',look:'LOOK'};
 
 let PROJ=null,PLAY=null;
-let PICK=[],FOCUS={},blink=[],anim=[],world=null,V={};
+let TIPS=[],PICK=[],FOCUS={},blink=[],anim=[],world=null,V={};
 const cv=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return [c,c.getContext('2d')]};
 const tex=(c,rx=1,ry=1)=>{const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx,ry);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t};
 const G=()=>!OPT.clean; // grime on?
@@ -181,6 +183,10 @@ const FILES=[
 ];
 // doors that open a real page (new tab). Add more here: 'DOOR NAME':'https://...'
 const LINKS={'IMMERSIVE EXPERIENCES':'https://robotz4good.github.io/room.html'};
+// hover explainers (tap on phones): short, plain words
+const TIP={'IMAGE SORTING':'Image Sorting: sort and label class pictures','ROBOT RUBRIC REPAIR':'Robot Rubric Repair: fix up a rubric with robot help','UI MODS':'UI Mods: change how your room looks and works',
+ 'CONTENT GAMES':'Content Games: review games made from class material','IMMERSIVE EXPERIENCES':'Immersive Experiences: walk through a 3D classroom. Tap to open.','NOTES SUPPORT':'Notes Support: games that reward good notes',
+ t:'Dept. 1: tools for teachers',s:'Dept. 2: tools for students',k:"Dept. 3: Tinkerer's Table, where custom builds get made (under construction)"};
 const DEPTS={
  s:{view:'s',col:0x3fd6ff,name:'STUDENT RESOURCES',n:2,rooms:['CONTENT GAMES','IMMERSIVE EXPERIENCES','NOTES SUPPORT'],cap:'DEPT. 2 · STUDENTS',sub:'Games · Immersive · Notes',lbl:'Students'},
  t:{view:'t',col:0xffb43a,name:'TEACHER RESOURCES',n:1,rooms:['IMAGE SORTING','ROBOT RUBRIC REPAIR','UI MODS'],cap:'DEPT. 1 · TEACHERS',sub:'Image sorting · Rubric repair · UI mods',lbl:'Teachers'},
@@ -190,7 +196,7 @@ function build(){
 seed=1234567;PROJ=null;if(PLAY)PLAY.stop(true);PLAY=null;
 const PM=OPT.shape==='projector',SH=PM?'hex':OPT.shape; // projector mode is the hexagon room with a slide projector
 if(world){SCENE.remove(world);world.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material)[].concat(o.material).forEach(m=>{for(const k of['map','emissiveMap','bumpMap'])if(m[k])m[k].dispose();m.dispose()});if(o.shadow&&o.shadow.map)o.shadow.map.dispose()})}
-PICK=[];FOCUS={};blink=[];anim=[];
+PICK=[];TIPS=[];FOCUS={};blink=[];anim=[];
 world=new THREE.Group();SCENE.add(world);const scene=world;
 OPT.lim=OPT.look==='liminal';OPT.clean=OPT.look==='clean'||OPT.lim;OPT.magic=OPT.look==='magic';const clean=OPT.clean,magic=OPT.magic,lim=OPT.lim,fxm=OPT.look!=='gritty'; // fxm: sky, moonbeam, motes, lanterns (Clean and Magic)
 SCENE.background=new THREE.Color(0x060403);SCENE.fog=new THREE.FogExp2(0x120d09,clean?.006:.014);
@@ -239,18 +245,26 @@ for(let k=0;k<N;k++){const a=(k)*2*Math.PI/N;const [x,z]=pol(a,AP);
 // ---------- departments
 const TS={m:1,l:1.35,xl:1.7}[OPT.text];
 const SP=N>16?DW+.6:Math.min(DW+.6,(FW-(OPT.layout==='bays'?1.2:.25))/3),plateH=.42*TS,plateW=SP-.12;
+// under-construction tape: yellow/black stripes with words, for things not linked yet
+let TAPE_M=null;function tapeMat(){if(TAPE_M)return TAPE_M;const c=document.createElement('canvas');c.width=1024;c.height=64;const x=c.getContext('2d');
+ x.fillStyle='#f5c400';x.fillRect(0,0,1024,64);x.fillStyle='#111';for(let i=-64;i<1024;i+=64){x.beginPath();x.moveTo(i,64);x.lineTo(i+28,64);x.lineTo(i+60,0);x.lineTo(i+32,0);x.fill()}
+ x.fillStyle='#f5c400';for(const cx of[256,768]){x.fillRect(cx-205,8,410,48)}x.fillStyle='#111';x.font='bold 38px Arial,Helvetica,sans-serif';x.textAlign='center';x.textBaseline='middle';for(const cx of[256,768])x.fillText('UNDER CONSTRUCTION',cx,33);
+ const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;TAPE_M=new THREE.MeshStandardMaterial({map:t,emissiveMap:t,emissive:0xffffff,emissiveIntensity:.55,roughness:.7,side:THREE.DoubleSide});return TAPE_M}
+function tapeStrip(parent,len,x,y,z,rz,ry){const m=tapeMat().clone();m.map=m.map.clone();m.map.wrapS=THREE.RepeatWrapping;m.map.repeat.x=Math.max(1,len/2.4);m.map.needsUpdate=true;m.emissiveMap=m.map;
+ const s=new THREE.Mesh(new THREE.PlaneGeometry(len,.15),m);s.position.set(x,y,z);s.rotation.set(0,ry||0,rz||0);parent.add(s);return s}
 function office(d,name,th,t){const [x,z,ry]=wallPt(th,t,.06);
  const [m,e]=doorTex(name,d.col);
  const dm=new THREE.MeshStandardMaterial({map:m,emissiveMap:e,emissive:0xffffff,emissiveIntensity:1.1,roughness:.45});
  const door=new THREE.Mesh(new THREE.PlaneGeometry(DW,DH),dm);door.position.set(x,DH/2,z);door.rotation.y=ry;scene.add(door);
  const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;scene.add(g);const cm=new THREE.MeshStandardMaterial({color:0x24160c,roughness:.6});
  for(const s of[-1,1]){const b=new THREE.Mesh(new THREE.BoxGeometry(.12,DH+.2,.12),cm);b.position.set(s*(DW/2+.07),(DH+.2)/2,.04);g.add(b)}
- door.userData.view=d.view;if(LINKS[name]){door.userData.link=LINKS[name];door.userData.linkName=name.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase())}PICK.push(door);office.last=door;const F=(FOCUS[d.view]=FOCUS[d.view]||{mats:[],signs:[],lights:[]});F.mats.push(dm);
+ if(!LINKS[name]){const a=Math.atan2(DH*.62,DW),L=Math.hypot(DW,DH*.62)+.3;tapeStrip(g,L,0,DH*.5,.09,a);tapeStrip(g,L,0,DH*.5,.11,-a)}
+ door.userData.view=d.view;if(TIP[name]){door.userData.tip=TIP[name]+(LINKS[name]?'':' (coming soon)');TIPS.push(door)}if(LINKS[name]){door.userData.link=LINKS[name];door.userData.linkName=name.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase())}PICK.push(door);office.last=door;const F=(FOCUS[d.view]=FOCUS[d.view]||{mats:[],signs:[],lights:[]});F.mats.push(dm);
  return DH+.16}
 // a department sign hanging on two chains from the ceiling, out from the wall
 function hangSign(scene,th,w,h,yBot,sm,view){const k=.8;w*=k;h*=k;yBot+=.1;const out=1.1;const [x,z,ry]=wallPt(th,0,N>16?RC*(1-Math.cos(Math.min(1.5,w/2/RC)))+out:out);
  const g=new THREE.Group();g.position.set(x,yBot+h/2,z);g.rotation.y=ry;scene.add(g);
- const sg=new THREE.Mesh(new THREE.PlaneGeometry(w,h),sm);sg.position.z=.035;g.add(sg);sg.userData.view=view;PICK.push(sg);
+ const sg=new THREE.Mesh(new THREE.PlaneGeometry(w,h),sm);sg.position.z=.035;g.add(sg);sg.userData.view=view;if(TIP[view]){sg.userData.tip=TIP[view];TIPS.push(sg)}PICK.push(sg);
  box(w+.08,h+.08,.06,std(0x14100c,.6,.3),0,0,0,g);box(w+.12,.06,.1,std(0xc9a24a,.35,.85),0,h/2+.05,0,g);
  const cl=RH+1-(yBot+h);const cm=std(0x2a2a2a,.4,.85);for(const sx of[-1,1]){const c=new THREE.Mesh(new THREE.CylinderGeometry(.018,.018,cl,6),cm);c.position.set(sx*w*.4,h/2+cl/2,0);g.add(c)}
  return sg}
@@ -339,9 +353,13 @@ const K_SUB='Code · Robots · Charts';
 function tinkerWall(th){FOCUS.k={mats:[],signs:[],lights:[]};
  const span=N>16?6.4:Math.min(FW-.4,6.4),len=(span-.6)/2;
  for(const [kind,t] of[['code',-(len/2+.3)],['bots',len/2+.3]]){const [x,z,ry]=wallPt(th,t,N>16?RC*(1-Math.cos(len/2/RC))+.05:.02);const p=new THREE.Group();p.position.set(x,0,z);p.rotation.y=ry;scene.add(p);
-  desk(p,len,kind,true);if(kind==='bots')robot(p,-len/2+1.3+.33,1.08,Math.PI,{eyes:0x40e0ff,work:true})}
+  p.userData.tip=kind==='code'?'Code bench: screens of code and charts for new builds':'Robot bench: a robot solders a circuit board while the arm sorts parts';TIPS.push(p);desk(p,len,kind,true);if(kind==='bots')robot(p,-len/2+1.3+.33,1.08,Math.PI,{eyes:0x40e0ff,work:true})}
+ // tape across the Tinkerer's Table: two posts with sagging strips, between the benches and the rover lane
+ {const [tx,tz,tr]=wallPt(th,0,1.35);const tg=new THREE.Group();tg.position.set(tx,0,tz);tg.rotation.y=tr;scene.add(tg);const W=span+.4,pm=std(0xf59e0b,.6);
+  for(const sx of[-W/2,W/2]){box(.07,1.15,.07,pm,sx,.575,0,tg);box(.3,.05,.3,std(0x222222,.8),sx,.025,0,tg)}
+  for(const [y,tilt] of[[1.02,.03],[.62,-.025]]){const st=tapeStrip(tg,W+.1,0,y,0,tilt);st.userData.tip="Tinkerer's Table: under construction";TIPS.push(st)}}
  // a delivery rover hauls a parts crate back and forth in front of the benches
- {const [rx,rz,rry]=wallPt(th,0,2.1);const lane=new THREE.Group();lane.position.set(rx,0,rz);lane.rotation.y=rry;scene.add(lane);const rv=new THREE.Group();lane.add(rv);
+ {const [rx,rz,rry]=wallPt(th,0,2.1);const lane=new THREE.Group();lane.position.set(rx,0,rz);lane.rotation.y=rry;scene.add(lane);const rv=new THREE.Group();lane.add(rv);rv.userData.tip='Delivery rover: hauls a crate of parts';TIPS.push(rv);
   box(.56,.14,.4,std(0x2563eb,.5,.3),0,.13,0,rv);box(.5,.24,.36,std(0xf59e0b,.6),0,.33,0,rv);for(let j=0;j<2;j++)box(.36,.012,.26,std(0x1f5a2c,.5),0,.46+j*.02,0,rv);
   const eye=new THREE.Mesh(new THREE.CircleGeometry(.035,12),glow(0x40e0ff,3));eye.position.set(.285,.15,0);eye.rotation.y=Math.PI/2;rv.add(eye);
   for(const sx of[-.2,.2])for(const sz of[-.22,.22]){const w=new THREE.Mesh(new THREE.CylinderGeometry(.07,.07,.05,14),dk);w.rotation.x=Math.PI/2;w.position.set(sx,.07,sz);rv.add(w)}
@@ -415,7 +433,7 @@ function projRoom(){
 function player(){
  const fw=Math.min(FW-.7,5.4),fh=fw*9/16,yTop=RH-.75,CW=1024,CH=576;const [cc,cg]=cv(CW,CH);const ct=tex(cc);
  const scr=screenAt(0,fw,yTop,fh,1.6,ct,true);const sm=scr.children[0].material;sm.emissiveIntensity=0;sm.color.set(0xd8d2c4);sm.fog=false;
- let target=.015,rv=.015;scr.scale.y=rv;
+ scr.userData.tip='Projection screen: pick a slide by the projector to play it';TIPS.push(scr);let target=.015,rv=.015;scr.scale.y=rv;
  const P0=new THREE.Vector3(),C=new THREE.Vector3(0,yTop-fh/2,-AP+1.6);
  const bg=new THREE.ConeGeometry(1,1,4,1,true);bg.rotateY(Math.PI/4);bg.translate(0,-.5,0);bg.rotateX(-Math.PI/2);
  const beamM=new THREE.MeshBasicMaterial({color:0xfff0d0,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide,fog:false});
@@ -470,7 +488,7 @@ if(OPT.layout==='bays'&&!PM){ // brick piers between the departments, with an ar
  if(G()){for(let i=0;i<7000;i++){g.fillStyle=R()<.5?`rgba(0,0,0,${R()*.25})`:`rgba(255,240,210,${R()*.1})`;g.fillRect(R()*S,R()*S,3,3)}}
  g.globalCompositeOperation='destination-in';g.fillStyle='#000';hexP(510);g.fill();
  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;const m=new THREE.Mesh(new THREE.PlaneGeometry(PM?7.6:6.0,PM?7.6:6.0),new THREE.MeshStandardMaterial({map:t,transparent:true,roughness:.4}));
- m.rotation.x=-Math.PI/2;if(PM)m.position.set(1.1,.012,-3.0);else m.position.set(0,.012,OPT.layout==='center'?2.6:-2.9);m.receiveShadow=true;scene.add(m)}
+ m.rotation.x=-Math.PI/2;if(PM)m.position.set(1.1,.012,-3.0);else m.position.set(0,.012,OPT.layout==='center'?2.6:-2.9);m.receiveShadow=true;m.userData.tip='robotz4good: Write. Play. Build. Share.';TIPS.push(m);scene.add(m)}
 
 // sparks (deterministic, so stills catch them)
 const SN=24;for(const s of sparks){const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(new Float32Array(SN*3),3));
@@ -503,7 +521,7 @@ anim.push(t=>{for(const s of sparks){const cyc=(t*.9+s.ph)%2.2,on=cyc<.6,a=s.geo
  const rov=new THREE.Group();rov.position.set(0,0,1.3);g.add(rov);box(.5,.16,.36,std(0x2563eb,.5,.3),0,.14,0,rov);box(.16,.12,.14,dk,.12,.28,0,rov);
  for(const sx of[-.18,.18])for(const sz of[-.2,.2]){const w=new THREE.Mesh(new THREE.CylinderGeometry(.07,.07,.05,14),dk);w.rotation.x=Math.PI/2;w.position.set(sx,.07,sz);rov.add(w)}
  const L=new THREE.PointLight(0x9fd8ff,3,6,2);const [lx,lz]=wallPt(th,0,1.6);L.position.set(lx,3.0,lz);world.add(L);
- V.bay=camFor(th,{cap:'ROBOT BAY',sub:'Parked robots',lbl:'Robots'},1.4)}
+ g.userData.tip='Robot bay: server racks, parts shelves and robots at work';TIPS.push(g);V.bay=camFor(th,{cap:'ROBOT BAY',sub:'Parked robots',lbl:'Robots'},1.4)}
 // ---------- lamps: one over each department + a central one (only the central one casts shadows)
 function pendant(x,z,int,shadow,key){
  if(OPT.lim){const pnl=new THREE.Mesh(new THREE.BoxGeometry(1.3,.06,.5),new THREE.MeshStandardMaterial({color:0xffffff,emissive:0xeafff4,emissiveIntensity:1.8}));pnl.position.set(x,RH-1.0,z);scene.add(pnl);
@@ -554,6 +572,7 @@ V.lobby={p:[0,2.5,AP-1.3],t:[0,1.6,-AP],f:OPT.layout==='center'?74:80,cap:'THE L
  const pm=signMat(1024,Math.round(1024*.42*TS/2.0),{main:'ELEVATOR'});const pl=new THREE.Mesh(new THREE.PlaneGeometry(2.0,.42*TS),pm);pl.position.set(0,EH+1.25+.21*TS,.03);g.add(pl);
  const L=new THREE.PointLight(0xffd8a0,3,5,2);const [lx,lz]=wallPt(th,0,1.4);L.position.set(lx,EH+.1,lz);scene.add(L);
  const [cx,cz]=pol(th,Math.max(.5,AP-4.8));const [tx,tz]=pol(th,AP+3);
+ g.userData.tip='Elevator: not open yet';TIPS.push(g);
  V.lift={p:[cx,1.7,cz],t:[tx,2.1,tz],f:62,cap:'THE ELEVATOR',sub:'Down to the floors below',lbl:'Elevator'}}
 for(const f of Object.values(FOCUS)){f.base=f.lights.map(l=>l.intensity)}
 }
@@ -627,8 +646,8 @@ function renderOpts(){optsEl.innerHTML='';for(const key of Object.keys(CHOICES))
  for(const [val,lbl] of CHOICES[key]){const b=document.createElement('button');b.type='button';b.textContent=lbl;b.setAttribute('aria-pressed',OPT[key]===val);b.addEventListener('click',()=>{if(OPT[key]===val)return;OPT[key]=val;rebuild()});row.append(b)}
  optsEl.append(row)}}
 function buildNav(){const pm=!!PROJ;document.body.classList.toggle('proj',pm);document.body.classList.toggle('player',!pm);
- const nav=document.getElementById('nav');nav.innerHTML=(pm?['k','lift']:ORDER.filter(k=>k!=='lobby')).map(k=>`<button type="button" data-k="${k}" aria-pressed="${k===cur}">${V[k].lbl}</button>`).join('')+(pm?'':'<button type="button" data-k="reset" aria-pressed="false" aria-label="Reset view">Reset</button>');
- const sl=document.getElementById('slides');sl.innerHTML=pm?SLIDES.map(k=>{const d=DEPTS[k];return `<button type="button" class="slide" data-s="${k}" aria-pressed="false" aria-label="Slide ${d.n}: ${d.lbl}"><span class="win" style="--c:${hx(d.col)}"><b>${d.n}</b>${d.lbl.toUpperCase()}</span></button>`}).join(''):FILES.map((f,i)=>`<button type="button" class="slide file" data-f="${i}" aria-pressed="false" aria-label="Play ${f.label.toLowerCase()}"><span class="win" style="--c:${f.col}">${f.label}</span></button>`).join('');projUI();filesUI();navH()}
+ const nav=document.getElementById('nav');nav.innerHTML=(pm?['k','lift']:ORDER.filter(k=>k!=='lobby')).map(k=>`<button type="button" data-k="${k}" data-tip="${({t:'Go to Dept. 1: Teacher Resources',s:'Go to Dept. 2: Student Resources',k:"Go to Dept. 3: Tinkerer's Table",lift:'Go to the elevator'})[k]||''}" aria-pressed="${k===cur}">${V[k].lbl}</button>`).join('')+(pm?'':'<button type="button" data-k="reset" data-tip="Back to the start view" aria-pressed="false" aria-label="Reset view">Reset</button>');
+ const sl=document.getElementById('slides');sl.innerHTML=pm?SLIDES.map(k=>{const d=DEPTS[k];return `<button type="button" class="slide" data-s="${k}" aria-pressed="false" aria-label="Slide ${d.n}: ${d.lbl}"><span class="win" style="--c:${hx(d.col)}"><b>${d.n}</b>${d.lbl.toUpperCase()}</span></button>`}).join(''):FILES.map((f,i)=>`<button type="button" class="slide file" data-tip="Projector slide: tap to play ${f.label.toLowerCase()} on the screen" data-f="${i}" aria-pressed="false" aria-label="Play ${f.label.toLowerCase()}"><span class="win" style="--c:${f.col}">${f.label}</span></button>`).join('');projUI();filesUI();navH()}
 function navH(){const n=document.getElementById('nav');document.body.style.setProperty('--navh',n.offsetHeight+'px')}
 function filesUI(){document.querySelectorAll('#slides .file').forEach(b=>{const on=!!PLAY&&PLAY.cur===+b.dataset.f;b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',(on?'Stop ':'Play ')+FILES[+b.dataset.f].label.toLowerCase())})}
 function projUI(){document.querySelectorAll('#slides .slide').forEach(b=>b.setAttribute('aria-pressed',!!PROJ&&b.dataset.s===PROJ.cur));drawProj(!!(PROJ&&PROJ.cur))}
@@ -691,6 +710,16 @@ else{
  const ray=new THREE.Raycaster(),ndc=new THREE.Vector2();
  cvs.addEventListener('pointerup',e=>{const moved=drag&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>6;drag=null;if(moved)return;const r=cvs.getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(ndc,cam);
   const hit=ray.intersectObjects(PICK,false)[0];if(hit&&hit.object.userData.link&&cur===hit.object.userData.view){window.__go(hit.object.userData.link,'Open '+(hit.object.userData.linkName||'the page'));return}if(hit&&hit.object.userData.view)go(hit.object.userData.view===cur?'lobby':hit.object.userData.view)});
+ // hover explainers: mouse hover shows them; on touch a tap shows them for a moment
+ {const tipEl=document.getElementById('tip');let tt=null,lastXY=null,hovering=null;const tr=new THREE.Raycaster(),tn=new THREE.Vector2();
+  const show=(txt,x,y,ms)=>{if(!txt){tipEl.classList.remove('on');return}tipEl.textContent=txt;const r=tipEl.getBoundingClientRect();let L=x+16,T=y+18;if(L+r.width>innerWidth-8)L=x-r.width-16;if(T+r.height>innerHeight-8)T=y-r.height-14;tipEl.style.left=Math.max(8,L)+'px';tipEl.style.top=Math.max(8,T)+'px';tipEl.classList.add('on');clearTimeout(tt);if(ms)tt=setTimeout(()=>tipEl.classList.remove('on'),ms)};
+  const tipAt=(x,y)=>{const r=cvs.getBoundingClientRect();tn.set((x-r.left)/r.width*2-1,-(y-r.top)/r.height*2+1);tr.setFromCamera(tn,cam);const h=tr.intersectObjects(TIPS,true)[0];let o=h&&h.object;while(o&&!o.userData.tip)o=o.parent;return o?o.userData.tip:''};
+  cvs.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||drag)return;lastXY=[e.clientX,e.clientY];if(!hovering){hovering=requestAnimationFrame(()=>{hovering=null;if(lastXY)show(tipAt(...lastXY),...lastXY)})}});
+  cvs.addEventListener('pointerleave',()=>{lastXY=null;show('')});
+  cvs.addEventListener('pointerup',e=>{if(e.pointerType==='mouse')return;const t=tipAt(e.clientX,e.clientY);if(t)show(t,e.clientX,e.clientY,2600)});
+  document.addEventListener('pointerover',e=>{const b=e.target.closest&&e.target.closest('[data-tip]');if(!b||!b.dataset.tip)return;if(e.pointerType==='mouse'){const r=b.getBoundingClientRect();show(b.dataset.tip,r.left+r.width/2-40,r.top-56)}});
+  document.addEventListener('pointerout',e=>{if(e.target.closest&&e.target.closest('[data-tip]'))show('')});
+  document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('[data-tip]');if(b&&e.pointerType!=='mouse'&&b.dataset.tip){const r=b.getBoundingClientRect();show(b.dataset.tip,r.left,r.top-60,2200)}})}
  const resize=()=>{W=innerWidth;H=innerHeight;renderer.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix();drawFx();navH()};addEventListener('resize',resize);resize();
  const h=location.hash.slice(1);go(ORDER.includes(h)?h:'lobby',true);
  addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(V[h]&&h!==cur)go(h)});

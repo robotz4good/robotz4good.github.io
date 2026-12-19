@@ -3117,8 +3117,6 @@ function exitWalk(){walk=false;HOLES.forEach(h=>h.visible=false);document.getEle
  wb.setAttribute('aria-pressed','false');wb.textContent='Walk';wui.hidden=true;tiny=false;document.getElementById('walkhint').style.bottom='';document.getElementById('walkhint').style.top='';document.getElementById('ovm').classList.remove('on');document.getElementById('ovg').classList.remove('on');document.getElementById('ovgb').classList.remove('on');camera.fov=50;camera.near=0.1;camera.updateProjectionMatrix();mbtn.setAttribute('aria-pressed','false');mbtn.textContent='Mouse mode'}
 wb.addEventListener('click',e=>{if(e.detail)wb.blur();if(walk&&!tiny)exitWalk();else{if(walk)exitWalk();enterWalk(false)}});
 mbtn.addEventListener('click',e=>{if(e.detail)mbtn.blur();if(walk&&tiny)exitWalk();else{if(walk)exitWalk();if(typeof BRK!=='undefined'&&BRK.on)document.getElementById('brkbtn').click();enterWalk(true)}});
-// opened from the robotz4good lobby: start in walk view (add ?nowalk or #nowalk to start in the normal view)
-{const qs=location.search+location.hash;if(!/nowalk/.test(qs)){const go=()=>setTimeout(()=>{if(!walk)wb.click()},1500);document.readyState==='complete'?go():addEventListener('load',go)}}
 vb.addEventListener('click',e=>{if(walk&&e.target.closest('[data-v]'))exitWalk()},true);
 const typing=e=>/^(INPUT|SELECT|TEXTAREA)$/.test((e.target&&e.target.tagName)||'');
 const KM={KeyW:'f',ArrowUp:'f',KeyS:'b',ArrowDown:'b',KeyA:'sl',KeyD:'sr',ArrowLeft:'l',ArrowRight:'r',KeyQ:'l',KeyE:'r'};

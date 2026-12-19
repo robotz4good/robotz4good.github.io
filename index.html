@@ -187,7 +187,6 @@ const SLIDES=['s','t'];
 const FILES=[
  {label:'WELCOME',kind:'carousel',col:'#7fe6ff',imgs:[1,2,3,4,5,6,7].map(i=>`slides/w${i}.jpg`),dur:4.6},
  {label:'HOW IT WORKS',kind:'carousel',col:'#ffd27a',imgs:[1,2,3,4].map(i=>`slides/h${i}.jpg`),dur:4.2,caps:['1  Pick a department','2  Open a door','3  Play, take notes, learn','4  Write. Play. Build. Share.']},
- {label:'SAMPLE CLIP',kind:'video',col:'#d9c2ff',title:'SAMPLE CLIP',sub:'Your video plays here'},
 ];
 // doors that open a real page (new tab). Add more here: 'DOOR NAME':'https://...'
 const LINKS={'IMMERSIVE EXPERIENCES':'https://robotz4good.github.io/room.html','CONTENT GAMES':'https://robotz4good.github.io/gameshelf.html'};
@@ -373,11 +372,6 @@ function mess(g,len,kind){
   // tools lying around
   screwdriver(-.15,.78,.7,hm[0]);screwdriver(.75,.8,-1.2,hm[2]);wrench(.95,.62,.4);pliers(-.35,.7,1.1);
   {const s=new THREE.Group();s.position.set(-len/2+1.0,Y,.2);g.add(s);M(new THREE.CylinderGeometry(.05,.06,.03,12),dark,0,.015,0,0,0,0,s);M(new THREE.TorusGeometry(.035,.006,5,12),grey,0,.08,0,.4,0,0,s);M(new THREE.CapsuleGeometry(.012,.14,3,6),plas(0x111827),.02,.11,0,0,0,.8,s)} // soldering iron stand
-  // floor: toolbox, cardboard box of parts, a robot leg, coiled cable
-  {const tb=new THREE.Group();tb.position.set(len/2-.35,0,1.05);tb.rotation.y=-.3;g.add(tb);M(new THREE.BoxGeometry(.5,.24,.26),plas(0xc81e1e),0,.12,0,0,0,0,tb,true);M(new THREE.TorusGeometry(.08,.012,5,12,Math.PI),grey,0,.24,0,0,0,0,tb)}
-  {const cb=new THREE.Group();cb.position.set(.15,0,1.15);cb.rotation.y=.5;g.add(cb);M(new THREE.BoxGeometry(.42,.3,.34),std(0xb98a52,.9),0,.15,0,0,0,0,cb,true);for(const s of[-1,1])M(new THREE.PlaneGeometry(.42,.15),std(0xa77a45,.9),0,.32,s*.22,s*.9,0,0,cb);M(new THREE.CapsuleGeometry(.035,.2,3,8),body,.06,.34,0,.5,0,1.1,cb)}
-  M(new THREE.CapsuleGeometry(.05,.34,3,10),body,-.6,.05,1.15,0,.9,Math.PI/2,g,true);
-  M(new THREE.TorusGeometry(.16,.014,5,24),plas(0x111827),-len/2+.45,.015,1.1,-Math.PI/2,0,0);M(new THREE.TorusGeometry(.12,.014,5,20),plas(0x111827),-len/2+.45,.04,1.1,-Math.PI/2,0,0);
  }else{
   // code bench: cans, a spare robot head with a blinking eye, and a tiny bot driving screws into a board, over and over
   for(const [x,z] of[[-len/2+.4,.4],[len/2-.7,.35]])M(new THREE.CylinderGeometry(.033,.033,.12,12),plas(0xe63946),x,Y+.06,z);
@@ -399,7 +393,6 @@ function desk(par,len,kind,wall){
   for(let i=0;i<3;i++){const x=d0+usable*(i+.5)/3;screen(g,.62,.38,scrMat(codeTex(i)),x,1.32,.22,(1-i)*.18);box(.09,.36,.09,dk,x,1.08,.18,g);box(.5,.025,.17,std(0x222,.5),x,.94,.62,g)}
   const lap=new THREE.Group();lap.position.set(d0+usable*.82,.93,.72);g.add(lap);box(.4,.02,.28,std(0x2b2b2b,.5,.3),0,.01,0,lap);screen(lap,.37,.23,scrMat(codeTex(2)),0,.14,-.13,0,-.25);
   box(.09,.11,.09,std(0xd8d1c0,.6),d0+usable*.15,.99,.7,g);// mug
-  chair(g,d0+usable*.5,1.35,.15);
  }else{
   // robot arm on the bench
   const arm=new THREE.Group();arm.position.set(-len/2+.6,.93,.45);g.add(arm);const am=std(0xff9f1c,.45,.3);
@@ -412,8 +405,6 @@ function desk(par,len,kind,wall){
   const mon=new THREE.Group();mon.position.set(len/2-.45,.93,.25);g.add(mon);box(.46,.34,.34,beige,0,.17,0,mon);const s=new THREE.Mesh(new THREE.PlaneGeometry(.36,.25),scr[0]);s.position.set(0,.18,.171);mon.add(s);
   const rov=new THREE.Group();rov.position.set(len/2-1.05,.93,.6);g.add(rov);box(.34,.1,.24,std(0x2563eb,.5,.3),0,.1,0,rov);box(.12,.08,.1,dk,.08,.19,0,rov);
   for(const sx of[-.12,.12])for(const sz of[-.14,.14]){const w=new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,.04,12),dk);w.rotation.x=Math.PI/2;w.position.set(sx,.05,sz);rov.add(w)}
-  // parts bins under the bench
-  for(let x=-len/2+.35;x<len/2-.3;x+=.55)box(.46,.22,.5,std([0x2563eb,0xdc2626,0x16a34a,0xeab308][Math.floor(R()*4)],.6),x,.13,.45,g);
  }
  // big wall screens above the desk: charts on one, code on the other
  const wy=2.35,wz=wall?.04:.06;
@@ -428,7 +419,7 @@ const K_SUB='Code · Robots · Charts';
 function shelves(th,SH,span,yTop){const [x,z,ry]=wallPt(th,SH,.2);const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;scene.add(g);
  const met=std(0x30343a,.45,.7),board=std(0x6b5a44,.8),W=span+.3,D=.36;
  for(const sx of[-W/2,0,W/2])box(.05,yTop,.05,met,sx,yTop/2,0,g);
- const ys=[2.86,Math.max(3.2,yTop-.32)].filter(y=>y<yTop-.12);
+ const ys=[3.1,Math.max(3.45,yTop-.32)].filter(y=>y<yTop-.12);
  const cols=[0xef4444,0x2563eb,0xf59e0b,0x16a34a,0x9333ea,0xe5e7eb];
  for(const y of ys){box(W,.04,D,board,0,y,0,g);box(W,.06,.02,met,0,y+.01,D/2,g);
   let px=-W/2+.12;while(px<W/2-.2){const k=Math.floor(R()*5),h=Math.min(.26,yTop-y-.1);
@@ -440,17 +431,11 @@ function shelves(th,SH,span,yTop){const [x,z,ry]=wallPt(th,SH,.2);const g=new TH
 function tinkerWall(th){FOCUS.k={mats:[],signs:[],lights:[]};
  const SH=N>16?0:.6,span=N>16?6.4:Math.min(FW-1.6,5.2),len=(span-.6)/2; // Matt: keep everything clear of the front-wall doors (shifted toward the back)
  for(const [kind,t] of[['code',SH-(len/2+.3)],['bots',SH+len/2+.3]]){const [x,z,ry]=wallPt(th,t,N>16?RC*(1-Math.cos(len/2/RC))+.05:.02);const p=new THREE.Group();p.position.set(x,0,z);p.rotation.y=ry;scene.add(p);
-  p.userData.tip=kind==='code'?'Code bench: screens of code and charts for new builds':'Robot bench: one robot solders a board while another is taken apart for repair';TIPS.push(p);desk(p,len,kind,true);mess(p,len,kind);if(kind==='bots')robot(p,-len/2+1.3+.33,1.08,Math.PI,{eyes:0x40e0ff,work:true}).scale.setScalar(.82)}
+  p.userData.tip=kind==='code'?'Code bench: screens of code and charts for new builds':'Robot bench: one robot solders a board while another is taken apart for repair';TIPS.push(p);p.position.y=.2;for(const sx of[-len/2+.06,len/2-.06])box(.06,.2,.84,dk,sx,-.1,.45,p);desk(p,len,kind,true);mess(p,len,kind)} // standing-height benches, clear floor, no chairs or floor robots (Matt)
  // tape across the Tinkerer's Table: two posts with sagging strips, between the benches and the rover lane
  {const [tx,tz,tr]=wallPt(th,SH,1.35);const tg=new THREE.Group();tg.position.set(tx,0,tz);tg.rotation.y=tr;scene.add(tg);const W=span+.2,pm=std(0xf59e0b,.6);
   for(const sx of[-W/2,W/2]){box(.07,.85,.07,pm,sx,.425,0,tg);box(.3,.05,.3,std(0x222222,.8),sx,.025,0,tg)}
   for(const [y,tilt] of[[.76,.02],[.42,-.02]]){const st=tapeStrip(tg,W+.1,0,y,0,tilt);st.userData.tip="Tinkerer's Table: under construction";TIPS.push(st)}}
- // a delivery rover hauls a parts crate back and forth in front of the benches
- {const [rx,rz,rry]=wallPt(th,SH,2.1);const lane=new THREE.Group();lane.position.set(rx,0,rz);lane.rotation.y=rry;scene.add(lane);const rv=new THREE.Group();lane.add(rv);rv.userData.tip='Delivery rover: hauls a crate of parts';TIPS.push(rv);
-  box(.56,.14,.4,std(0x2563eb,.5,.3),0,.13,0,rv);box(.5,.24,.36,std(0xf59e0b,.6),0,.33,0,rv);for(let j=0;j<2;j++)box(.36,.012,.26,std(0x1f5a2c,.5),0,.46+j*.02,0,rv);
-  const eye=new THREE.Mesh(new THREE.CircleGeometry(.035,12),glow(0x40e0ff,3));eye.position.set(.285,.15,0);eye.rotation.y=Math.PI/2;rv.add(eye);
-  for(const sx of[-.2,.2])for(const sz of[-.22,.22]){const w=new THREE.Mesh(new THREE.CylinderGeometry(.07,.07,.05,14),dk);w.rotation.x=Math.PI/2;w.position.set(sx,.07,sz);rv.add(w)}
-  const run=span/2-.6;anim.push(t=>{const c=(t*.18)%2,u=c<1?c:2-c,e=u*u*(3-2*u);rv.position.x=-run+2*run*e;rv.rotation.y=c<1?0:Math.PI});rv.position.x=-run*.2}
  const tw2=Math.min(span,3.6*TS);const [x,z,ry]=wallPt(th,0,N>16?RC*(1-Math.cos(tw2/2/RC))+.08:.08);const sY=window.SIGN_Y??3.25,sH=window.SIGN_H??tw2*460/1700,sW=Math.min(tw2,window.SIGN_W??tw2);const sm=signMat(2048,Math.round(2048*sH/sW),{top:'DEPT. 3',main:"TINKERER'S TABLE",col:0xb48cff,sub:'AI CODES. HUMANS BUILD.'});hangSign(scene,th,sW,sH,sY,sm,'k');FOCUS.k.signs.push(sm); // same height and size as the other dept signs (Matt)
  shelves(th,SH,span,sY+.1);
  const [lx,lz]=wallPt(th,0,1.5);const L=new THREE.PointLight(0xb48cff,4,7,2);L.position.set(lx,4.4,lz);scene.add(L);FOCUS.k.lights.push(L);

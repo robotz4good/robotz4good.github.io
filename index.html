@@ -550,7 +550,7 @@ if(OPT.layout==='bays'&&!PM){ // brick piers between the departments, with an ar
  g.fillStyle=OPT.clean?'#0d0d0d':'#1a120c';hexP(448);g.fill();g.fillStyle='#c9a24a';
  for(let i=0;i<6;i++){const a=i*Math.PI/3,b=(i+1)*Math.PI/3;for(let k=1;k<6;k++){const u=k/6,x=C+448*((1-u)*Math.cos(a)+u*Math.cos(b)),y=C+448*((1-u)*Math.sin(a)+u*Math.sin(b));g.save();g.translate(x,y);g.rotate((a+b)/2+Math.PI/2);g.fillRect(-14,0,28,36);g.restore()}}
  g.textAlign='center';g.textBaseline='middle';let fs=130;const F=s=>`800 ${s}px "DejaVu Sans",sans-serif`;g.font=F(fs);while(g.measureText('ROBOTZ4GOOD').width>720){fs-=4;g.font=F(fs)}
- g.fillStyle='#ffe7a0';g.fillText('ROBOTZ4GOOD',C,C-20);g.font='800 56px "DejaVu Sans",sans-serif';g.fillStyle='#fff4d8';g.fillText('WRITE. PLAY. BUILD. SHARE.',C,C+90);g.fillStyle='#c9a24a';g.fillRect(C-250,C+44,500,5);
+ g.fillStyle='#ffe7a0';g.fillText('ROBOTZ4GOOD',C,C-20);let ts=54;g.font=F(ts);while(g.measureText('WRITE. PLAY. BUILD. SHARE.').width>580){ts-=2;g.font=F(ts)}g.fillStyle='#fff4d8';g.fillText('WRITE. PLAY. BUILD. SHARE.',C,C+90); // fits inside the hexagon on every device fontg.fillStyle='#c9a24a';g.fillRect(C-250,C+44,500,5);
  if(G()){for(let i=0;i<7000;i++){g.fillStyle=R()<.5?`rgba(0,0,0,${R()*.25})`:`rgba(255,240,210,${R()*.1})`;g.fillRect(R()*S,R()*S,3,3)}}
  g.globalCompositeOperation='destination-in';g.fillStyle='#000';hexP(510);g.fill();
  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;const m=new THREE.Mesh(new THREE.PlaneGeometry(PM?7.6:6.0,PM?7.6:6.0),new THREE.MeshStandardMaterial({map:t,transparent:true,roughness:.4}));

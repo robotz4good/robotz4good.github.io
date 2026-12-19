@@ -202,7 +202,7 @@ OPT.lim=OPT.look==='liminal';OPT.clean=OPT.look==='clean'||OPT.lim;OPT.magic=OPT
 SCENE.background=new THREE.Color(0x060403);SCENE.fog=new THREE.FogExp2(0x120d09,clean?.006:.014);
 renderer.toneMappingExposure=clean?1.75:1.85;
 document.getElementById('gl').style.filter=clean?'contrast(1.08)':magic?'contrast(1.1) saturate(1.05)':'contrast(1.12) saturate(.8) sepia(.16)';
-if(lim){SCENE.background=new THREE.Color(0x0a0d0e);SCENE.fog=new THREE.FogExp2(0x8fa39a,.065);renderer.toneMappingExposure=1.05;document.getElementById('gl').style.filter='saturate(.78) contrast(.96) sepia(.08) hue-rotate(-8deg)'} // 2020s: brick + magic, with fluorescent haze and pool-tile pastels
+if(lim){SCENE.background=new THREE.Color(0x0a0d0e);SCENE.fog=new THREE.FogExp2(0x8fa39a,.018);renderer.toneMappingExposure=1.1;document.getElementById('gl').style.filter='saturate(.9) contrast(1.08)'} // 2020s: brick + magic, with fluorescent haze and pool-tile pastels
 if(magic){SCENE.background=new THREE.Color(0x07061a);SCENE.fog=new THREE.FogExp2(0x100c22,.011);renderer.toneMappingExposure=1.75}
 
 // ---------- room shape: n faces; one face centered at the back (my angle 0), the doorway at the front (angle PI)
@@ -239,8 +239,8 @@ for(let k=0;k<N;k++){const a=(k)*2*Math.PI/N;const [x,z]=pol(a,AP);
  if(fxm){const oy=RH+rh*(1-OC/RC);
   const oc=new THREE.Mesh(new THREE.TorusGeometry(OC,.1,6,N>16?40:N),rm);oc.rotation.x=Math.PI/2;oc.rotation.z=Math.PI/N+Math.PI/2;oc.position.y=oy;scene.add(oc);
   const dome=new THREE.Mesh(new THREE.SphereGeometry(3.2,32,12,0,Math.PI*2,0,Math.PI/2),new THREE.MeshBasicMaterial({map:skyTex(),side:THREE.BackSide,fog:false}));dome.position.y=oy-.05;scene.add(dome);
-  const beam=new THREE.Mesh(new THREE.CylinderGeometry(OC*.95,OC*1.7,oy,32,1,true),new THREE.MeshBasicMaterial({color:0x9fb4ff,transparent:true,opacity:.07,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide,fog:false}));beam.position.y=oy/2;scene.add(beam);
-  const ml=new THREE.SpotLight(0xa9b8ff,60,oy+3,.42,.7,1.2);ml.position.set(0,oy+.5,0);ml.target.position.set(0,0,0);scene.add(ml,ml.target)}}
+  const beam=new THREE.Mesh(new THREE.CylinderGeometry(OC*.95,OC*1.7,oy,32,1,true),new THREE.MeshBasicMaterial({color:0x9fb4ff,transparent:true,opacity:.07,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide,fog:false}));beam.position.y=oy/2;if(!lim)scene.add(beam); // Matt: no glowing overhead beam in the 2020s look (it washed out the center)
+  const ml=new THREE.SpotLight(0xa9b8ff,lim?0:60,oy+3,.42,.7,1.2);ml.position.set(0,oy+.5,0);ml.target.position.set(0,0,0);if(!lim)scene.add(ml,ml.target)}}
 
 // ---------- departments
 const TS={m:1,l:1.35,xl:1.7}[OPT.text];
@@ -604,7 +604,7 @@ pendant(0,.2,55,true);
 const lampAt=(k,th)=>{const [x,z]=pol(th,AP-3.6);pendant(x,z,40,false,k)};
 if(PM){lampAt('k',A);lampAt('x',-A);lampAt('x',0)}else if(OPT.layout==='center'){lampAt('s',-A);lampAt('t',A)}else{lampAt('t',-A);lampAt('s',0);lampAt('k',A)}
 scene.add(lim?new THREE.HemisphereLight(0xa9c2b6,0x2a2220,1.5):magic?new THREE.HemisphereLight(0x6c70b8,0x24161a,1.15):new THREE.HemisphereLight(0x9a8468,0x2a1e12,OPT.clean?2.4:1.7));
-if(fxm){ // drifting warm motes and floating lanterns: cheap, no extra lights
+if(fxm&&!lim){ // drifting warm motes and floating lanterns: cheap, no extra lights
  const MN=PHONE?60:110,pos=new Float32Array(MN*3),sd=[];for(let i=0;i<MN;i++){const a=R()*Math.PI*2,r=Math.sqrt(R())*(AP-1.2);sd.push([r*Math.sin(a),R()*RH,-r*Math.cos(a),.15+R()*.25,R()*6])}
  const mg=new THREE.BufferGeometry();mg.setAttribute('position',new THREE.BufferAttribute(pos,3));
  const mp=new THREE.Points(mg,new THREE.PointsMaterial({map:dotTex(),color:0xffbf5a,size:.075,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));scene.add(mp);

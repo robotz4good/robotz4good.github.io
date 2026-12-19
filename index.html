@@ -519,7 +519,7 @@ function projRoom(){
   this.cur=k;projUI()}};
 }
 function player(){
- const fw=Math.min(FW-.7,5.4),fh=fw*9/16,yTop=RH-.75,CW=1024,CH=576;const [cc,cg]=cv(CW,CH);const ct=tex(cc);
+ const fw=Math.min(FW+.4,6.6),fh=fw*9/16,yTop=RH-.45,CW=1600,CH=900;const [cc,cg]=cv(CW,CH);const ct=tex(cc);
  const scr=screenAt(0,fw,yTop,fh,1.6,ct,true);const sm=scr.children[0].material;sm.emissiveIntensity=0;sm.color.set(0xd8d2c4);sm.fog=false;
  scr.userData.tip='Projection screen: pick a slide by the projector to play it';TIPS.push(scr);let target=.015,rv=.015;scr.scale.y=rv;
  const P0=new THREE.Vector3(),C=new THREE.Vector3(0,yTop-fh/2,-AP+1.6);
@@ -531,9 +531,9 @@ function player(){
   const fit=(txt,w,px,max)=>{g.font=F(800,px);while(g.measureText(txt).width>max&&px>12){px-=2;g.font=F(800,px)}return px};
   if(f.kind==='carousel'){const n=f.imgs.length,D=f.dur,i=Math.floor(t/D)%n,u=(t%D)/D,b=Math.max(0,Math.min(1,u*D/.5,(1-u)*D/.45));
    if(!f._im)f._im=f.imgs.map(src=>{const im=new Image();im.src=src;return im});const im=f._im[i];g.fillStyle='#000';g.fillRect(0,0,CW,CH);g.globalAlpha=b;
-   if(im.complete&&im.naturalWidth){const z=1+.035*u,dx=Math.sin(t*9)*1.2,dy=Math.cos(t*7)*.8;g.drawImage(im,CW/2-CW*z/2+dx,CH/2-CH*z/2+dy,CW*z,CH*z)}
+   if(im.complete&&im.naturalWidth){const z=1+.035*u,dx=Math.sin(t*9)*1.2,dy=Math.cos(t*7)*.8;g.filter='contrast(1.22) saturate(1.45) brightness(1.04)';g.drawImage(im,CW/2-CW*z/2+dx,CH/2-CH*z/2+dy,CW*z,CH*z);g.filter='none'}
    else{g.fillStyle=f.col;g.font=F(800,48);g.fillText('Loading slide...',CW/2,CH/2)}
-   if(f.caps){const c=f.caps[i];g.font=F(800,40);const w=g.measureText(c).width+60;g.fillStyle='rgba(10,20,60,.85)';g.fillRect(CW/2-w/2,CH-92,w,64);g.strokeStyle='#fff';g.lineWidth=4;g.strokeRect(CW/2-w/2,CH-92,w,64);g.fillStyle='#fff';g.fillText(c,CW/2,CH-59)}
+   if(f.caps){const c=f.caps[i];g.font=F(800,62);const w=g.measureText(c).width+90;g.fillStyle='rgba(10,20,60,.9)';g.fillRect(CW/2-w/2,CH-140,w,96);g.strokeStyle='#fff';g.lineWidth=6;g.strokeRect(CW/2-w/2,CH-140,w,96);g.fillStyle='#fff';g.fillText(c,CW/2,CH-90)}
    const vg=g.createRadialGradient(CW/2,CH/2,CH*.45,CW/2,CH/2,CW*.62);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.45)');g.fillStyle=vg;g.fillRect(0,0,CW,CH);
    g.globalAlpha=1;f._b=b;f._i=i}
   else if(f.kind==='slides'){const n=f.pages.length,i=Math.floor(t/2.6)%n,[num,txt]=f.pages[i],u=(t%2.6)/2.6;
@@ -549,14 +549,14 @@ function player(){
  let st='idle',t0=0,file=null,last=-1,slideI=-1;
  PLAY={cur:null,
   start(i,now){const f=FILES[i];if(!f)return;this.cur=i;file=f;slideI=-1;if(f.imgs&&!f._im)f._im=f.imgs.map(src=>{const im=new Image();im.src=src;return im});st='eject';t0=now;PJ.eject(i,f.col);target=.015;filesUI()},
-  stop(silent){this.cur=null;file=null;st='idle';target=.015;beam.visible=false;beamM.opacity=0;sm.emissiveIntensity=0;sm.map=null;sm.emissiveMap=null;sm.needsUpdate=true;PJ.glass.emissiveIntensity=.25;PJ.eject(-1);if(!silent)filesUI()},
+  stop(silent){this.cur=null;file=null;st='idle';target=.015;beam.visible=false;beamM.opacity=0;sm.emissiveIntensity=0;sm.map=null;sm.emissiveMap=null;sm.color.set(0xd8d2c4);sm.toneMapped=true;sm.needsUpdate=true;PJ.glass.emissiveIntensity=.25;PJ.eject(-1);if(!silent)filesUI()},
   snap(i){this.start(i,0);st='play';t0=-2;rv=target=1;scr.scale.y=1;this.on();draw(file,3.2)},
-  on(){sm.map=ct;sm.emissiveMap=ct;sm.emissiveIntensity=.55;sm.color.set(0xffffff);sm.needsUpdate=true;PJ.glass.emissiveIntensity=2.4;beam.visible=true;beamM.opacity=.05},
+  on(){sm.map=ct;sm.emissiveMap=ct;sm.emissiveIntensity=1;sm.color.set(0x000000);sm.toneMapped=false;sm.needsUpdate=true;PJ.glass.emissiveIntensity=2.4;beam.visible=true;beamM.opacity=.05},
   tick(now){rv+=(target-rv)*.06;scr.scale.y=Math.max(.015,rv);PJ.tick(now);
    if(st==='eject'&&now-t0>1.3){st='drop';target=1;this.on();draw(file,0);if(cur!=='play')go('play')}
    if(st==='drop'&&rv>.97){st='play';t0=now}
    if(st==='play'&&now-last>.07){last=now;draw(file,now-t0);
-    if(file.kind==='carousel'){const b=file._b??1;sm.emissiveIntensity=.55*b;beamM.opacity=.05*b;PJ.glass.emissiveIntensity=.4+2*b;
+    if(file.kind==='carousel'){const b=file._b??1;sm.emissiveIntensity=b;beamM.opacity=.05*b;PJ.glass.emissiveIntensity=.4+2*b;
      if(file._i!==slideI){if(slideI>=0)PJ.eject(this.cur,file.col);slideI=file._i}}}
    if(beam.visible){PJ.lensObj.getWorldPosition(P0);const L=P0.distanceTo(C);beam.position.copy(P0);beam.scale.set(fw/2*Math.SQRT2*.98,fh*rv/2*Math.SQRT2*.98,L);C.y=yTop-fh*rv/2;beam.lookAt(C)}}};
 }
@@ -696,7 +696,7 @@ const PJ=(()=>{const g=new THREE.Group(),H=new THREE.Group(),Rg=new THREE.Group(
  const tray=add(new THREE.CylinderGeometry(.45,.45,.1,48),[M(0x151515,.6,.2),new THREE.MeshStandardMaterial({map:tt,roughness:.55,fog:false}),M(0x151515)],.02,.41,.02,P);
  const slide=new THREE.Group();slide.visible=false;P.add(slide);const mountM=M(0xf4efe2,.7,0),winM=new THREE.MeshStandardMaterial({color:0x7fe6ff,emissive:0x7fe6ff,emissiveIntensity:.4,fog:false});
  add(new THREE.BoxGeometry(.24,.24,.012),mountM,0,0,0,slide);add(new THREE.PlaneGeometry(.14,.12),winM,0,0,.007,slide);add(new THREE.PlaneGeometry(.14,.12),winM,0,0,-.007,slide).rotation.y=Math.PI;
- const SA=Math.PI/4,SR=.34;slide.position.set(.02+SR*Math.cos(SA),.3,.02+SR*Math.sin(SA));slide.rotation.y=-SA+Math.PI/2;let ej=null;
+ const SA=Math.PI/4,SR=.34;slide.position.set(.02+SR*Math.cos(SA),.3,.02+SR*Math.sin(SA));slide.rotation.y=-SA;/* parallel to the radial slot (Matt) */let ej=null;
  const lens=new THREE.Group();lens.position.set(.5,.17,.3);P.add(lens);
  const b=add(new THREE.CylinderGeometry(.12,.125,.24,28),M(0x101113,.4,.4),.12,0,0,lens);b.rotation.z=Math.PI/2;
  for(let i=0;i<6;i++){const r=add(new THREE.CylinderGeometry(.13,.13,.015,28),M(0x2c2e31,.35,.5),.03+i*.03,0,0,lens);r.rotation.z=Math.PI/2}

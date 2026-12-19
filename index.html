@@ -137,7 +137,7 @@ function skyTex(){const [c,g]=cv(1024,512);const gr=g.createLinearGradient(0,0,0
  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t}
 function dotTex(){const [c,g]=cv(64,64);const gr=g.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.3,'rgba(255,255,255,.6)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(0,0,64,64);return new THREE.CanvasTexture(c)}
 // sign: optional small top line, big main text (wraps to 2 lines), optional colored bar
-function signCanvas(w,h,{top=null,main,col=null}){
+function signCanvas(w,h,{top=null,main,col=null,sub=null}){
  const [c,g]=cv(w,h);const clean=OPT.clean;
  g.fillStyle=clean?'#0d0d0d':'#1a120c';g.fillRect(0,0,w,h);
  const fr=Math.max(6,h*.035);
@@ -145,15 +145,16 @@ function signCanvas(w,h,{top=null,main,col=null}){
  g.strokeStyle=clean?'#ffd84a':'#e2bd62';g.lineWidth=fr;g.strokeRect(fr*1.6,fr*1.6,w-fr*3.2,h-fr*3.2);
  g.textAlign='center';g.textBaseline='middle';
  const FONT=s=>`800 ${s}px "DejaVu Sans",Inter,sans-serif`;
- const y0=top?h*.36:h*.1,y1=h*.9,rh=y1-y0,maxW=w*.88;
+ const y0=top?h*.36:h*.1,y1=sub?h*.74:h*.9,rh=y1-y0,maxW=w*.88;
  if(top){const fs=Math.round(h*.2);g.font=`800 ${fs}px "DejaVu Sans",Inter,sans-serif`;g.lineJoin='round';g.strokeStyle='#000';g.lineWidth=Math.max(4,fs*.14);g.strokeText(top,w/2,h*.19);g.fillStyle='#ffffff';g.fillText(top,w/2,h*.19);
   if(col!=null){g.fillStyle=hx(col);g.fillRect(w*.4,h*.315,w*.2,Math.max(5,h*.025))}}
  let lines=[main],fs=Math.round(rh*.8);g.font=FONT(fs);
- if(g.measureText(main).width>maxW&&main.includes(' ')){const ws=main.split(' '),mid=Math.ceil(ws.length/2);lines=[ws.slice(0,mid).join(' '),ws.slice(mid).join(' ')];fs=Math.round(rh*.44)}
+ if((sub||g.measureText(main).width>maxW)&&main.includes(' ')){const ws=main.split(' '),mid=Math.ceil(ws.length/2);lines=[ws.slice(0,mid).join(' '),ws.slice(mid).join(' ')];fs=Math.round(rh*.44)}
  g.font=FONT(fs);while(lines.some(t=>g.measureText(t).width>maxW)&&fs>14){fs-=3;g.font=FONT(fs)}
  const lh=fs*1.08,ym=(y0+y1)/2;
  lines.forEach((t,i)=>{const y=ym-(lines.length-1)*lh/2+i*lh+fs*.04;
   g.lineJoin='round';g.strokeStyle='#000';g.lineWidth=Math.max(4,fs*.14);g.strokeText(t,w/2,y);g.fillStyle='#ffe680';g.fillText(t,w/2,y)});
+ if(sub){let ss=Math.round(h*.135);g.font=FONT(ss);while(g.measureText(sub).width>maxW&&ss>12){ss-=2;g.font=FONT(ss)}g.lineJoin='round';g.strokeStyle='#000';g.lineWidth=Math.max(3,ss*.14);g.strokeText(sub,w/2,h*.84);g.fillStyle='#e9ddff';g.fillText(sub,w/2,h*.84)}
  noise(g,w,h,.2,Math.round(w*h/60),2);return c}
 const signMat=(w,h,o,ei=.15)=>{const t=tex(signCanvas(w,h,o));const m=new THREE.MeshStandardMaterial({map:t,emissiveMap:t,emissive:0xffffff,color:OPT.lim?0x000000:0xffffff,emissiveIntensity:OPT.lim?.85:OPT.look!=='gritty'?.4:ei,roughness:.5,fog:!OPT.lim});return m}; // no haze on signs, so the far (front) sign is as dark and crisp as the side ones // 2020s: signs ignore room lights so every wall's sign matches
 
@@ -450,7 +451,7 @@ function tinkerWall(th){FOCUS.k={mats:[],signs:[],lights:[]};
   const eye=new THREE.Mesh(new THREE.CircleGeometry(.035,12),glow(0x40e0ff,3));eye.position.set(.285,.15,0);eye.rotation.y=Math.PI/2;rv.add(eye);
   for(const sx of[-.2,.2])for(const sz of[-.22,.22]){const w=new THREE.Mesh(new THREE.CylinderGeometry(.07,.07,.05,14),dk);w.rotation.x=Math.PI/2;w.position.set(sx,.07,sz);rv.add(w)}
   const run=span/2-.6;anim.push(t=>{const c=(t*.18)%2,u=c<1?c:2-c,e=u*u*(3-2*u);rv.position.x=-run+2*run*e;rv.rotation.y=c<1?0:Math.PI});rv.position.x=-run*.2}
- const tw2=Math.min(span,3.6*TS);const [x,z,ry]=wallPt(th,0,N>16?RC*(1-Math.cos(tw2/2/RC))+.08:.08);const sY=window.SIGN_Y??3.25,sH=window.SIGN_H??tw2*460/1700,sW=Math.min(tw2,window.SIGN_W??tw2);const sm=signMat(2048,Math.round(2048*sH/sW),{top:'DEPT. 3',main:"TINKERER'S TABLE",col:0xb48cff});hangSign(scene,th,sW,sH,sY,sm,'k');FOCUS.k.signs.push(sm); // same height and size as the other dept signs (Matt)
+ const tw2=Math.min(span,3.6*TS);const [x,z,ry]=wallPt(th,0,N>16?RC*(1-Math.cos(tw2/2/RC))+.08:.08);const sY=window.SIGN_Y??3.25,sH=window.SIGN_H??tw2*460/1700,sW=Math.min(tw2,window.SIGN_W??tw2);const sm=signMat(2048,Math.round(2048*sH/sW),{top:'DEPT. 3',main:"TINKERER'S TABLE",col:0xb48cff,sub:'AI CODES. HUMANS BUILD.'});hangSign(scene,th,sW,sH,sY,sm,'k');FOCUS.k.signs.push(sm); // same height and size as the other dept signs (Matt)
  shelves(th,SH,span,sY+.1);
  const [lx,lz]=wallPt(th,0,1.5);const L=new THREE.PointLight(0xb48cff,4,7,2);L.position.set(lx,4.4,lz);scene.add(L);FOCUS.k.lights.push(L);
  const mat=new THREE.Mesh(new THREE.PlaneGeometry(span,2.6),std(0x1c1c1c,.95));const [mx,mz]=wallPt(th,SH,1.3);mat.rotation.x=-Math.PI/2;mat.rotation.z=ry;mat.position.set(mx,.005,mz);scene.add(mat);
@@ -460,7 +461,7 @@ function tinkerIsland(){FOCUS.k={mats:[],signs:[],lights:[]};
  for(const [kind,x,ry] of[['code',-1.55,.38],['bots',1.55,-.38]]){const p=new THREE.Group();p.position.set(x,0,-1.0);p.rotation.y=ry;scene.add(p);
   desk(p,len,kind,false);if(kind==='bots')robot(p,.3,1.4,2.8,{eyes:0x40e0ff,scan:true});
   box(len,2.0,.05,dk,0,1.9,.0,p)}
- const sm=signMat(1700,460,{top:'DEPT. 3',main:"TINKERER'S TABLE",col:0xb48cff});const w=3.4*Math.min(TS,1.3);const sg=new THREE.Mesh(new THREE.PlaneGeometry(w,w*460/1700),sm);sg.position.set(0,4.2,-1.2);scene.add(sg);sg.userData.view='k';PICK.push(sg);FOCUS.k.signs.push(sm);
+ const sm=signMat(1700,460,{top:'DEPT. 3',main:"TINKERER'S TABLE",col:0xb48cff,sub:'AI CODES. HUMANS BUILD.'});const w=3.4*Math.min(TS,1.3);const sg=new THREE.Mesh(new THREE.PlaneGeometry(w,w*460/1700),sm);sg.position.set(0,4.2,-1.2);scene.add(sg);sg.userData.view='k';PICK.push(sg);FOCUS.k.signs.push(sm);
  for(const s of[-1,1]){const c=new THREE.Mesh(new THREE.CylinderGeometry(.012,.012,RH+2-4.6),std(0x333,.4,.8));c.position.set(s*w*.42,(RH+2+4.6)/2-.3,-1.2);scene.add(c)}
  const L=new THREE.PointLight(0xb48cff,4,7,2);L.position.set(0,4.6,-.2);scene.add(L);FOCUS.k.lights.push(L);
  const mat=new THREE.Mesh(new THREE.CircleGeometry(3.2,40),std(0x1c1c1c,.95));mat.rotation.x=-Math.PI/2;mat.position.set(0,.005,-.6);scene.add(mat);

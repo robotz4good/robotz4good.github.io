@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<script>/* robotz4good public copy: play freely, but nothing is sent to the class Google Form */
+(function(){var F=/docs\.google\.com\/forms|forms\.gle/;
+ function note(){var d=document.getElementById('r4gnote');if(!d){d=document.createElement('div');d.id='r4gnote';d.style.cssText='position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:2147483647;background:rgba(20,18,30,.88);color:#fff;font:700 16px system-ui,sans-serif;padding:10px 16px;border-radius:12px;max-width:90vw;text-align:center';(document.body||document.documentElement).appendChild(d)}
+  d.textContent='Demo copy: scores are not sent anywhere.';d.style.display='block';clearTimeout(note.t);note.t=setTimeout(function(){d.style.display='none'},3500)}
+ var f0=window.fetch;window.fetch=function(u,o){try{if(F.test(String(u&&u.url||u))){note();return Promise.resolve(new Response(null,{status:200}))}}catch(e){}return f0.apply(this,arguments)};
+ var o0=window.open;window.open=function(u){if(u&&F.test(String(u))){note();return null}return o0.apply(this,arguments)};
+ if(navigator.sendBeacon){var b0=navigator.sendBeacon.bind(navigator);navigator.sendBeacon=function(u,d){if(F.test(String(u))){note();return true}return b0(u,d)}}
+ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href]');if(a&&F.test(a.href)){e.preventDefault();e.stopPropagation();note()}},true);
+ document.addEventListener('submit',function(e){var f=e.target;if(f&&F.test(f.action||'')){e.preventDefault();note()}},true);
+})();
+</script><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5.2 Lesson 2 Review · Pharaohs, Gods, and Pyramids</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Cinzel:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2a1a0e;--gold:#c8962a;--deep:#1e3a6a;--red:#a8321e;--pap:#f6ecd2;--green:#2a7a2a}
+*{box-sizing:border-box}
+html,body{margin:0;font-family:'Atkinson Hyperlegible',sans-serif;color:var(--ink)}
+body{background:radial-gradient(ellipse at top,#5a3a1e,#1e140c 70%) fixed}
+.wrap{max-width:940px;margin:0 auto;padding:22px 16px 60px}
+header{text-align:center;color:#f8e6b0}
+header h1{font:900 36px/1.1 Cinzel,Georgia,serif;margin:0;color:#ffd86a;text-shadow:0 3px 0 #5a3a10}
+header p{margin:6px 0 0;font-size:17px;color:#e8d4a0}
+.band{height:10px;margin:10px auto;max-width:520px;background:repeating-linear-gradient(90deg,#1e3a6a 0 18px,#c8962a 18px 30px,#a8321e 30px 48px,#c8962a 48px 60px);border-radius:4px}
+.tabs{display:flex;gap:10px;justify-content:center;margin:14px 0 4px}
+.tab{font:900 20px Cinzel,Georgia,serif;padding:12px 26px;border-radius:14px 14px 0 0;border:none;background:#6a5030;color:#f0dcae;cursor:pointer}
+.tab.on{background:var(--pap);color:var(--deep)}
+.tab small{display:block;font:700 13px 'Atkinson Hyperlegible';letter-spacing:.04em}
+.card{background:var(--pap);border-radius:18px;padding:20px 22px;margin:16px 0;box-shadow:0 10px 30px rgba(0,0,0,.4),inset 0 0 0 3px #e2cf9e}
+.card h2{font:900 23px Cinzel,Georgia,serif;margin:0 0 6px;color:var(--deep)}
+.card h2 small{font:700 14px 'Atkinson Hyperlegible';color:var(--red);letter-spacing:.06em;margin-left:8px}
+.sub{margin:0 0 12px;color:#5a4630}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
+label{font-weight:700;font-size:14px;letter-spacing:.06em;color:#6a5030}
+input[type=text]{width:100%;font:inherit;font-size:18px;padding:9px 11px;border:2px solid #c8b080;border-radius:10px;background:#fffaf0}
+.secs{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.sec{font:700 18px 'Atkinson Hyperlegible';padding:8px 16px;border-radius:10px;border:2px solid #c8b080;background:#fffaf0;cursor:pointer}
+.sec.on{background:var(--deep);color:#fff;border-color:var(--deep)}
+/* sorting */
+.pool{display:flex;flex-wrap:wrap;gap:8px;min-height:54px;padding:10px;border:2px dashed #c8b080;border-radius:12px;background:#fffaf0;margin-bottom:12px}
+.pool:empty::after{content:"All sorted! Press CHECK.";color:#8a7050;font-style:italic;align-self:center}
+.item{font:700 16px/1.3 'Atkinson Hyperlegible';padding:8px 12px;border-radius:10px;background:#fff;border:2px solid #8a6a3a;box-shadow:0 3px 0 #8a6a3a;cursor:grab;user-select:none;touch-action:none;max-width:100%}
+.item.sel{background:#ffe9a0;border-color:var(--gold)}
+.item.wrong{background:#ffd6cc;border-color:var(--red);box-shadow:0 3px 0 var(--red)}
+.item.right{background:#d6f2c8;border-color:var(--green);box-shadow:0 3px 0 var(--green)}
+.item.ghost{position:fixed;pointer-events:none;z-index:99;opacity:.92;transform:translate(-50%,-50%) rotate(-2deg)}
+.bins{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bin{border:3px solid var(--deep);border-radius:14px;padding:10px;min-height:120px;background:rgba(255,255,255,.55);display:flex;flex-direction:column;gap:8px}
+.bin.hot{background:#fff1b8;border-color:var(--gold)}
+.bin h3{margin:0;font:900 17px Cinzel,Georgia,serif;color:var(--deep);text-align:center}
+/* social pyramid */
+.pyr{display:flex;flex-direction:column;align-items:center;gap:6px}
+.pyr .bin{min-height:80px;width:100%;border:none;background:linear-gradient(#f4e2b4,#e0c07a);clip-path:polygon(var(--i) 0,calc(100% - var(--i)) 0,calc(100% - var(--o)) 100%,var(--o) 100%);padding-top:10px;padding-bottom:10px;flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px}.pyr .bin h3{flex-basis:100%}
+.pyr .bin h3{color:#5a3a10;font-size:14px}
+.pyr .bin.hot{background:#fff1b8}
+/* ordering */
+.order{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.order li{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid #8a6a3a;border-radius:12px;padding:8px 10px;font-size:17px}
+.order li .n{font:900 18px Cinzel,serif;color:var(--deep);min-width:26px;text-align:center}
+.order li .t{flex:1}
+.order li button{font:700 18px 'Atkinson Hyperlegible';width:42px;height:38px;border-radius:9px;border:2px solid var(--deep);background:#eef3ff;color:var(--deep);cursor:pointer}
+.order li.wrong{background:#ffd6cc;border-color:var(--red)}.order li.right{background:#d6f2c8;border-color:var(--green)}
+.btn{font:700 19px 'Atkinson Hyperlegible';padding:11px 22px;border-radius:12px;border:none;cursor:pointer;background:var(--red);color:#fff;box-shadow:0 4px 0 #6a1a0a;text-decoration:none;display:inline-block}
+.btn.alt{background:#fffaf0;color:var(--deep);border:2px solid var(--deep);box-shadow:none}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.msg{font-weight:700}
+.q{margin:0 0 20px}
+.q .qt{font-size:19px;font-weight:700;margin:0 0 4px;line-height:1.4}
+.q .tag{display:inline-block;font:700 12px 'Atkinson Hyperlegible';letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--deep);border-radius:6px;padding:2px 7px;margin-right:6px;vertical-align:2px}
+.q .hint{font-size:14px;color:#7a6040;margin:0 0 6px}
+textarea{width:100%;min-height:110px;font:inherit;font-size:17px;padding:10px 12px;border:2px solid #c8b080;border-radius:10px;background:#fffaf0;resize:vertical}
+.cnt{font-size:13px;color:#8a7050;text-align:right}.cnt.short{color:var(--red)}
+.note{font-size:15px;color:#6a5030}
+.day{display:none}.day.on{display:block}
+@media (max-width:640px){.grid2,.bins{grid-template-columns:1fr}header h1{font-size:27px}.tab{padding:10px 14px;font-size:17px}}
+</style></head><body><div class="wrap">
+<header><h1>PHARAOHS, GODS, AND PYRAMIDS</h1><div class="band"></div><p>Lesson 2 Review (5.2) · a two-day activity</p></header>
+
+<section class="card"><h2>Who are you?</h2>
+<div class="grid2"><div><label for="last">LAST NAME</label><input type="text" id="last" autocomplete="off"></div><div><label for="first">FIRST NAME</label><input type="text" id="first" autocomplete="off"></div></div>
+<div style="margin-top:10px"><label>SECTION</label><div class="secs" id="secs"></div></div>
+</section>
+
+<div class="tabs"><button class="tab on" data-d="0">DAY 1<small>Pharaohs to Medical Skills</small></button><button class="tab" data-d="1">DAY 2<small>Pyramids and Daily Life</small></button></div>
+<div id="days"></div>
+</div>
+<script>
+const FORM_LINK="https://docs.google.com/forms/d/e/1FAIpQLSexHrH2colKDQdeSKhlKxDuWnrc7EL_wPRi-4P93F2vnVcg0g/viewform?usp=pp_url&entry.718226309=LAST&entry.168965934=FIRST&entry.572898618=SECTION&entry.2004249970=999&entry.1841713249=RESULT";
+const SECTIONS=["04","06","11","13","15"];
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const shuffle=(a,seed)=>{a=a.slice();let s=seed;for(let i=a.length-1;i>0;i--){s=(s*16807)%2147483647;const j=s%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+/* ===================== CONTENT ===================== */
+const DAYS=[
+ {name:"Day 1",span:"Egypt's Early Rulers through Medical Skills",
+  acts:[
+   {type:"sort",id:"roles",title:"Political leader or religious leader?",sub:"The pharaoh had two jobs. Sort each thing he did into the right box.",
+    bins:["POLITICAL LEADER","RELIGIOUS LEADER"],
+    items:[["Issued commands that had to be obeyed",0],["Appointed bureaucrats to carry out his orders",0],["Owned all the land in Egypt",0],["Had officials collect taxes of grain",0],
+           ["Was believed to be the son of Re",1],["Rode a bull around Memphis to keep the soil fertile",1],["Cut the first ripened grain at harvest time",1],["Took part in ceremonies to help the kingdom thrive",1]]},
+   {type:"order",id:"mummy",title:"Making a mummy",sub:"Put the steps of embalming in the right order, from first to last. Use the ▲ ▼ buttons.",
+    steps:["Priests removed the body's organs and stored them in special jars","Priests covered the body with a salt called natron","The natron dried up the water in the body, causing it to shrink","The body was filled with burial spices and wrapped in strips of linen","The mummy was sealed in a coffin and placed in a decorated tomb"]}],
+  qs:[
+   {tag:"Theocracy",q:"How was ancient Egypt governed? Explain how the pharaoh was both a <b>political leader</b> and a <b>religious leader</b> in a theocracy.",h:"Use your sort above. Give at least one example of each role."},
+   {tag:"Vocabulary",q:"What was the social status of a <b>bureaucrat</b> in ancient Egypt? Explain how you know.",h:"Who appointed bureaucrats, and what did they supervise?"},
+   {tag:"Describing",q:"What kind of religion did the ancient Egyptians practice? Describe at least one way their religion was tied to <b>agriculture</b>.",h:"Think about Re, Hapi, and what the pharaoh did at harvest time."},
+   {tag:"Analyzing",q:"Why did Egyptians protect a person's body after death?",h:"What did they believe would happen to the soul if the body decayed?"}]},
+ {name:"Day 2",span:"Pyramid Tombs through Daily Life",
+  acts:[
+   {type:"pyramid",id:"classes",title:"Build the social pyramid",sub:"Egyptian society was shaped like a pyramid. Drag each group to its level, from the top of society to the bottom.",
+    bins:["TOP","UPPER CLASS","MIDDLE CLASS","LOWEST (AND LARGEST)"],
+    items:[["The pharaoh and his family",0],["Army commanders",1],["Nobles",1],["Priests",1],["Traders",2],["Artisans",2],["Scribes",2],["Farmers",3],["Unskilled workers",3]]},
+   {type:"order",id:"build",title:"Building a pyramid",sub:"Put the steps for moving a stone block in order, from first to last.",
+    steps:["Workers searched for stone in the Nile River valley or in Upper Egypt","Skilled artisans used copper tools to cut the stone into huge blocks","Workers used rope to fasten the blocks onto wooden sleds","The sleds were pulled along a path made of logs to the Nile River","The stones were moved onto barges that carried them to the building site","Workers dragged or pushed the blocks up ramps to set them in place"]}],
+  qs:[
+   {tag:"Identifying",q:"How was Egyptian society organized? Identify the types of people who made up Egypt's <b>upper class</b>.",h:"Use your social pyramid. Could people ever move up?"},
+   {tag:"Defending",q:"Why did the Egyptians spend years and many resources to build enormous tombs for their dead pharaohs? What do you think was the <b>most important</b> purpose of the pyramids? Defend your answer.",h:"Think about the pharaoh's body, his belongings, and the afterlife."},
+   {tag:"Explaining",q:"How were the pyramids built, and who built them?",h:"Who did the work during the summer, and why could they? What tools and machines did they use?"},
+   {tag:"Comparing",q:"How was life for Egyptian children similar to or different from the lives of children today?",h:"School, games, chores, learning a trade, getting married."},
+   {tag:"Informative",q:"If you could be anyone in ancient Egypt except the pharaoh, who would you choose to be? Explain your choice, including the <b>advantages and disadvantages</b> of your social position.",h:"Pick a real group from the reading: scribe, noble, priest, artisan, farmer..."}]}];
+const MAX=500,MIN=60;
+/* ===================== STATE ===================== */
+const KEY="egypt52_review_v1";
+let S={last:"",first:"",sec:"",day:0,d:[{},{}]};
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s)S=Object.assign(S,s)}catch(e){}
+for(let d=0;d<2;d++){const D=S.d[d]=S.d[d]||{};D.ans=D.ans||Array(DAYS[d].qs.length).fill("");D.place=D.place||{};D.ord=D.ord||{};D.score=D.score||{};D.sent=D.sent||false}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}refresh()}
+/* ===================== SIGN IN ===================== */
+$("last").value=S.last;$("first").value=S.first;
+for(const k of ["last","first"])$(k).addEventListener("input",e=>{S[k]=e.target.value;save()});
+$("secs").innerHTML=SECTIONS.map(s=>`<button class="sec${S.sec===s?" on":""}" data-s="${s}">${s}</button>`).join("");
+$("secs").addEventListener("click",e=>{const b=e.target.closest(".sec");if(!b)return;S.sec=b.dataset.s;document.querySelectorAll(".sec").forEach(x=>x.classList.toggle("on",x===b));save()});
+/* ===================== BUILD DAYS ===================== */
+$("days").innerHTML=DAYS.map((D,d)=>`<div class="day" id="day${d}">
+  <section class="card"><h2>${D.name} <small>${esc(D.span.toUpperCase())}</small></h2><p class="sub">Do the two sorting activities first, then answer the questions in your own words. Your work saves on this computer as you go.</p></section>
+  ${D.acts.map((A,a)=>`<section class="card act" data-d="${d}" data-a="${a}"><h2>${String.fromCharCode(65+a)} · ${esc(A.title)}</h2><p class="sub">${esc(A.sub)} ${A.type==="order"?"":"<b>Drag</b> a card, or <b>tap a card, then tap a box</b>."}</p><div class="body"></div>
+    <div class="row"><button class="btn chk">CHECK</button><span class="msg"></span></div></section>`).join("")}
+  <section class="card"><h2>C · Questions</h2><p class="sub">Answer each in 2 to 4 sentences. Use at least one detail from the text.</p>
+   ${D.qs.map((Q,i)=>`<div class="q"><p class="qt"><span class="tag">${Q.tag}</span>${i+1}. ${Q.q}</p><p class="hint">Hint: ${esc(Q.h)}</p><textarea data-d="${d}" data-i="${i}" maxlength="${MAX}" aria-label="${D.name} answer ${i+1}"></textarea><div class="cnt" id="c${d}_${i}"></div></div>`).join("")}</section>
+  <section class="card"><h2>D · Send ${D.name}</h2><p class="sub" id="ready${d}"></p>
+   <div class="row"><a class="btn" id="send${d}" href="#" data-noauto="1">SEND ${D.name.toUpperCase()} TO MY TEACHER ▶</a></div>
+   <p class="note">Your work goes straight to your teacher. You can send each day once.</p></section></div>`).join("");
+/* tabs */
+function showDay(d){S.day=d;document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on",+t.dataset.d===d));document.querySelectorAll(".day").forEach((x,i)=>x.classList.toggle("on",i===d));save()}
+document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>showDay(+t.dataset.d));
+/* ===================== ACTIVITIES ===================== */
+let picked=null;/* {d,a,k} */
+function renderAct(d,a){const A=DAYS[d].acts[a],D=S.d[d],sec=document.querySelector(`.act[data-d="${d}"][data-a="${a}"]`),body=sec.querySelector(".body");
+  if(A.type==="order"){if(!D.ord[A.id])D.ord[A.id]=shuffle(A.steps.map((_,i)=>i),7+a*13+d*29);const o=D.ord[A.id];
+    body.innerHTML=`<ol class="order">${o.map((k,p)=>`<li data-k="${k}"><span class="n">${p+1}</span><span class="t">${esc(A.steps[k])}</span><button data-m="-1" aria-label="move up">▲</button><button data-m="1" aria-label="move down">▼</button></li>`).join("")}</ol>`;
+    body.querySelectorAll("button").forEach(b=>b.onclick=()=>{const li=b.closest("li"),k=+li.dataset.k,p=o.indexOf(k),q=p+(+b.dataset.m);if(q<0||q>=o.length)return;[o[p],o[q]]=[o[q],o[p]];save();renderAct(d,a)});return}
+  const place=D.place[A.id]=D.place[A.id]||{};const order=shuffle(A.items.map((_,i)=>i),11+a*7+d*31);
+  const card=k=>`<span class="item" data-k="${k}">${esc(A.items[k][0])}</span>`;
+  const bins=A.bins.map((n,bi)=>`<div class="bin" data-b="${bi}" style="--i:${(A.type==="pyramid"?[30,21,12,4][bi]:0)}%;--o:${(A.type==="pyramid"?[21,12,4,0][bi]:0)}%;padding-left:${A.type==="pyramid"?[32,23,14,6][bi]:2}%;padding-right:${A.type==="pyramid"?[32,23,14,6][bi]:2}%"><h3>${n}</h3>${order.filter(k=>place[k]===bi).map(card).join("")}</div>`).join("");
+  body.innerHTML=`<div class="pool">${order.filter(k=>place[k]==null).map(card).join("")}</div><div class="${A.type==="pyramid"?"pyr":"bins"}">${bins}</div>`;
+  body.querySelectorAll(".item").forEach(el=>{const k=+el.dataset.k;if(picked&&picked.d===d&&picked.a===a&&picked.k===k)el.classList.add("sel");
+    el.addEventListener("pointerdown",e=>{e.preventDefault();const sx=e.clientX,sy=e.clientY;let ghost=null;
+      const mv=ev=>{if(!ghost&&Math.hypot(ev.clientX-sx,ev.clientY-sy)>6){ghost=el.cloneNode(true);ghost.classList.add("ghost");ghost.style.width=el.offsetWidth+"px";document.body.appendChild(ghost)}
+        if(ghost){ghost.style.left=ev.clientX+"px";ghost.style.top=ev.clientY+"px";/* scroll while dragging near the top or bottom edge */if(ev.clientY<70)window.scrollBy(0,-14);else if(ev.clientY>innerHeight-70)window.scrollBy(0,14);const t=document.elementFromPoint(ev.clientX,ev.clientY);body.querySelectorAll(".bin").forEach(b=>b.classList.toggle("hot",!!t&&b.contains(t)))}};
+      const up=ev=>{window.removeEventListener("pointermove",mv);window.removeEventListener("pointerup",up);window.removeEventListener("pointercancel",up);
+        if(ghost){ghost.remove();const t=document.elementFromPoint(ev.clientX,ev.clientY),bin=t&&t.closest&&t.closest(".bin"),pool=t&&t.closest&&t.closest(".pool");
+          if(bin&&body.contains(bin)){place[k]=+bin.dataset.b}else if(pool&&body.contains(pool)){delete place[k]}picked=null;save();renderAct(d,a)}
+        else{picked=(picked&&picked.d===d&&picked.a===a&&picked.k===k)?null:{d,a,k};renderAct(d,a)}};
+      window.addEventListener("pointermove",mv);window.addEventListener("pointerup",up);window.addEventListener("pointercancel",up)})});
+  body.querySelectorAll(".bin").forEach(b=>b.addEventListener("click",e=>{if(e.target.closest(".item"))return;if(picked&&picked.d===d&&picked.a===a){place[picked.k]=+b.dataset.b;picked=null;save();renderAct(d,a)}}));
+  body.querySelector(".pool").addEventListener("click",e=>{if(e.target.closest(".item"))return;if(picked&&picked.d===d&&picked.a===a){delete place[picked.k];picked=null;save();renderAct(d,a)}})}
+function check(d,a){const A=DAYS[d].acts[a],D=S.d[d],sec=document.querySelector(`.act[data-d="${d}"][data-a="${a}"]`),msg=sec.querySelector(".msg");let right=0,total;
+  if(A.type==="order"){const o=D.ord[A.id];total=o.length;sec.querySelectorAll(".order li").forEach((li,p)=>{const ok=o[p]===p;right+=ok;li.classList.toggle("right",ok);li.classList.toggle("wrong",!ok)})}
+  else{const place=D.place[A.id]||{};total=A.items.length;if(Object.keys(place).length<total){msg.textContent="Sort every card first.";msg.style.color="#a8321e";return}
+    sec.querySelectorAll(".item").forEach(el=>{const k=+el.dataset.k,ok=place[k]===A.items[k][1];right+=ok;el.classList.toggle("right",ok);el.classList.toggle("wrong",!ok)})}
+  if(D.score[A.id]==null){D.score[A.id]=right;save()}
+  msg.textContent=right===total?`All ${total} correct! (First check: ${D.score[A.id]}/${total})`:`${right} of ${total} correct. Fix the red ones and check again. (First check: ${D.score[A.id]}/${total})`;msg.style.color=right===total?"#2a7a2a":"#a8321e"}
+document.querySelectorAll(".act").forEach(sec=>{const d=+sec.dataset.d,a=+sec.dataset.a;renderAct(d,a);sec.querySelector(".chk").onclick=()=>check(d,a)});
+/* ===================== WRITTEN ANSWERS ===================== */
+document.querySelectorAll("textarea").forEach(t=>{const d=+t.dataset.d,i=+t.dataset.i;t.value=S.d[d].ans[i]||"";t.addEventListener("input",()=>{S.d[d].ans[i]=t.value;save()})});
+/* ===================== SEND ===================== */
+const tot=d=>DAYS[d].acts.reduce((n,A)=>n+(A.type==="order"?A.steps.length:A.items.length),0);
+const got=d=>DAYS[d].acts.reduce((n,A)=>n+(S.d[d].score[A.id]||0),0);
+function resultText(d){const D=DAYS[d],X=S.d[d];
+  return `5.2 Lesson 2 Review, ${D.name} (${D.span}). Sorting first check: ${D.acts.map(A=>`${A.title} ${X.score[A.id]??"-"}/${A.type==="order"?A.steps.length:A.items.length}`).join(", ")}. ANSWERS: `+X.ans.map((s,i)=>`Q${i+1} (${D.qs[i].tag}): ${s.trim().replace(/\s+/g," ")||"(blank)"}`).join(" | ")}
+function refresh(){for(let d=0;d<2;d++){const D=DAYS[d],X=S.d[d],lacks=[];
+  if(!S.last.trim()||!S.first.trim())lacks.push("your name");if(!S.sec)lacks.push("your section");
+  const unchecked=D.acts.filter(A=>X.score[A.id]==null).map((A,i)=>String.fromCharCode(65+D.acts.indexOf(A)));if(unchecked.length)lacks.push(`check activity ${unchecked.join(" and ")}`);
+  const short=X.ans.map((a,i)=>a.trim().length<MIN?i+1:0).filter(Boolean);if(short.length)lacks.push(`finish question${short.length>1?"s":""} ${short.join(", ")}`);
+  D.qs.forEach((q,i)=>{const c=$(`c${d}_${i}`);if(!c)return;const L=(X.ans[i]||"").trim().length;c.textContent=`${L}/${MAX}`+(L<MIN?` · write at least ${MIN} characters`:"");c.classList.toggle("short",L<MIN)});
+  const ok=!lacks.length,r=$("ready"+d);if(r)r.innerHTML=X.sent?"<b style='color:#2a7a2a'>Sent. You can change answers and send again.</b>":ok?"<b style='color:#2a7a2a'>Ready to send!</b>":"Before you send: "+lacks.join(" · ");
+  const u=new URL(FORM_LINK),out=new URL(u.origin+u.pathname);out.searchParams.set("usp","pp_url");const m={LAST:S.last.trim(),FIRST:S.first.trim(),SECTION:S.sec,"999":String(got(d)),RESULT:resultText(d)};
+  u.searchParams.forEach((v,k)=>{if(k.startsWith("entry."))out.searchParams.set(k,m[v]??v)});const a=$("send"+d);if(!a)continue;a.href=ok?out.toString():"#";a.style.opacity=ok?1:.5;
+  a.onclick=e=>{e.preventDefault();if(!ok){r.scrollIntoView({behavior:"smooth",block:"center"});return}X.sent=true;save();document.querySelectorAll(".as-box").forEach(b=>b.remove());window.AUTOSEND.ui(a,window.AUTOSEND.prep(a.href));setTimeout(()=>{a.style.display=""},3000)}}}
+showDay(S.day||0);refresh();
+</script><script>
+/* ===== AUTO-SEND: posts results straight to the Google Form, adds a check code ===== */
+(function(){
+  let FL;try{FL=FORM_LINK}catch(e){const m=[...document.scripts].map(x=>x.textContent).join("\n").match(/FORM_LINK\s*=\s*"([^"]+)"/);FL=m&&m[1]}if(!FL)return;
+  let base;try{base=new URL(FL)}catch(e){return}
+  const map={};base.searchParams.forEach((v,k)=>{if(k.startsWith("entry."))map[v]=k});
+  const VIEW=base.origin+base.pathname,POST=VIEW.replace(/\/viewform$/,"/formResponse");
+  const hash=s=>{let a=7;for(const ch of s)a=(a*31+ch.codePointAt(0))%99991;return a};
+  function prep(href){const u=new URL(href,location.href);const g=k=>(u.searchParams.get(map[k])||"").trim();
+    if(map.RESULT){const r=u.searchParams.get(map.RESULT)||"";if(!/· check \d+$/.test(r))u.searchParams.set(map.RESULT,r+" · check "+hash([g("LAST"),g("FIRST"),g("999"),"osiris"].join("|")))}return u}
+  async function send(u){const body=new URLSearchParams();u.searchParams.forEach((v,k)=>{if(k.startsWith("entry."))body.append(k,v)});
+    /* only stops an accidental double-tap; resubmitting later always sends */
+    const key=hash(body.toString());if(send.last&&send.last.k===key&&Date.now()-send.last.t<15000)return"already";send.last={k:key,t:Date.now()};
+    await fetch(POST,{method:"POST",mode:"no-cors",body});return"sent"}
+  const css=document.createElement("style");css.textContent=`.as-box{flex:1 1 100%;margin:12px 0 4px;padding:14px 18px;border-radius:14px;font:700 20px/1.35 'Atkinson Hyperlegible',sans-serif;background:#eef6ff;color:#1e3a6a;border:3px solid #9ec0ee;text-align:center}
+   .as-box.ok{background:#e6f7df;color:#1e5a1e;border-color:#7ac46a}.as-box.bad{background:#fff0e8;color:#8a2a10;border-color:#f0a080}.as-box small{display:block;font-weight:400;font-size:15px;margin-top:6px}.as-box a{color:inherit}`;document.head.appendChild(css);
+  function ui(anchor,u){const box=document.createElement("div");box.className="as-box";box.textContent="Sending your results to your teacher…";
+    anchor.style.display="none";anchor.insertAdjacentElement("afterend",box);
+    /* hide the old "press SUBMIT on the form" instructions */
+    const card=anchor.closest(".card,section,#rcard,.rcard,#box")||(anchor.parentElement&&anchor.parentElement.parentElement);if(card)card.querySelectorAll("p,div").forEach(p=>{if(p!==box&&!p.contains(anchor)&&/submit/i.test(p.textContent)&&/form/i.test(p.textContent)&&p.textContent.length<400)p.style.display="none"});
+    const backup=`<small>Didn't show up for your teacher? <a data-noauto="1" href="${u.toString().replace(/"/g,"&quot;")}" target="_blank" rel="noopener">Open the form instead</a> and press SUBMIT.</small>`;
+    send(u).then(r=>{/* let the game know it was "clicked" (unlocks Play Again buttons) without opening the form */if(!anchor.dataset.noauto){const stop=e=>e.preventDefault();anchor.addEventListener("click",stop,{once:true});try{anchor.dispatchEvent(new MouseEvent("click",{bubbles:true,cancelable:true}))}catch(e){}}box.className="as-box ok";box.innerHTML=(r==="already"?"✓ Sent a moment ago.":"✓ Sent to your teacher!")+backup})
+      .catch(()=>{box.className="as-box bad";box.innerHTML="Couldn't send automatically. Press the button and then SUBMIT the form.";anchor.style.display="";anchor.href=u.toString()})}
+  function handle(a){if(a.dataset.noauto||a.dataset.auto)return;const h=a.getAttribute("href")||"";if(!h.startsWith(VIEW)||/=(LAST|FIRST|SECTION|RESULT)(&|$)/.test(h))return;a.dataset.auto="1";const u=prep(h);a.href=u.toString();ui(a,u)}
+  const scan=()=>document.querySelectorAll("a[href]").forEach(handle);
+  new MutationObserver(scan).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:["href"]});scan();
+  /* games that open the form with window.open */
+  const wo=window.open;window.open=function(url,...rest){try{if(typeof url==="string"&&url.startsWith(VIEW)){const u=prep(url);toast(u);return null}}catch(e){}return wo.call(window,url,...rest)};
+  function toast(u){const d=document.createElement("div");d.style.cssText="position:fixed;left:50%;top:18px;transform:translateX(-50%);z-index:99999;max-width:90vw";document.body.appendChild(d);const a=document.createElement("a");a.href=u.toString();a.dataset.noauto="1";d.appendChild(a);ui(a,u)}
+  window.AUTOSEND={prep,send,ui};
+})();
+</script>
+<a href="https://robotz4good.github.io/gameshelf.html" style="position:fixed;left:10px;bottom:10px;z-index:2147483646;background:#1f3a52;color:#fff;font:700 14px system-ui,sans-serif;padding:7px 12px;border-radius:10px;text-decoration:none">&larr; Game Shelf</a></body></html>

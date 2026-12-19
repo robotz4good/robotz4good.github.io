@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<script>/* robotz4good public copy: play freely, but nothing is sent to the class Google Form */
+(function(){var F=/docs\.google\.com\/forms|forms\.gle/;
+ function note(){var d=document.getElementById('r4gnote');if(!d){d=document.createElement('div');d.id='r4gnote';d.style.cssText='position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:2147483647;background:rgba(20,18,30,.88);color:#fff;font:700 16px system-ui,sans-serif;padding:10px 16px;border-radius:12px;max-width:90vw;text-align:center';(document.body||document.documentElement).appendChild(d)}
+  d.textContent='Demo copy: scores are not sent anywhere.';d.style.display='block';clearTimeout(note.t);note.t=setTimeout(function(){d.style.display='none'},3500)}
+ var f0=window.fetch;window.fetch=function(u,o){try{if(F.test(String(u&&u.url||u))){note();return Promise.resolve(new Response(null,{status:200}))}}catch(e){}return f0.apply(this,arguments)};
+ var o0=window.open;window.open=function(u){if(u&&F.test(String(u))){note();return null}return o0.apply(this,arguments)};
+ if(navigator.sendBeacon){var b0=navigator.sendBeacon.bind(navigator);navigator.sendBeacon=function(u,d){if(F.test(String(u))){note();return true}return b0(u,d)}}
+ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href]');if(a&&F.test(a.href)){e.preventDefault();e.stopPropagation();note()}},true);
+ document.addEventListener('submit',function(e){var f=e.target;if(f&&F.test(f.action||'')){e.preventDefault();note()}},true);
+})();
+</script><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Great House · Stage 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Anton&family=Cinzel:wght@700;900&family=Press+Start+2P&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#140e28;font-family:'Atkinson Hyperlegible',sans-serif}
+[hidden]{display:none!important}
+#fit{position:fixed;left:0;top:0;overflow:hidden;contain:strict}
+#stage{position:absolute;left:0;top:0;width:1280px;height:720px;transform-origin:0 0;overflow:hidden;background:#140e28}
+#cv{display:block;width:1280px;height:720px;touch-action:none}
+#ov{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(14,8,30,.45);backdrop-filter:blur(2px);z-index:20}
+.card{width:820px;max-height:640px;overflow:auto;background:#fffaf0;border-radius:28px;padding:26px 32px;box-shadow:0 18px 50px rgba(0,0,0,.45),0 0 0 6px rgba(255,210,58,.85);color:#2a1a3a;font-size:20px;line-height:1.4;animation:pop .35s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+.card h1{font:800 44px/1.05 'Baloo 2',sans-serif;margin:0 0 4px;color:#6a2ab0}.card h2{font:800 20px 'Baloo 2',sans-serif;margin:0 0 12px;color:#d0602a;letter-spacing:.04em}
+.card p{margin:0 0 10px}
+.qh{font:800 16px 'Baloo 2',sans-serif;color:#d0602a;letter-spacing:.08em}.qq{font:700 26px/1.3 'Atkinson Hyperlegible',sans-serif;margin:4px 0 14px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;font:700 19px/1.25 'Atkinson Hyperlegible',sans-serif;padding:14px 16px;border:none;border-radius:18px;background:linear-gradient(#ffffff,#efe6ff);box-shadow:0 5px 0 #c8b8e8,0 6px 14px rgba(60,20,120,.15);cursor:pointer;color:#2a1a3a;transition:transform .08s}
+.opt span{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#6a2ab0;color:#fff;font:800 18px 'Baloo 2',sans-serif}
+.opt:hover:not(:disabled){transform:translateY(-2px)}.opt:disabled{cursor:default}
+.opt.right{background:linear-gradient(#c8ffd8,#7de8a0);box-shadow:0 5px 0 #3aa86a}.opt.wrong{background:linear-gradient(#ffd0d0,#ff9a9a);box-shadow:0 5px 0 #c84a4a;opacity:.85}
+.fbk{margin:14px 0 8px;padding:12px 16px;border-radius:16px;font-size:18px}.fbk.yes{background:#e2ffe9}.fbk.no{background:#ffecec}
+.fbk blockquote{margin:8px 0 0;padding:10px 14px;background:#fff8e6;border-left:6px solid #f0b030;border-radius:8px;font-style:italic}
+.big{font:800 22px 'Baloo 2',sans-serif;padding:12px 26px;border:none;border-radius:999px;cursor:pointer;color:#fff;background:linear-gradient(#ff9a3a,#e05a1a);box-shadow:0 6px 0 #a83a0a,0 10px 20px rgba(200,80,20,.35)}
+.big:active{transform:translateY(4px);box-shadow:0 2px 0 #a83a0a}
+.big.go{display:block;margin:6px 0 0 auto}.row{display:flex;justify-content:flex-end;gap:12px;margin-top:8px}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px}
+.form label{font:800 16px 'Baloo 2',sans-serif;color:#6a2ab0}
+.form input{font:700 20px 'Atkinson Hyperlegible',sans-serif;padding:10px 14px;border:3px solid #d8c8f0;border-radius:14px;outline:none}.form input:focus{border-color:#6a2ab0}
+.secs{grid-column:1/3;display:flex;gap:10px}.sec{font:800 20px 'Baloo 2',sans-serif;padding:8px 18px;border:none;border-radius:14px;background:#efe6ff;box-shadow:0 4px 0 #c8b8e8;cursor:pointer;color:#2a1a3a}.sec.on{background:#6a2ab0;color:#fff;box-shadow:0 4px 0 #3a1a70}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:10px 0}.tile{background:#f4ecff;border-radius:16px;padding:10px 12px;text-align:center}.tile b{display:block;font:800 30px 'Baloo 2',sans-serif;color:#6a2ab0}
+.meme{position:absolute;z-index:15;transform:rotate(var(--r));animation:memein .45s cubic-bezier(.2,1.6,.4,1);cursor:pointer;filter:drop-shadow(0 12px 22px rgba(0,0,0,.5))}
+.meme img{width:100%;display:block;border:8px solid #fff;border-radius:6px}
+.meme.out{transition:transform .35s,opacity .35s;opacity:0;transform:rotate(var(--r)) scale(.5)}
+@keyframes memein{from{transform:rotate(calc(var(--r)*3)) scale(.2);opacity:0}to{transform:rotate(var(--r)) scale(1);opacity:1}}
+#fs{position:absolute;right:14px;bottom:12px;z-index:25;font:800 14px 'Baloo 2',sans-serif;padding:6px 14px;border:none;border-radius:999px;background:rgba(20,14,40,.7);color:#ffd23a;cursor:pointer}
+.poster{display:inline-block;background:#f3e2b4;border:6px solid #8a5a20;padding:14px 22px;transform:rotate(-2deg);box-shadow:0 10px 24px rgba(0,0,0,.35);animation:shake .6s 2}
+.poster h1{font:800 64px/1 'Baloo 2',sans-serif;color:#b01a1a;margin:0;letter-spacing:.06em}
+.poster img{width:150px;display:block;margin:6px auto;filter:grayscale(.3) sepia(.4)}
+@keyframes shake{0%,100%{transform:rotate(-2deg)}25%{transform:rotate(3deg) scale(1.04)}75%{transform:rotate(-5deg)}}
+html,body{background:#ffffff!important}
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:8px 0 12px}.mode{font:inherit;text-align:left;padding:14px;border-radius:14px;border:3px solid #c8962a;background:#fff8e6;cursor:pointer;display:flex;flex-direction:column;gap:6px}.mode b{font:900 20px Cinzel,Georgia,serif;color:#7a4a0a}.mode span{font-size:15px;color:#4a3a2a}.mode:hover{background:#ffe9b0}
+</style></head><body>
+<div id="fit"><div id="stage"><canvas id="cv"></canvas><div id="ov" hidden></div><button id="fs">FULL SCREEN</button></div></div>
+<script>
+const PAGE_SRC="<!DOCTYPE html>\n"+document.documentElement.outerHTML;
+/* ================= ENGINE: smooth 2010s mobile-game look ================= */
+const W=1280,H=720,Q=1.5; /* logical size; canvas backing is 1920x1080 */
+const $=id=>document.getElementById(id);
+const cv=$("cv");let X=cv.getContext("2d");cv.width=W*Q;cv.height=H*Q;
+let NOW=0;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t,ease=t=>t<0?0:t>1?1:t*t*(3-2*t),easeOut=t=>1-Math.pow(1-clamp(t,0,1),3);
+const back=t=>{t=clamp(t,0,1);const c=1.7;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2)};
+const rand=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function hex(h){h=h.replace("#","");return [0,2,4].map(i=>parseInt(h.slice(i,i+2),16))}
+function mix(a,b,t){const A=hex(a),B=hex(b);return "#"+A.map((v,i)=>Math.round(v+(B[i]-v)*clamp(t,0,1)).toString(16).padStart(2,"0")).join("")}
+const dk=(c,t=.2)=>mix(c,"#000000",t),lt=(c,t=.25)=>mix(c,"#ffffff",t);
+
+/* ---------- shapes ---------- */
+function rr(x,y,w,h,r,f){X.fillStyle=f;X.beginPath();X.roundRect(x,y,w,h,Math.min(r,Math.abs(w)/2,Math.abs(h)/2));X.fill()}
+function circ(x,y,r,f){X.fillStyle=f;X.beginPath();X.arc(x,y,Math.max(.1,r),0,7);X.fill()}
+function ell(x,y,rx,ry,f,rot=0){X.fillStyle=f;X.beginPath();X.ellipse(x,y,Math.max(.1,rx),Math.max(.1,ry),rot,0,7);X.fill()}
+function poly(p,f){X.fillStyle=f;X.beginPath();p.forEach(([x,y],i)=>i?X.lineTo(x,y):X.moveTo(x,y));X.closePath();X.fill()}
+function lg(x0,y0,x1,y1,stops){const g=X.createLinearGradient(x0,y0,x1,y1);stops.forEach((c,i)=>g.addColorStop(i/(stops.length-1),c));return g}
+function rg(x,y,r0,r1,stops){const g=X.createRadialGradient(x,y,r0,x,y,r1);stops.forEach((c,i)=>g.addColorStop(i/(stops.length-1),c));return g}
+function shadow(x,y,rx,ry=rx*.28,a=.28){X.fillStyle=rg(x,y,0,rx,[`rgba(20,10,30,${a})`,"rgba(20,10,30,0)"]);X.beginPath();X.ellipse(x,y,rx,ry,0,0,7);X.fill()}
+function text(s,x,y,o={}){X.save();X.font=`${o.w||800} ${o.size||28}px ${o.font||"'Baloo 2','Atkinson Hyperlegible',sans-serif"}`;X.textAlign=o.align||"center";X.textBaseline="middle";
+  if(o.stroke){X.lineJoin="round";X.lineWidth=o.sw||6;X.strokeStyle=o.stroke;X.strokeText(s,x,y)}X.fillStyle=o.color||"#fff";X.fillText(s,x,y);X.restore()}
+
+/* ---------- scenery ---------- */
+function sky(c0,c1,y1=H){X.fillStyle=lg(0,0,0,y1,[c0,c1]);X.fillRect(0,0,W,y1)}
+function sun(x,y,r){X.fillStyle=rg(x,y,r*.6,r*3.2,["rgba(255,240,180,.55)","rgba(255,220,120,0)"]);X.fillRect(x-r*3.2,y-r*3.2,r*6.4,r*6.4);circ(x,y,r,lg(x,y-r,x,y+r,["#fff6c8","#ffc93a"]))}
+function cloud(x,y,s=1,a=.9){X.globalAlpha=a;[[0,0,46],[40,-14,40],[80,0,44],[38,10,48]].forEach(([dx,dy,r])=>ell(x+dx*s,y+dy*s,r*s,r*.62*s,"#ffffff"));X.globalAlpha=1}
+function hills(y,c,amp=30,f=.006,ph=0){X.fillStyle=c;X.beginPath();X.moveTo(0,H);for(let x=0;x<=W;x+=16)X.lineTo(x,y-amp*(.5+.5*Math.sin(x*f+ph))-amp*.4*Math.sin(x*f*2.3+ph*2));X.lineTo(W,H);X.fill()}
+function river(y,h,t=NOW,c0="#3bb3f0",c1="#1a70c8"){X.fillStyle=lg(0,y,0,y+h,[c0,c1]);X.fillRect(0,y,W,h);X.strokeStyle="rgba(255,255,255,.55)";X.lineWidth=2.4;X.lineCap="round";
+  for(let i=0;i<22;i++){const xx=((i*137+t*40)%(W+120))-60,yy=y+12+((i*53)%Math.max(10,h-24));X.beginPath();X.moveTo(xx,yy);X.quadraticCurveTo(xx+14,yy-5,xx+28,yy);X.stroke()}}
+function palm(x,y,s=1,t=NOW){const sw=Math.sin(t*1.2+x)*.06;X.save();X.translate(x,y);X.scale(s,s);
+  X.strokeStyle="#8a5a30";X.lineWidth=12;X.lineCap="round";X.beginPath();X.moveTo(0,0);X.quadraticCurveTo(10,-60,4,-120);X.stroke();X.strokeStyle="#a8743e";X.lineWidth=4;for(let i=1;i<7;i++){X.beginPath();X.moveTo(-5+i*.6,-i*17);X.lineTo(9+i*.6,-i*17-3);X.stroke()}
+  X.translate(4,-122);X.rotate(sw);for(let k=0;k<7;k++){X.save();X.rotate(-2.9+k*.85);ell(34,0,38,10,k%2?"#3fae48":"#2f9440",.2);X.restore()}circ(0,6,7,"#7a4a20");X.restore()}
+function papyrus(x,y,h,s=1,t=NOW){const sw=Math.sin(t*1.4+x*.05)*6*s;X.strokeStyle="#3a9a40";X.lineWidth=4*s;X.beginPath();X.moveTo(x,y);X.quadraticCurveTo(x+sw*.5,y-h*.5,x+sw,y-h);X.stroke();
+  X.fillStyle="#6ccf52";X.beginPath();X.moveTo(x+sw,y-h);for(let k=-4;k<=4;k++)X.lineTo(x+sw+k*5*s,y-h-14*s+Math.abs(k)*2*s);X.closePath();X.fill()}
+function hut(x,y,s=1){X.save();X.translate(x,y);X.scale(s,s);shadow(0,2,60,12);rr(-46,-62,92,62,10,lg(0,-62,0,0,["#e2b57a","#c08a4e"]));rr(-52,-74,104,18,9,"#9c6a38");rr(-14,-36,28,36,12,"#5a3418");rr(16,-50,18,16,4,"#5a3418");X.restore()}
+function tent(x,y,s=1,c="#c86a3a"){X.save();X.translate(x,y);X.scale(s,s);shadow(0,2,50,10);poly([[-44,0],[0,-66],[44,0]],c);poly([[0,-66],[44,0],[10,0]],dk(c,.18));poly([[-8,0],[0,-26],[8,0]],"#3a1e10");X.restore()}
+function temple(x,y,s=1){X.save();X.translate(x,y);X.scale(s,s);shadow(0,4,230,22);rr(-210,-30,420,30,4,"#d8b47a");rr(-190,-200,380,172,6,lg(0,-200,0,-30,["#f4dca8","#d8b47a"]));
+  for(let i=0;i<6;i++){const cx=-160+i*64;rr(cx-14,-190,28,160,6,"#fbe8bc");rr(cx-18,-198,36,12,4,"#2fa0b0");rr(cx-14,-150,28,5,2,"#d03a2a")}
+  poly([[-220,-200],[0,-250],[220,-200]],"#e8c88a");rr(-220,-206,440,10,4,"#c09050");circ(0,-224,14,"#ffc93a");X.restore()}
+function sparkle(x,y,r,a=1){X.globalAlpha=a;X.fillStyle="#fffbe0";X.beginPath();for(let k=0;k<8;k++){const ang=k*Math.PI/4,rad=k%2?r*.35:r;X.lineTo(x+Math.cos(ang)*rad,y+Math.sin(ang)*rad)}X.closePath();X.fill();X.globalAlpha=1}
+
+/* the beautiful box: wood, gold and lapis, sized to fit Osiris (len = inside length) */
+function box(x,y,len,o={}){const h=o.h||46,lid=o.lid??1,open=o.open||0;X.save();X.translate(x,y);if(o.rot)X.rotate(o.rot);
+  shadow(0,6,len*.6,14);
+  rr(-len/2-10,-h,len+20,h,10,lg(0,-h,0,0,["#b47a3e","#7a4a20"]));
+  for(let i=0;i<6;i++){const bx=-len/2+12+i*(len-24)/5;circ(bx,-h/2,7,"#2a5ad0");circ(bx,-h/2,3.5,"#ffd23a")}
+  rr(-len/2-10,-h,len+20,7,4,"#ffd23a");rr(-len/2-10,-8,len+20,6,3,"#ffd23a");
+  if(lid>0){X.save();X.translate(-len/2-12,-h);X.rotate(-open*1.2);rr(0,-14,len+24,16,8,lg(0,-14,0,2,["#e0a050","#9c6a30"]));
+    for(let i=0;i<5;i++)poly([[22+i*(len-20)/4,-11],[30+i*(len-20)/4,-3],[14+i*(len-20)/4,-3]],"#ffd23a");X.restore()}
+  if(o.glow){X.globalCompositeOperation="lighter";X.fillStyle=rg(0,-h/2,10,len*.8,["rgba(255,220,120,.35)","rgba(255,220,120,0)"]);X.fillRect(-len,-h-len*.5,len*2,len*1.2);X.globalCompositeOperation="source-over"}
+  X.restore()}
+
+/* ---------- chibi characters: (x,y) = feet, height about 120*s ---------- */
+const LOOK={
+ osiris:{skin:"#54b860",cloth:"#f6f2e6",head:"osiris"},
+ set:{skin:"#c0503a",cloth:"#6a1e22",head:"set"},
+ isis:{skin:"#d9955c",cloth:"#2f62d8",head:"isis",dress:1},
+ thoth:{skin:"#d9955c",cloth:"#f6f2e6",head:"ibis"},
+ nomad:{skin:"#c98a52",cloth:"#a8763e",head:"wrap"},
+ citizen:{skin:"#c98a52",cloth:"#f6f2e6",head:"hair"},
+ woman:{skin:"#d9955c",cloth:"#e8e0c8",head:"long",dress:1},
+ plotter:{skin:"#8a5a40",cloth:"#2a2236",head:"hood"},
+ artisan:{skin:"#b8784a",cloth:"#f0e6d0",head:"hair"},
+ foreign:{skin:"#e0b090",cloth:"#7a9ad0",head:"curly"},
+ mourn:{skin:"#d9955c",cloth:"#3a3a4a",head:"isis",dress:1},
+ nephthys:{skin:"#d9955c",cloth:"#6a2ab0",head:"long",dress:1},
+ horus:{skin:"#c98a52",cloth:"#f6f2e6",head:"hair"},
+};
+function toon(x,y,kind,o={}){
+  const L={...LOOK[kind],...(o.look||{})},s=o.s||1,dir=o.dir||1,t=o.t??NOW,hs=o.hs||1;
+  const walk=o.walk?Math.sin(t*10):0,bob=o.still?0:Math.sin(t*3+x*.01)*1.6+Math.abs(walk)*2;
+  X.save();X.globalAlpha=o.alpha??1;X.translate(x,y);
+  if(o.lie){X.rotate(-Math.PI/2*o.lie)}
+  shadow(0,0,30*s,8*s);
+  X.scale(s*dir,s*hs);
+  const sk=L.skin,cl=L.cloth;
+  /* legs */
+  if(!L.dress){rr(-11+walk*3,-30,9,30,4.5,dk(sk,.06));rr(2-walk*3,-30,9,30,4.5,dk(sk,.16));ell(-7+walk*3,-1,7,3.5,"#5a3418");ell(7-walk*3,-1,7,3.5,"#4a2a12")}
+  /* body */
+  if(L.dress){X.fillStyle=lg(0,-74,0,0,[lt(cl,.15),dk(cl,.15)]);X.beginPath();X.moveTo(-15,-72);X.lineTo(15,-72);X.quadraticCurveTo(24,-30,22,0);X.lineTo(-22,0);X.quadraticCurveTo(-24,-30,-15,-72);X.fill()}
+  else{rr(-15,-74,30,30,12,lg(0,-74,0,-44,[lt(sk,.1),sk]));X.fillStyle=lg(0,-46,0,-24,[cl,dk(cl,.12)]);X.beginPath();X.moveTo(-16,-47);X.lineTo(16,-47);X.lineTo(19,-25);X.quadraticCurveTo(0,-21,-19,-25);X.closePath();X.fill();rr(-17,-49,34,6,3,"#f2c23a")}
+  if(L.head==="hood"){X.fillStyle=lg(0,-80,0,0,["#3a3048","#16121e"]);X.beginPath();X.moveTo(-18,-78);X.lineTo(18,-78);X.lineTo(24,0);X.lineTo(-24,0);X.fill()}
+  /* collar */
+  if(L.head!=="hood"&&!o.noCollar){[["#2f8ae0",15],["#f2c23a",11.5],["#d03a2a",8]].forEach(([c,r])=>{X.strokeStyle=c;X.lineWidth=3.4;X.beginPath();X.arc(0,-76,r,.15*Math.PI,.85*Math.PI);X.stroke()})}
+  /* arms */
+  const arm=o.arms||"down",ac=L.head==="hood"?"#2a2236":sk;
+  const A=(px,py,ang,len=26)=>{X.save();X.translate(px,py);X.rotate(ang);rr(-4.5,0,9,len,4.5,ac);circ(0,len,5.6,ac);X.restore()};
+  const sw=o.walk?walk*.35:Math.sin(t*2+x)*.05;
+  if(arm==="down"){A(-16,-70,.18+sw);A(16,-70,-.18-sw)}
+  else if(arm==="up"){A(-16,-72,2.7+Math.sin(t*8)*.15);A(16,-72,-2.7-Math.sin(t*8)*.15)}
+  else if(arm==="out"){A(-16,-70,.2);A(16,-70,-1.45)}
+  else if(arm==="hold"){A(-16,-70,.3);A(14,-68,-1.1,22)}
+  else if(arm==="cross"){A(-16,-70,.12,14);A(16,-70,-.12,14);rr(-17,-58,34,9,4.5,ac);circ(-12,-53.5,5,ac);circ(12,-53.5,5,ac)}
+  else if(arm==="cheer"){A(-16,-72,2.4+Math.sin(t*10)*.2);A(16,-70,-.3)}
+  if(o.prop==="crook"){X.strokeStyle="#f2c23a";X.lineWidth=4;X.lineCap="round";X.beginPath();X.moveTo(26,-40);X.lineTo(30,-96);X.arc(37,-96,7,Math.PI,0);X.stroke()}
+  if(o.prop==="harp"){X.strokeStyle="#c08a3a";X.lineWidth=5;X.beginPath();X.moveTo(18,-30);X.quadraticCurveTo(48,-60,30,-96);X.stroke();X.strokeStyle="rgba(255,255,255,.8)";X.lineWidth=1;for(let i=0;i<5;i++){X.beginPath();X.moveTo(20+i*3,-34-i*2);X.lineTo(26+i*1.5,-90+i*8);X.stroke()}}
+  if(o.prop==="rope"){X.strokeStyle="#d8b070";X.lineWidth=3;X.beginPath();X.arc(26,-46,9,0,7);X.stroke()}
+  if(o.prop==="tablet"){rr(14,-82,22,30,4,"#d8d0c0");for(let i=0;i<4;i++)rr(18,-76+i*6,14,2,1,"#6a6a7a")}
+  if(o.prop==="baby"){ell(18,-56,13,9,"#f6f2e6");circ(26,-62,8,"#d9955c")}
+  /* head */
+  head(L,o,t);
+  X.restore();
+  if(o.label)tag(o.label,x,y-(o.lh||158)*s*hs,o.lcol);
+}
+function eyes(cx,cy,o={}){const sh=o.shut;[[-9,0],[9,0]].forEach(([dx])=>{if(sh){X.strokeStyle="#2a1810";X.lineWidth=2.6;X.beginPath();X.arc(cx+dx,cy+1,5,.15*Math.PI,.85*Math.PI);X.stroke();return}
+  ell(cx+dx,cy,6,7,"#ffffff");circ(cx+dx+1.5,cy+1,4,o.iris||"#2a1810");circ(cx+dx+2.6,cy-1,1.4,"#ffffff");X.strokeStyle="#1a0e0a";X.lineWidth=2.2;X.beginPath();X.moveTo(cx+dx-7,cy-4);X.quadraticCurveTo(cx+dx,cy-9,cx+dx+7,cy-4);X.lineTo(cx+dx+11,cy-6);X.stroke()})}
+function mouth(cx,cy,m){X.strokeStyle="#7a2a1a";X.lineWidth=2.6;X.lineCap="round";X.beginPath();if(m==="sad")X.arc(cx,cy+6,6,1.15*Math.PI,1.85*Math.PI);else if(m==="o"){circ(cx,cy+2,4,"#7a2a1a");return}else if(m==="grin"){X.arc(cx,cy-1,8,.15*Math.PI,.85*Math.PI)}else X.arc(cx,cy-2,6,.2*Math.PI,.8*Math.PI);X.stroke()}
+function head(L,o,t){
+  const hy=-104,sk=L.skin,k=L.head,blush=()=>{X.globalAlpha=.35;ell(-16,hy+10,6,4,"#ff7a8a");ell(16,hy+10,6,4,"#ff7a8a");X.globalAlpha=1};
+  if(k==="ibis"){circ(0,hy,24,lg(0,hy-24,0,hy+24,["#2a2830","#0e0c12"]));X.strokeStyle="#16141a";X.lineWidth=7;X.lineCap="round";X.beginPath();X.moveTo(16,hy+2);X.quadraticCurveTo(44,hy+4,52,hy+34);X.stroke();ell(6,hy-4,6,7,"#ffffff");circ(8,hy-3,3.4,"#1a1010");rr(-26,hy-8,10,40,5,"#2f62d8");return}
+  if(k==="set"){circ(0,hy,24,lg(0,hy-24,0,hy+24,[lt(sk,.1),dk(sk,.1)]));X.fillStyle=sk;X.beginPath();X.moveTo(10,hy-6);X.quadraticCurveTo(44,hy-6,50,hy+14);X.quadraticCurveTo(30,hy+16,12,hy+10);X.fill();
+    rr(-12,hy-56,9,38,4,sk);rr(4,hy-56,9,38,4,dk(sk,.15));rr(-15,hy-60,15,8,4,sk);rr(1,hy-60,15,8,4,dk(sk,.15));
+    ell(8,hy-4,6.5,5,"#ffe14a");circ(10,hy-4,2.6,"#2a0a0a");X.strokeStyle="#3a0a0a";X.lineWidth=3;X.beginPath();X.moveTo(0,hy-12);X.lineTo(16,hy-8);X.stroke();
+    if(o.mood==="grin"){X.strokeStyle="#3a0a0a";X.lineWidth=2.5;X.beginPath();X.moveTo(24,hy+10);X.quadraticCurveTo(36,hy+14,46,hy+10);X.stroke()}return}
+  /* human-type heads */
+  if(k==="isis"||k==="long"){rr(-30,hy-18,14,46,7,"#1a1426");rr(16,hy-18,14,46,7,"#1a1426")}
+  circ(0,hy,26,lg(0,hy-26,0,hy+26,[lt(sk,.12),dk(sk,.06)]));
+  ell(-26,hy+2,5,7,dk(sk,.06));
+  eyes(2,hy+2,{shut:o.sleep||o.shut});blush();mouth(4,hy+14,o.mood||(o.sleep?"o":"smile"));
+  if(o.tears){X.fillStyle="#7ad0ff";for(const dx of [-8,12]){const ty=(t*40+dx*3)%22;ell(dx,hy+10+ty,2.4,3.6,"#7ad0ff")}}
+  if(k==="hair"){X.fillStyle="#1a1426";X.beginPath();X.arc(0,hy-4,27,Math.PI*1.02,Math.PI*1.98);X.lineTo(27,hy+4);X.lineTo(20,hy-6);X.lineTo(-20,hy-6);X.lineTo(-27,hy+6);X.fill()}
+  if(k==="isis"||k==="long"){X.fillStyle="#1a1426";X.beginPath();X.arc(0,hy-4,28,Math.PI,0);X.lineTo(28,hy-4);X.lineTo(-28,hy-4);X.fill();rr(-28,hy-12,56,7,3,"#f2c23a")}
+  if(k==="isis"){rr(-10,hy-54,20,24,4,"#f2c23a");rr(-10,hy-54,10,12,3,"#2f62d8");rr(-14,hy-34,28,6,3,"#2f62d8");if(o.lockCut!==undefined&&!o.lockCut)rr(20,hy-6,9,40,4,"#1a1426")}
+  if(k==="wrap"){X.fillStyle=L.wrap||"#e8dcc0";X.beginPath();X.arc(0,hy-4,28,Math.PI,0);X.lineTo(30,hy+18);X.lineTo(22,hy+18);X.lineTo(22,hy-6);X.lineTo(-22,hy-6);X.lineTo(-30,hy+22);X.fill();rr(-28,hy-12,56,6,3,dk(L.wrap||"#e8dcc0",.2))}
+  if(k==="hood"){X.fillStyle="#2a2236";X.beginPath();X.arc(0,hy-2,32,Math.PI*.95,Math.PI*2.05);X.lineTo(30,hy+24);X.lineTo(-30,hy+24);X.fill();ell(0,hy+4,20,18,"#0e0a14");circ(-7,hy+2,3,"#ffd23a");circ(9,hy+2,3,"#ffd23a")}
+  if(k==="curly"){for(let i=0;i<9;i++)circ(-24+i*6,hy-22+Math.sin(i)*3,9,"#6a3a1a")}
+  if(k==="osiris"){X.fillStyle="#f6f2e6";X.beginPath();X.moveTo(-14,hy-20);X.quadraticCurveTo(-16,hy-62,0,hy-78);X.quadraticCurveTo(16,hy-62,14,hy-20);X.fill();
+    X.fillStyle="#e2dccc";X.beginPath();X.moveTo(0,hy-78);X.quadraticCurveTo(16,hy-62,14,hy-20);X.lineTo(4,hy-20);X.fill();
+    for(const s of [-1,1]){X.fillStyle="#f6f2e6";X.beginPath();X.moveTo(s*14,hy-22);X.quadraticCurveTo(s*30,hy-50,s*24,hy-74);X.lineTo(s*16,hy-48);X.fill()}circ(0,hy-80,5,"#f2c23a");
+    rr(-4,hy+24,8,14,4,"#3a2210")}
+}
+/* name tags */
+function tag(s,x,y,col="#ffd23a"){X.save();X.font="800 19px 'Baloo 2','Atkinson Hyperlegible',sans-serif";const w=X.measureText(s).width+24;x=clamp(x,w/2+6,W-w/2-6);y=Math.max(18,y);
+  X.shadowColor="rgba(0,0,0,.35)";X.shadowBlur=8;X.shadowOffsetY=3;rr(x-w/2,y-15,w,30,15,"rgba(20,14,40,.85)");X.shadowColor="transparent";X.strokeStyle=col;X.lineWidth=2.5;X.beginPath();X.roundRect(x-w/2,y-15,w,30,15);X.stroke();
+  X.fillStyle="#fff";X.textAlign="center";X.textBaseline="middle";X.fillText(s,x,y+1);X.restore()}
+
+/* ---------- juice: particles and floating text ---------- */
+const PARTS=[],POPS=[];
+function burst(x,y,cols,n=18,sp=6,g=.25){for(let i=0;i<n;i++){const a=Math.random()*6.28,v=rand(sp*.3,sp);PARTS.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-sp*.3,g,life:1,c:pick(cols),r:rand(3,7)})}}
+function pop(s,x,y,col="#ffd23a",size=34){POPS.push({s,x,y,col,t:0,size})}
+function juice(dt){
+  for(const p of PARTS){p.x+=p.vx*dt*60;p.y+=p.vy*dt*60;p.vy+=p.g*dt*60;p.life-=dt*1.1}
+  for(let i=PARTS.length-1;i>=0;i--)if(PARTS[i].life<=0)PARTS.splice(i,1);
+  for(const p of PARTS){X.globalAlpha=clamp(p.life,0,1);circ(p.x,p.y,p.r*clamp(p.life*1.5,0,1),p.c)}X.globalAlpha=1;
+  for(const p of POPS){p.t+=dt;const k=p.t/1.1;X.globalAlpha=1-clamp((k-.6)/.4,0,1);text(p.s,p.x,p.y-k*60,{size:p.size*(.6+.4*back(k*3)),color:p.col,stroke:"#2a1a3a",sw:7})}
+  X.globalAlpha=1;for(let i=POPS.length-1;i>=0;i--)if(POPS[i].t>1.1)POPS.splice(i,1);
+}
+
+/* ---------- HUD ---------- */
+function hud(title,instr,goal){
+  X.save();X.shadowColor="rgba(0,0,0,.3)";X.shadowBlur=10;X.shadowOffsetY=3;rr(16,14,W-32,52,26,"rgba(20,14,40,.72)");X.restore();
+  text(title,40,40,{align:"left",size:24,color:"#ffd23a"});X.font="800 24px 'Baloo 2',sans-serif";const tw=X.measureText(title).width,gw=goal?150:0,avail=W-32-tw-gw-80;
+  X.font="700 21px 'Baloo 2',sans-serif";const iw=X.measureText(instr).width,sz=Math.max(14,Math.min(21,21*avail/iw));text(instr,40+tw+30+avail/2,41,{size:sz,w:700,color:"#ffffff"});
+  if(goal){const [n,m,lab]=goal;text(m===""?`${lab||""} ${n}`:`${lab||""} ${n}/${m}`,W-44,40,{align:"right",size:24,color:"#7dffb0"})}
+}
+/* progress meter used by several games */
+function meter(x,y,w,v,col="#7dffb0"){rr(x,y,w,16,8,"rgba(20,14,40,.6)");rr(x+3,y+3,(w-6)*clamp(v,0,1),10,5,col)}
+
+/* ===== 5.2 Pharaohs, Gods, and Pyramids — 20 questions in reading order (first option is right; the game scrambles) ===== */
+const QS=[
+ /* THE PHARAOH'S POWER */
+ {q:"What is a theocracy?",o:["One person leads both the government and the religion","Priests and nobles take turns ruling over the kingdom","Each village elects a leader to speak for its people","The army picks a new ruler at the start of each year"],why:"A theocracy is a government in which the same person is both the political leader and the religious leader.",p:"A government in which the same person is both the political leader and the religious leader is called a theocracy."},
+ {q:"What did the word pharaoh originally mean?",o:["Great house","Sun's son","Mighty king","Gold crown"],why:"The word pharaoh originally meant \"great house.\" It referred to the grand palace where the king lived.",p:"The word pharaoh originally meant \"great house.\" It referred to the grand palace in which the king and his family lived."},
+ {q:"Why were Egyptians fiercely loyal to the pharaoh?",o:["They believed a strong ruler unified their kingdom","They were paid gold for every year they served him","They feared his army would punish disloyal towns","They had chosen him in a great national election"],why:"Egyptians were fiercely loyal because they believed that a strong ruler unified their kingdom.",p:"The Egyptians were fiercely loyal to the pharaoh because they believed that a strong ruler unified their kingdom. The pharaoh held total power."},
+ {q:"What were granaries used for?",o:["Storing grain so people would not starve","Housing the workers who built pyramids","Training young scribes to write papyrus","Keeping the pharaoh's gold and jewels"],why:"Granaries stored grain from good harvests so people would not starve during poor harvests.",p:"Granaries were used to store grain from bountiful harvests so people would not starve during times of poor harvests."},
+ {q:"How did farmers pay taxes to the pharaoh's officials?",o:["With payments of grain","With payments of gold","With jars of Nile water","With bolts of linen cloth"],why:"The pharaoh's officials collected tax payments of grain from farmers.",p:"The pharaoh owned all the land in Egypt and could use it as he pleased. The pharaoh's officials collected tax payments of grain from farmers."},
+ /* GODS AND THE AFTERLIFE */
+ {q:"Why did Egyptians believe the pharaoh was a god on earth?",o:["They thought he was the son of Re","They saw him rise out of the Nile","They thought he was born a falcon","They saw him speak with Osiris"],why:"Egyptians thought the pharaoh was the son of Re, the sun god.",p:"Egyptians were also loyal to the pharaoh because they thought he was the son of Re, the Egyptian sun god. They believed their pharaoh was a god on earth who protected Egypt."},
+ {q:"Why did the pharaoh ride a bull around Memphis?",o:["To help keep the soil fertile","To show off his royal power","To lead his army into battle","To welcome visitors to Egypt"],why:"Egyptians believed this would help keep the soil fertile.",p:"For example, the pharaoh rode a bull around Memphis because the Egyptians believed that this would help keep the soil fertile."},
+ {q:"Why were Re and Hapi two of the most important gods?",o:["Egyptians needed the sun and the Nile for crops","Egyptians needed them to guard the pyramids","Egyptians believed they ruled the land of the dead","Egyptians believed they taught people to write"],why:"Egyptians depended on the sun to grow crops and on the Nile to make the soil fertile, so the sun god Re and the river god Hapi were crucial.",p:"The Egyptians depended on the sun to grow their crops and on the Nile River to make the soil fertile. Thus, two of the most crucial gods were the sun god Re and the river god Hapi."},
+ {q:"Who did Egyptians believe greeted the dead at the gate to the next world?",o:["Osiris","Thoth","Hapi","Re"],why:"They believed that Osiris greeted those who had just died at the gate to the next world.",p:"They believed that Osiris greeted those who had just died at the gate to the next world. If people had led good lives and knew the spells, Osiris would give them eternal life."},
+ {q:"What did Egyptians study to prepare for the afterlife?",o:["The Book of the Dead","The Laws of the Nile","The Songs of the Sun","The Maps of the Stars"],why:"Egyptians studied the prayers and magic spells in The Book of the Dead.",p:"One of the most important writings of ancient Egypt was The Book of the Dead. Egyptians studied its prayers and magic spells to prepare for the afterlife."},
+ {q:"Why did the earliest Egyptians believe a pharaoh's body had to be protected?",o:["His soul needed a place to live","His body would turn into gold","His spirit would haunt the Nile","His crown would pass to his son"],why:"If the pharaoh's body decayed, his soul would not have a place to live, and he would not survive in the afterlife.",p:"They thought that the pharaoh's soul resided in his body, and that the body had to be protected in order for the soul to complete the journey to the afterlife... If the pharaoh's body decayed after death, his soul would not have a place to live."},
+ /* MUMMIES AND MEDICINE */
+ {q:"What did priests use to dry out a body during embalming?",o:["A salt called natron","A sand called silt","A clay called ochre","A stone called flint"],why:"Priests covered the body with a salt called natron, which dried up the water in the body.",p:"Then the priests covered the body with a salt called natron and stored it for several days. The natron dried up the water in the body, causing it to shrink."},
+ {q:"Why did Egyptians mummify cats, birds, and other animals?",o:["They saw animals as sacred creatures","They used animals to guard the tombs","They believed animals became pharaohs","They wanted to study animal medicine"],why:"Egyptians viewed animals not only as pets, but also as sacred creatures.",p:"Even animals were embalmed. Egyptians viewed animals not only as pets, but also as sacred creatures."},
+ {q:"How did embalming help Egyptian medicine?",o:["It taught them about the human body","It gave them new spices for cooking","It trained priests to read the stars","It helped them build stronger tombs"],why:"Egyptians learned much about the human body from embalming, which helped them develop medical skills.",p:"The Egyptians learned much about the human body from embalming. This knowledge helped them to develop basic medical skills."},
+ /* BUILDING THE PYRAMIDS */
+ {q:"Who did much of the work building the pyramids during the summer?",o:["Farmers, while the Nile flooded","Soldiers, while the army rested","Priests, while temples were closed","Scribes, while schools were closed"],why:"Farmers did much of the work during the summer months when the Nile flooded and they could not farm.",p:"Farmers did much of the work during the summer months when the Nile River flooded and they could not farm."},
+ {q:"Who was the first great engineer who built pyramids?",o:["Imhotep","Khufu","Hapi","Ani"],why:"The first great engineer who built pyramids was Imhotep.",p:"The first great engineer who built pyramids was Imhotep. He also served as an official for the pharaoh."},
+ {q:"Studying the skies to find north led Egyptians to invent what?",o:["A 365-day calendar","A water-powered clock","A magnetic compass","A star telescope"],why:"Studying the skies led to astronomy and a 365-day calendar with 12 months.",p:"To find north, the Egyptians studied the skies and developed an understanding of astronomy. With this knowledge, they invented a 365-day calendar with 12 months divided into three seasons."},
+ {q:"The Great Pyramid at Giza was built for which king?",o:["Khufu","Imhotep","Narmer","Osiris"],why:"The Great Pyramid was built for King Khufu.",p:"Built for King Khufu, the Great Pyramid is one of three pyramids still standing at Giza on the Nile's west bank."},
+ /* DAILY LIFE */
+ {q:"Which groups made up the lowest but largest part of Egyptian society?",o:["Farmers and unskilled workers","Traders and skilled artisans","Nobles and army commanders","Priests and government clerks"],why:"The lowest but largest groups were farmers and unskilled workers.",p:"The lowest but largest groups in Egyptian society were made up of farmers and unskilled workers."},
+ {q:"Which right did Egyptian women have?",o:["They could own property","They could lead the army","They could vote in elections","They could study for free"],why:"Egyptian women could own property, buy and sell goods, and obtain divorces.",p:"Egyptian women held a legal status similar to that of men. They could own property, buy and sell goods, and obtain divorces."}];
+
+const SLOTS=(()=>{for(;;){const c=[0,0,0,0],s=[];let ok=true;for(let i=0;i<QS.length;i++){const opts=[0,1,2,3].filter(k=>k!==s[i-1]&&c[k]<Math.ceil(QS.length/4)+1);if(!opts.length){ok=false;break}const k=pick(opts);c[k]++;s.push(k)}if(ok)return s}})();
+function arrange(i){const q=QS[i],rest=shuffle(q.o.slice(1));rest.splice(SLOTS[i],0,q.o[0]);return rest}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+/* ================= OVERLAYS ================= */
+let PAUSE=false;const FIRST=new Set(),TRIED=new Set();
+function ask(i,done){PAUSE=true;const q=QS[i],ord=arrange(i);
+  const show=()=>{$("ov").innerHTML=`<div class="card qc"><div class="qh">QUESTION ${i+1} OF ${QS.length}</div><p class="qq">${esc(q.q)}</p>
+    <div class="opts">${ord.map((o,k)=>`<button class="opt" data-k="${k}"><span>${"ABCD"[k]}</span>${esc(o)}</button>`).join("")}</div><div id="fb"></div></div>`;$("ov").hidden=false;
+    $("ov").querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const ok=ord[+b.dataset.k]===q.o[0];if(!TRIED.has(i)){TRIED.add(i);if(ok)FIRST.add(i)}
+      $("ov").querySelectorAll(".opt").forEach(x=>x.disabled=true);
+      if(ok){b.classList.add("right");$("fb").innerHTML=`<div class="fbk yes"><b>${FIRST.has(i)?"Correct, first try!":"Correct!"}</b> ${esc(q.why)}</div><button class="big go" id="qn">CONTINUE</button>`;
+        burstHTML(b);$("qn").onclick=()=>{$("ov").hidden=true;$("ov").innerHTML="";PAUSE=false;done()};$("qn").focus()}
+      else{b.classList.add("wrong");$("fb").innerHTML=`<div class="fbk no"><b>Not quite.</b> Here is what the story says:<blockquote>${esc(q.p)}</blockquote></div><button class="big go" id="qn">TRY AGAIN</button>`;$("qn").onclick=show;$("qn").focus()}})};
+  show()}
+function askSeq(list,done){if(!list.length)return done();ask(list[0],()=>askSeq(list.slice(1),done))}
+function burstHTML(el){const r=el.getBoundingClientRect(),s=$("stage").getBoundingClientRect(),k=s.width/W;burst((r.left+r.width/2-s.left)/k,(r.top-s.top)/k,["#7dffb0","#ffd23a","#ffffff"],24,7)}
+function card(html,btn,cb){PAUSE=true;$("ov").innerHTML=`<div class="card">${html}<div class="row"><button class="big go" id="cgo">${btn}</button></div></div>`;$("ov").hidden=false;$("cgo").onclick=()=>{$("ov").hidden=true;$("ov").innerHTML="";PAUSE=false;cb()};$("cgo").focus()}
+/* ================= FRAMEWORK ================= */
+let GAME=null,PH=null,PI=0,BANNER=null;
+function startPhase(i){PI=i;PH=GAME.phases[i];PH.t=0;PH.fin=false;PH.init&&PH.init();BANNER={s:PH.title,t:0}}
+function finish(qs,delay=.6){if(!PH||PH.fin)return;PH.fin=true;setTimeout(()=>askSeq(qs,()=>{if(PI+1<GAME.phases.length)startPhase(PI+1);else GAME.done()}),delay*1000)}
+function toLogical(e){const r=cv.getBoundingClientRect();return {x:(e.clientX-r.left)/r.width*W,y:(e.clientY-r.top)/r.height*H}}
+let DOWN=false;
+cv.addEventListener("pointerdown",e=>{if(PAUSE||!PH)return;e.preventDefault();DOWN=true;cv.setPointerCapture(e.pointerId);const p=toLogical(e);PH.tap&&PH.tap(p.x,p.y)});
+cv.addEventListener("pointermove",e=>{if(PAUSE||!PH)return;const p=toLogical(e);PH.move&&PH.move(p.x,p.y,DOWN)});
+cv.addEventListener("pointerup",e=>{DOWN=false;if(PAUSE||!PH)return;const p=toLogical(e);PH.up&&PH.up(p.x,p.y)});
+cv.addEventListener("pointercancel",()=>{DOWN=false;PH&&PH.up&&PH.up(-1,-1)});
+addEventListener("keydown",e=>{if(e.target.tagName==="INPUT")return;if(PAUSE||!PH||!PH.key)return;if(["Space","ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(e.code))e.preventDefault();if(!e.repeat)PH.key(e.code,true)});
+addEventListener("keyup",e=>{if(PH&&PH.key)PH.key(e.code,false)});
+let last=0;function frame(ts){requestAnimationFrame(frame);const dt=Math.min(.05,(ts-last)/1000||0);last=ts;NOW+=dt;X.setTransform(Q,0,0,Q,0,0);
+  if(PH){if(!PAUSE){PH.t+=dt;PH.update&&PH.update(dt)}if(PH)PH.draw();juice(PAUSE?0:dt);
+    if(BANNER&&BANNER.s){BANNER.t+=PAUSE?0:dt;const k=BANNER.t;if(k<2.2){const a=k<.3?k/.3:k>1.8?(2.2-k)/.4:1;X.globalAlpha=a;X.fillStyle="rgba(20,14,40,.55)";X.fillRect(0,H/2-60,W,120);text(BANNER.s,W/2,H/2,{size:58,color:"#ffd23a",stroke:"#2a1a3a",sw:10});X.globalAlpha=1}}}
+  else{sky("#2a3a8a","#e0a060");}
+  }
+
+
+/* =====================================================================
+   THE GREAT HOUSE · STAGE 1 · three game modes, one set of questions
+   ===================================================================== */
+const TF="'Cinzel',Georgia,serif",HF="'Anton','Impact','Arial Black',sans-serif";
+let QI=0;            /* next question to ask */
+let MODE_NAME="";
+function nextQ(cb){if(QI>=QS.length)return cb(false);const i=QI++;ask(i,()=>cb(true))}
+function doneAll(){return QI>=QS.length}
+function btn(x,y,w,h,label,o={}){const hov=o.on!==false;rr(x,y+4,w,h,12,"rgba(0,0,0,.35)");rr(x,y,w,h,12,o.col||(hov?"#c8962a":"#6a6070"));text(label,x+w/2,y+h/2+1,{size:o.size||22,color:o.tc||"#1a1000",font:HF,w:400});return{x,y,w,h}}
+const inR=(b,x,y)=>b&&x>=b.x&&x<=b.x+b.w&&y>=b.y&&y<=b.y+b.h;
+function hudQ(x=W-260,y=14){rr(x,y,246,46,12,"rgba(0,0,0,.55)");text(`QUESTIONS ${Math.min(QI,QS.length)} / ${QS.length}`,x+123,y+24,{size:22,color:"#ffd86a",font:HF,w:400})}
+function ankhG(x,y,s,c){X.save();X.strokeStyle=c;X.lineWidth=5*s;X.lineCap="round";X.beginPath();X.ellipse(x,y-14*s,8*s,11*s,0,0,7);X.moveTo(x,y-3*s);X.lineTo(x,y+26*s);X.moveTo(x-13*s,y+3*s);X.lineTo(x+13*s,y+3*s);X.stroke();X.restore()}
+function finishStage(){PH=null;setTimeout(()=>storyEnd(),300)}
+
+/* =====================================================================
+   MODE 1 · OVER THE PYRAMID  (a jar, a mallet, and a very large pyramid)
+   ===================================================================== */
+const CLIMB=(()=>{
+ /* the pyramid's stepped face, as one outline (y grows downward; the top is far up, at negative y) */
+ let seed=52;const rnd=()=>{seed=(seed*16807)%2147483647;return(seed-1)/2147483646};
+ const steps=[];let x=260,y=0;
+ const STEPN=34;
+ for(let i=0;i<STEPN;i++){const rise=i<2?60:Math.round(62+rnd()*(i>22?55:45)),run=Math.round(120+rnd()*70);steps.push({x,y,run,rise});x+=run;y-=rise}
+ const TOPX=x,TOPY=y;
+ const outline=[[-900,600],[-900,0]];for(const s of steps){outline.push([s.x,s.y]);outline.push([s.x,s.y-s.rise])}outline.push([TOPX+180,TOPY]);outline.push([TOPX+180,TOPY+40]);outline.push([TOPX+900,600]);
+ /* fix: every step: (x,y) bottom-left corner then (x,y-rise) top-left; the tread runs to the next step's x */
+ const POLYS=[outline];
+ /* extra stone blocks and a sled on some treads, to make it interesting */
+ const BLOCKS=[];[5,10,15,19,24,28].forEach((k,j)=>{const s=steps[k];const w=50+((j*37)%30),h=40+((j*53)%45);const bx=s.x+30+(j%2)*30;BLOCKS.push([[bx,s.y-s.rise],[bx,s.y-s.rise-h],[bx+w,s.y-s.rise-h],[bx+w,s.y-s.rise]])});
+ /* an overhang lip on a few steps */[8,17,26].forEach(k=>{const s=steps[k+1];BLOCKS.push([[s.x-28,s.y-s.rise],[s.x-28,s.y-s.rise-22],[s.x+40,s.y-s.rise-22],[s.x+40,s.y-s.rise]])});
+ POLYS.push(...BLOCKS);
+ /* ankhs (question points) on 20 treads */
+ const ANKH=[];for(let k=0;k<20;k++){const si=Math.min(STEPN-1,2+Math.round(k*(STEPN-3)/19)),s=steps[si];ANKH.push({x:s.x+s.run*.55,y:s.y-s.rise-34,si,got:false})}
+ ANKH[19].x=TOPX+60;ANKH[19].y=TOPY-40;
+ /* keep every ankh in open air, above any stone block */
+ ANKH.forEach(a=>{let guard=0;while(guard++<40&&POLYS.some(P=>inPolyA(a.x,a.y+30,P)))a.y-=10});
+ function inPolyA(px,py,P){let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const[xi,yi]=P[i],[xj,yj]=P[j];if(((yi>py)!==(yj>py))&&(px<(xj-xi)*(py-yi)/(yj-yi)+xi))c=!c}return c}
+ function inPoly(px,py,P){let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const[xi,yi]=P[i],[xj,yj]=P[j];if(((yi>py)!==(yj>py))&&(px<(xj-xi)*(py-yi)/(yj-yi)+xi))c=!c}return c}
+ function closest(px,py,P){let best=null,bd=1e9;for(let i=0,j=P.length-1;i<P.length;j=i++){const[ax,ay]=P[j],[bx,by]=P[i];const dx=bx-ax,dy=by-ay,L=dx*dx+dy*dy||1;let t=((px-ax)*dx+(py-ay)*dy)/L;t=clamp(t,0,1);const cx=ax+dx*t,cy=ay+dy*t,d=Math.hypot(px-cx,py-cy);if(d<bd){bd=d;best=[cx,cy]}}return[best,bd]}
+ /* push a circle out of all solids; returns the summed push */
+ function collide(p,r){let tx=0,ty=0,hit=false;for(let it=0;it<3;it++)for(const P of POLYS){const inside=inPoly(p.x,p.y,P);const[c,d]=closest(p.x,p.y,P);if(inside||d<r){let nx=p.x-c[0],ny=p.y-c[1],L=Math.hypot(nx,ny)||1;nx/=L;ny/=L;if(inside){nx=-nx;ny=-ny}const push=inside?d+r:r-d;p.x+=nx*push;p.y+=ny*push;tx+=nx*push;ty+=ny*push;hit=true}}return{hit,tx,ty}}
+ const S={title:"",ANKH,
+  init(){this.b={x:120,y:-40,vx:0,vy:0};this.hd={x:220,y:-40};this.ptr={x:W/2+120,y:H/2};this.cam={x:0,y:0};this.check={x:120,y:-40};this.best=0;this.lastProg=NOW;this.msg="Move your mouse (or drag) to swing the mallet. Push off the stones to climb!";this.msgT=6;this.busy=false;this.fall=0;
+    ANKH.forEach(a=>a.got=false);this.snap()},
+  snap(){this.cam.x=this.b.x-W/2;this.cam.y=this.b.y-H/2},
+  move(x,y){this.ptr={x,y}},
+  tap(x,y){this.ptr={x,y};if(inR(this.backBtn,x,y)){this.respawn()}},
+  key(c,d){if(d&&c==="KeyR"&&this.backBtn)this.respawn()},
+  respawn(){this.b.x=this.check.x;this.b.y=this.check.y-10;this.b.vx=this.b.vy=0;this.hd.x=this.b.x+60;this.hd.y=this.b.y;this.anc=null;this.snap()},
+  update(dt){dt=Math.min(dt,1/30);const b=this.b;this.msgT-=dt;if(this.busy)return;
+    const n=4,h=dt/n;
+    for(let s=0;s<n;s++){
+      /* where the mallet wants to be: toward the pointer, 40-170 px from the jar */
+      let ox=this.ptr.x-W/2,oy=this.ptr.y-H/2;const L=Math.hypot(ox,oy)||1,Lc=clamp(L,40,170);ox=ox/L*Lc;oy=oy/L*Lc;
+      const want={x:b.x+ox,y:b.y+oy};
+      /* the mallet grips the stone: once it lands it stays put until you pull it away from the surface */
+      if(this.anc){const A=this.anc;if((want.x-A.x)*A.nx+(want.y-A.y)*A.ny>6)this.anc=null}
+      if(!this.anc){const hd={x:want.x,y:want.y};const c=collide(hd,12);if(c.hit){const L3=Math.hypot(c.tx,c.ty)||1;this.anc={x:hd.x,y:hd.y,nx:c.tx/L3,ny:c.ty/L3}}}
+      if(this.anc){let dx=this.anc.x-want.x,dy=this.anc.y-want.y;const m=Math.hypot(dx,dy);if(m>24){dx*=24/m;dy*=24/m}
+        b.x+=dx;b.y+=dy;b.vx=lerp(b.vx,dx/h*.38,.6);b.vy=lerp(b.vy,dy/h*.38,.6);const sp=Math.hypot(b.vx,b.vy);if(sp>950){b.vx*=950/sp;b.vy*=950/sp}}
+      else{b.vy+=1500*h;b.x+=b.vx*h;b.y+=b.vy*h}
+      const bc=collide(b,30);if(bc.hit){const L2=Math.hypot(bc.tx,bc.ty)||1,nx=bc.tx/L2,ny=bc.ty/L2,vn=b.vx*nx+b.vy*ny;if(vn<0){b.vx-=vn*nx;b.vy-=vn*ny}b.vx*=.92;if(ny<-.6)b.vy*=.9}
+      if(this.anc){this.hd.x=this.anc.x;this.hd.y=this.anc.y}else{this.hd.x=b.x+ox;this.hd.y=b.y+oy}}
+    b.vx=clamp(b.vx,-1400,1400);b.vy=clamp(b.vy,-1400,1600);
+    /* camera locked on the jar so the mallet always points at your cursor */
+    this.cam.x=b.x-W/2;this.cam.y=b.y-H/2;
+    /* reach an ankh = a question */
+    const ai=ANKH.findIndex(a=>!a.got&&Math.hypot(a.x-b.x,a.y-b.y)<75);if(ai>=0){const a=ANKH[ai];ANKH.forEach((z,k)=>{if(k<=ai)z.got=true});this.check={x:a.x,y:a.y};this.busy=true;
+      const list=[];for(let q=QI;q<=ai;q++)list.push(q);QI=Math.max(QI,ai+1);askSeq(list,()=>{this.busy=false;this.msg=QI>=QS.length?"You reached the top of the Great Pyramid!":["Nice! Keep climbing.","The capstone is still far above.","Don't look down.","Higher, worker. Higher."][QI%4];this.msgT=3;if(doneAll())setTimeout(finishStage,1800)})}
+    const prog=-b.y;if(prog>this.best+40){this.best=prog;this.lastProg=NOW}
+    this.fall=Math.max(0,b.y-this.check.y)},
+  draw(){const cam=this.cam,b=this.b;
+    /* sky: sunset to deep blue as you climb */const k=clamp(-cam.y/(-TOPY),0,1);X.fillStyle=lg(0,0,0,H,[mix("#f8b878","#1e2a6a",k),mix("#ffe0a8","#f88a6a",k)]);X.fillRect(0,0,W,H);
+    X.save();X.globalAlpha=.5;circ(W*.82,H*.25-k*60,46,"#fff3c0");X.restore();
+    /* distant pyramids and the Nile */X.save();X.translate(-cam.x*.15,-cam.y*.15);X.fillStyle="rgba(200,140,80,.5)";poly([[300,560],[520,330],[740,560]],X.fillStyle);poly([[700,560],[860,400],[1020,560]],X.fillStyle);X.restore();
+    X.save();X.translate(-Math.round(cam.x),-Math.round(cam.y));
+    X.fillStyle="#3a8ab0";X.fillRect(-900,0,700,600);for(let i=0;i<3;i++){X.save();X.translate(-760+i*220,-6);ell(0,0,70,12,"#8a5a2a");X.fillStyle="#f4f0e4";poly([[0,-90],[40,-10],[0,-10]],"#f4f0e4");X.strokeStyle="#5a3a1a";X.lineWidth=3;X.beginPath();X.moveTo(0,-10);X.lineTo(0,-92);X.stroke();X.restore()}
+    X.fillStyle="#d8b878";X.fillRect(-200,0,460,600);for(const[px,py] of [[-150,0],[200,0]]){X.strokeStyle="#7a5a2a";X.lineWidth=8;X.beginPath();X.moveTo(px,py);X.lineTo(px+8,py-120);X.stroke();for(let i=0;i<7;i++){const a=i/7*Math.PI*2;ell(px+8+Math.cos(a)*22,py-124+Math.sin(a)*8,26,6,"#4a7a2a")}}
+    /* sled with a block on logs */X.fillStyle="#8a6a3a";for(let i=0;i<4;i++)circ(-40+i*36,-8,8,"#8a6a3a");rr(-60,-36,150,18,4,"#a8844a");rr(-40,-96,110,62,4,"#d8c49a");
+    /* the pyramid face */const P=POLYS[0];X.fillStyle=lg(0,TOPY,0,0,["#f0dcaa","#d8b878"]);X.beginPath();P.forEach((p,i)=>i?X.lineTo(...p):X.moveTo(...p));X.closePath();X.fill();
+    X.save();X.beginPath();P.forEach((p,i)=>i?X.lineTo(...p):X.moveTo(...p));X.closePath();X.clip();X.strokeStyle="rgba(120,80,30,.35)";X.lineWidth=2;for(const s of steps){if(s.y-s.rise>cam.y+H+50||s.y<cam.y-80)continue;X.beginPath();for(let xx=s.x+((s.y/7)%60+60)%60;xx<s.x+2000;xx+=90){X.moveTo(xx,s.y-s.rise);X.lineTo(xx,s.y)}X.moveTo(s.x,s.y-s.rise/2);X.lineTo(s.x+2400,s.y-s.rise/2);X.stroke();
+      X.strokeStyle="#a8844a";X.lineWidth=3;X.beginPath();X.moveTo(s.x,s.y);X.lineTo(s.x,s.y-s.rise);X.lineTo(s.x+s.run,s.y-s.rise);X.stroke();X.strokeStyle="rgba(120,80,30,.35)";X.lineWidth=2}X.restore();
+    for(const B of BLOCKS){poly(B,"#cdb07a");X.strokeStyle="#8a6a3a";X.lineWidth=3;X.beginPath();B.forEach((p,i)=>i?X.lineTo(...p):X.moveTo(...p));X.closePath();X.stroke()}
+    /* the golden capstone */poly([[TOPX,TOPY],[TOPX+90,TOPY-70],[TOPX+180,TOPY]],"#ffd84a");poly([[TOPX+90,TOPY-70],[TOPX+180,TOPY],[TOPX+120,TOPY]],"#e8b020");
+    for(const a of ANKH){if(a.got){X.globalAlpha=.25}const bob=Math.sin(NOW*3+a.x)*4;X.save();X.globalCompositeOperation="lighter";circ(a.x,a.y+bob,26,"rgba(255,210,60,.25)");X.restore();ankhG(a.x,a.y-4+bob,.9,a.got?"#8a7a5a":"#e8a010");X.globalAlpha=1}
+    /* the worker in the jar, with his mallet */const hd=this.hd,ang=Math.atan2(hd.y-b.y,hd.x-b.x);
+    X.strokeStyle="#7a5a2a";X.lineWidth=7;X.lineCap="round";X.beginPath();X.moveTo(b.x-Math.cos(ang)*20,b.y-14-Math.sin(ang)*20);X.lineTo(hd.x,hd.y);X.stroke();
+    X.save();X.translate(hd.x,hd.y);X.rotate(ang+Math.PI/2);rr(-16,-9,32,18,4,"#c8723a");rr(-16,-9,32,5,3,"#e8955a");X.restore();
+    const gx=b.x+Math.cos(ang)*40,gy=b.y-14+Math.sin(ang)*40;X.strokeStyle="#b87a4a";X.lineWidth=6;X.beginPath();X.moveTo(b.x-10,b.y-20);X.lineTo(gx,gy);X.moveTo(b.x+10,b.y-20);X.lineTo(gx+4,gy+3);X.stroke();
+    circ(b.x,b.y-38,16,"#b87a4a");circ(b.x+4*Math.cos(ang),b.y-40,3,"#1a1010");X.fillStyle="#1a1010";X.fillRect(b.x-12,b.y-52,24,6);
+    X.save();X.translate(b.x,b.y);ell(0,6,32,30,"#a85a2a");ell(0,-16,26,8,"#7a3a1a");ell(0,-17,22,6,"#2a1a10");X.strokeStyle="#e8c060";X.lineWidth=3;X.beginPath();X.ellipse(0,10,30,10,0,0,Math.PI);X.stroke();X.restore();
+    X.restore();
+    /* HUD */hudQ();const hgt=Math.max(0,Math.round(-b.y/10));rr(14,14,220,46,12,"rgba(0,0,0,.55)");text(`HEIGHT ${hgt} cubits`,124,38,{size:22,color:"#fff",font:HF,w:400});
+    if(this.msgT>0){rr(W/2-430,H-70,860,48,24,"rgba(0,0,0,.6)");text(this.msg,W/2,H-46,{size:21,color:"#fff"})}
+    this.backBtn=null;if(this.fall>380||NOW-this.lastProg>75){this.backBtn=btn(W/2-170,80,340,50,"↺ BACK TO LAST ANKH (R)",{size:22})}
+    /* aim guide */X.save();X.globalAlpha=.25;X.strokeStyle="#fff";X.setLineDash([6,8]);X.beginPath();X.arc(W/2,H/2,170,0,7);X.stroke();X.restore()}};
+ return S})();
+
+/* =====================================================================
+   MODE 2 · THE PHARAOH'S GAMBIT  (chess with an Egyptian court)
+   ===================================================================== */
+const CHESS=(()=>{
+ const VAL={p:100,n:320,b:330,r:500,q:900,k:20000},NAME={k:"PHARAOH",q:"VIZIER",r:"PYRAMID",b:"PRIEST",n:"CHARIOT",p:"SPEARMAN"};
+ const start=()=>{const B=Array(64).fill(null);const back="rnbqkbnr";for(let i=0;i<8;i++){B[i]={t:back[i],s:"b"};B[8+i]={t:"p",s:"b"};B[48+i]={t:"p",s:"w"};B[56+i]={t:back[i],s:"w"}}return B};
+ const on=(r,c)=>r>=0&&r<8&&c>=0&&c<8,opp=s=>s==="w"?"b":"w";
+ const KN=[[1,2],[2,1],[-1,2],[-2,1],[1,-2],[2,-1],[-1,-2],[-2,-1]],DG=[[1,1],[1,-1],[-1,1],[-1,-1]],OR=[[1,0],[-1,0],[0,1],[0,-1]];
+ /* is square i attacked by side `by`? (pawns attack diagonally only, even onto empty squares) */
+ function atk(B,i,by){const r=i>>3,c=i&7,at=(rr2,cc)=>on(rr2,cc)?B[rr2*8+cc]:null,is=(q,t)=>q&&q.s===by&&t.includes(q.t);
+   const pr=by==="w"?r+1:r-1;if(is(at(pr,c-1),"p")||is(at(pr,c+1),"p"))return true;
+   for(const[a,b2] of KN)if(is(at(r+a,c+b2),"n"))return true;
+   for(let a=-1;a<=1;a++)for(let b2=-1;b2<=1;b2++)if((a||b2)&&is(at(r+a,c+b2),"k"))return true;
+   const ray=(dirs,t)=>{for(const[a,b2] of dirs){let k=1;while(on(r+a*k,c+b2*k)){const q=B[(r+a*k)*8+c+b2*k];if(q){if(is(q,t))return true;break}k++}}return false};
+   return ray(DG,"bq")||ray(OR,"rq")}
+ const inCheck=(B,s)=>{const k=B.findIndex(p=>p&&p.t==="k"&&p.s===s);return k<0||atk(B,k,opp(s))};
+ function pseudo(B,s,cr){const M=[];for(let i=0;i<64;i++){const p=B[i];if(!p||p.s!==s)continue;const r=i>>3,c=i&7;const add=(rr2,cc)=>{if(!on(rr2,cc))return false;const j=rr2*8+cc,q=B[j];if(q&&q.s===s)return false;M.push([i,j]);return!q};
+   if(p.t==="p"){const d=s==="w"?-1:1,r1=r+d;if(on(r1,c)&&!B[r1*8+c]){M.push([i,r1*8+c]);const r2=r+2*d;if((s==="w"?r===6:r===1)&&!B[r2*8+c])M.push([i,r2*8+c])}for(const dc of[-1,1])if(on(r1,c+dc)){const j=r1*8+c+dc,q=B[j];if((q&&q.s!==s)||(!q&&cr&&cr.ep===j))M.push([i,j])}}
+   if(p.t==="n")for(const[a,b2] of KN)add(r+a,c+b2);
+   if(p.t==="k"){for(let a=-1;a<=1;a++)for(let b2=-1;b2<=1;b2++)if(a||b2)add(r+a,c+b2);
+     /* castling: king and rook unmoved, squares between empty, king not in check and not passing through or landing on an attacked square */
+     const home=s==="w"?60:4,o=opp(s),R=q=>q&&q.t==="r"&&q.s===s;
+     if(cr&&i===home&&!atk(B,home,o)){
+       if(cr[s+"K"]&&!B[home+1]&&!B[home+2]&&R(B[home+3])&&!atk(B,home+1,o)&&!atk(B,home+2,o))M.push([home,home+2]);
+       if(cr[s+"Q"]&&!B[home-1]&&!B[home-2]&&!B[home-3]&&R(B[home-4])&&!atk(B,home-1,o)&&!atk(B,home-2,o))M.push([home,home-2])}}
+   const slide=dirs=>{for(const[a,b2] of dirs){let k=1;while(add(r+a*k,c+b2*k))k++}};
+   if(p.t==="b"||p.t==="q")slide(DG);if(p.t==="r"||p.t==="q")slide(OR)}return M}
+ const doMove=(B,[f,t])=>{const N=B.slice();/* en passant: a pawn moving diagonally onto an empty square takes the pawn beside it */if(B[f].t==="p"&&(f&7)!==(t&7)&&!B[t])N[(f>>3)*8+(t&7)]=null;N[t]=N[f];N[f]=null;
+   if(N[t].t==="k"&&Math.abs(t-f)===2){const rf=t>f?f+3:f-4,rt=t>f?f+1:f-1;N[rt]=N[rf];N[rf]=null}
+   if(N[t].t==="p"&&(t<8||t>=56))N[t]={t:"q",s:N[t].s};return N};
+ const newCR=(cr,[f,t],B)=>{const n=Object.assign({},cr);n.ep=B&&B[f]&&B[f].t==="p"&&Math.abs(t-f)===16?(f+t)/2:-1;if(f===60)n.wK=n.wQ=false;if(f===4)n.bK=n.bQ=false;
+   for(const x of[f,t]){if(x===63)n.wK=false;if(x===56)n.wQ=false;if(x===7)n.bK=false;if(x===0)n.bQ=false}return n};
+ const legal=(B,s,cr)=>pseudo(B,s,cr).filter(m=>!inCheck(doMove(B,m),s));
+ /* ---- the rival: strength set by a random ELO each game ---- */
+ const TIERS=[[800,"Novice"],[1200,"Club player"],[1600,"Strong player"],[9999,"Expert"]];
+ const rollElo=()=>50*Math.round((400+Math.random()*1400)/50);
+ const tier=e=>TIERS.find(t=>e<t[0])[1];
+ const cen=i=>(3.5-Math.abs(3.5-(i&7)))+(3.5-Math.abs(3.5-(i>>3)));
+ function evalFor(B,s){let v=0;for(let i=0;i<64;i++){const p=B[i];if(!p)continue;const r=i>>3;let x=VAL[p.t];
+     if(p.t==="n"||p.t==="b")x+=cen(i)*6;else if(p.t==="p")x+=(p.s==="w"?6-r:r-1)*8+cen(i)*2;else if(p.t==="q")x+=cen(i)*2;
+     v+=p.s===s?x:-x}return v}
+ const order=(B,M)=>M.sort((m1,m2)=>(B[m2[1]]?VAL[B[m2[1]].t]:0)-(B[m1[1]]?VAL[B[m1[1]].t]:0));
+ function quiesce(B,s,al,be,d){const st=evalFor(B,s);if(st>=be||d<=0)return st;if(st>al)al=st;
+   for(const m of order(B,pseudo(B,s).filter(m=>B[m[1]]))){const N=doMove(B,m);if(inCheck(N,s))continue;const v=-quiesce(N,opp(s),-be,-al,d-1);if(v>=be)return v;if(v>al)al=v}return al}
+ function search(B,s,cr,d,al,be,q){if(d===0)return q?quiesce(B,s,al,be,4):evalFor(B,s);let any=false;
+   for(const m of order(B,pseudo(B,s,cr))){const N=doMove(B,m);if(inCheck(N,s))continue;any=true;const v=-search(N,opp(s),newCR(cr,m,B),d-1,-be,-al,q);if(v>=be)return v;if(v>al)al=v}
+   if(!any)return inCheck(B,s)?-50000-d:0;return al}
+ function aiMove(B,cr,elo){const L=legal(B,"b",cr);if(!L.length)return null;
+   const depth=elo<700?1:elo<1200?2:3,q=elo>=1500,blunder=elo<700?.22:elo<1000?.12:elo<1400?.06:.02,sd=(1900-elo)*.35;
+   if(Math.random()<blunder)return L[Math.floor(Math.random()*L.length)];
+   const gauss=()=>(Math.random()+Math.random()+Math.random()-1.5)*1.4;let best=null,bs=-1e9;
+   for(const m of order(B,L)){const v=-search(doMove(B,m),"w",newCR(cr,m,B),depth-1,-1e9,1e9,q)+gauss()*sd;if(v>bs){bs=v;best=m}}return best}
+ /* pieces drawn as Egyptian figures */
+ function piece(p,x,y,s){const W1=p.s==="w",body=W1?"#f4ead0":"#2a3a7a",trim=W1?"#c8962a":"#7ab0f0",ink=W1?"#3a2a10":"#e8f0ff";X.save();X.translate(x,y);X.scale(s,s);
+   ell(0,30,30,8,"rgba(0,0,0,.3)");poly([[-24,30],[24,30],[18,18],[-18,18]],trim);
+   if(p.t==="p"){poly([[-12,18],[12,18],[8,-6],[-8,-6]],body);circ(0,-14,10,body);X.strokeStyle=ink;X.lineWidth=3;X.beginPath();X.moveTo(14,22);X.lineTo(14,-30);X.stroke();poly([[10,-30],[18,-30],[14,-40]],trim)}
+   if(p.t==="r"){poly([[-22,18],[22,18],[0,-34]],body);poly([[-7,-22],[7,-22],[0,-34]],trim);X.strokeStyle=ink;X.globalAlpha=.4;X.lineWidth=2;for(let k=0;k<4;k++){X.beginPath();X.moveTo(-18+k*4.5,12-k*11);X.lineTo(18-k*4.5,12-k*11);X.stroke()}X.globalAlpha=1}
+   if(p.t==="n"){poly([[-16,18],[16,18],[12,-2],[-12,-2]],body);poly([[-6,-2],[10,-30],[22,-22],[12,-14],[8,-2]],body);circ(12,-24,2.5,ink);X.strokeStyle=trim;X.lineWidth=3;X.beginPath();X.moveTo(-18,8);X.arc(-14,8,9,Math.PI,0);X.stroke()}
+   if(p.t==="b"){poly([[-14,18],[14,18],[10,-8],[-10,-8]],body);circ(0,-18,11,body);ankhG(0,0,.45,trim);X.fillStyle=trim;X.beginPath();X.arc(0,-18,11,Math.PI*1.1,Math.PI*1.9);X.fill()}
+   if(p.t==="q"){poly([[-16,18],[16,18],[10,-10],[-10,-10]],body);circ(0,-20,11,body);poly([[-10,-26],[10,-26],[6,-44],[-6,-44]],trim);circ(0,-48,5,trim)}
+   if(p.t==="k"){poly([[-18,18],[18,18],[12,-8],[-12,-8]],body);circ(0,-18,12,body);poly([[-10,-26],[10,-26],[6,-54],[-6,-54]],W1?"#ffffff":"#c8d8ff");poly([[-14,-24],[14,-24],[14,-40],[8,-34],[-14,-34]],"#c83a2a");rr(-4,-8,8,12,2,trim)}
+   X.restore()}
+ const BX=150,BY=40,SQ=80;
+ const S={title:"",
+  init(){this.games=1;this.turn="w";this.msg="";this.wait=0;this.after=false;this.newGame(true)},
+  newGame(first){this.over=false;this.B=start();this.cr={wK:true,wQ:true,bK:true,bQ:true,ep:-1};this.elo=rollElo();this.caps={w:[],b:[]};this.sel=null;this.moves=[];this.last=null;this.state="ask";if(!first)this.games++;this.beginTurn()},
+  beginTurn(){if(this.over)return;this.sel=null;this.moves=[];const L=legal(this.B,"w",this.cr);if(!L.length){return this.end(inCheck(this.B,"w")?"lose":"draw")}
+    if(!doneAll()){this.state="ask";nextQ(()=>{this.state="move";this.msg=inCheck(this.B,"w")?"Your Pharaoh is in CHECK! Protect him.":"Your move. Tap a piece, then tap where it goes.";if(doneAll())this.after=true})}
+    else{this.state="move";this.msg="All 20 questions done! Keep playing, or press FINISH."}},
+  end(r){this.over=true;this.msg=r==="win"?"CHECKMATE! The rival Pharaoh is defeated!":r==="lose"?"Checkmate... your Pharaoh has fallen.":"Stalemate: no legal moves.";this.state="over";this.overT=NOW},
+  tap(x,y){if(inR(this.finBtn,x,y)){finishStage();return}if(inR(this.newBtn,x,y)){this.newGame();return}
+    if(this.state!=="move")return;const c=Math.floor((x-BX)/SQ),r=Math.floor((y-BY)/SQ);if(!on(r,c))return;const i=r*8+c;
+    const mv=this.moves.find(m=>m[1]===i);if(mv){this.play(mv,"w");return}
+    const p=this.B[i];if(p&&p.s==="w"){this.sel=i;this.moves=legal(this.B,"w",this.cr).filter(m=>m[0]===i)}else{this.sel=null;this.moves=[]}},
+  play(m,s){const pc=this.B[m[0]],cap=this.B[m[1]]||(pc.t==="p"&&(m[0]&7)!==(m[1]&7)?this.B[(m[0]>>3)*8+(m[1]&7)]:null);if(cap)this.caps[s].push(cap);this.cr=newCR(this.cr,m,this.B);this.B=doMove(this.B,m);this.last=m;this.sel=null;this.moves=[];
+    if(s==="w"){this.state="ai";this.wait=.7}else this.beginTurn()},
+  update(dt){if(this.state==="ai"){this.wait-=dt;if(this.wait<=0){const m=aiMove(this.B,this.cr,this.elo);if(!m){this.end(inCheck(this.B,"b")?"win":"draw");return}this.play(m,"b")}}},
+  draw(){X.fillStyle=lg(0,0,0,H,["#2a1e14","#4a3420"]);X.fillRect(0,0,W,H);
+    X.save();X.globalAlpha=.08;for(let i=0;i<12;i++)ankhG(40+i*110,690,1.2,"#ffd86a");X.restore();
+    rr(BX-14,BY-14,SQ*8+28,SQ*8+28,14,"#7a5a2a");
+    for(let r=0;r<8;r++)for(let c=0;c<8;c++){const i=r*8+c,x=BX+c*SQ,y=BY+r*SQ;X.fillStyle=(r+c)%2?"#5a8ab0":"#eedcb0";X.fillRect(x,y,SQ,SQ);
+      if(this.last&&(this.last[0]===i||this.last[1]===i)){X.fillStyle="rgba(255,210,60,.35)";X.fillRect(x,y,SQ,SQ)}if(this.sel===i){X.fillStyle="rgba(255,240,120,.55)";X.fillRect(x,y,SQ,SQ)}}
+    for(const m of this.moves){const x=BX+(m[1]&7)*SQ+SQ/2,y=BY+(m[1]>>3)*SQ+SQ/2;circ(x,y,this.B[m[1]]?34:12,this.B[m[1]]?"rgba(200,50,40,.35)":"rgba(40,30,10,.35)")}
+    for(let i=0;i<64;i++){const p=this.B[i];if(p)piece(p,BX+(i&7)*SQ+SQ/2,BY+(i>>3)*SQ+SQ/2-4,1.05)}
+    const k=this.B.findIndex(p=>p&&p.t==="k"&&p.s==="w");if(k>=0&&inCheck(this.B,"w")){X.strokeStyle="#ff3a2a";X.lineWidth=5;X.strokeRect(BX+(k&7)*SQ+3,BY+(k>>3)*SQ+3,SQ-6,SQ-6)}
+    /* side panel */const px=840;text("THE PHARAOH'S GAMBIT",px+210,30,{size:26,color:"#ffd86a",font:TF,w:900});hudQ(px+87,50);
+    text(`Game ${this.games} · You are GOLD`,px+210,106,{size:18,color:"#e8d4a0"});text(`Rival: ${tier(this.elo)} · ELO ${this.elo}`,px+210,132,{size:17,color:"#ffd86a",w:700});
+    const order=["k","q","r","b","n","p"];order.forEach((t,j)=>{const y=160+j*56;piece({t,s:"w"},px+40,y+4,.62);text(NAME[t],px+80,y-2,{size:19,color:"#fff",font:HF,w:400,align:"left"});
+      text(t==="k"?"protect him · can castle":t==="q"?"moves any direction":t==="r"?"moves in straight lines":t==="b"?"moves diagonally":t==="n"?"jumps in an L":"steps forward",px+80,y+18,{size:14,color:"#d8c8a0",align:"left",w:700})});
+    text("Captured:",px+40,510,{size:16,color:"#d8c8a0",align:"left",w:700});this.caps.w.slice(0,12).forEach((p,j)=>piece(p,px+120+j*24,512,.32));
+    rr(px,540,420,70,14,"rgba(0,0,0,.45)");text(this.state==="ask"?"Answer to earn your move...":this.state==="ai"?"The rival is thinking...":this.msg,px+210,575,{size:18,color:"#fff",w:700});
+    this.finBtn=null;this.newBtn=null;if(doneAll()&&this.state!=="ask"&&this.state!=="ai")this.finBtn=btn(px+20,628,180,56,"FINISH ▶");
+    if(this.state==="over"&&!doneAll())this.newBtn=btn(px+220,628,180,56,"NEW GAME");
+    if(this.state==="over"&&!doneAll()&&NOW-this.overT>2.4)this.newGame()}};
+ return S})();
+
+/* =====================================================================
+   MODE 3 · UNITE THE TWO LANDS  (a Risk-style war for the Nile)
+   ===================================================================== */
+const RISK=(()=>{
+ const T=[ /* name, x, y */
+  ["Buto",300,90],["Sais",170,150],["Tanis",560,110],["Bubastis",450,200],["Heliopolis",360,280],
+  ["Memphis",300,360],["Giza",180,360],["Saqqara",250,450],["Faiyum",120,500],["Hermopolis",320,540],
+  ["Abydos",420,610],["Thebes",560,640],["Edfu",650,590],["Aswan",720,660]];
+ const ADJ=[[0,1],[0,2],[0,3],[1,3],[1,4],[2,3],[3,4],[4,5],[4,6],[5,6],[5,7],[6,7],[6,8],[7,8],[7,9],[8,9],[9,10],[10,11],[11,12],[12,13],[2,4]];
+ const nb=i=>ADJ.filter(e=>e.includes(i)).map(e=>e[0]===i?e[1]:e[0]);
+ const SIDE={P:{n:"YOU",c:"#e8b020"},D:{n:"DELTA LORDS",c:"#3a7ad0"},S:{n:"SOUTHERN NOMARCHS",c:"#c84a3a"}};
+ const S={title:"",
+  init(){this.o=["D","D","D","D","D","P","P","P","S","S","S","S","S","S"];this.a=[3,3,2,3,3,4,3,3,2,2,3,2,2,3];this.round=0;this.phase="q";this.toPlace=0;this.from=null;this.log=[];this.dice=null;this.anim=0;this.peace=false;this.newRound()},
+  own(s){return this.o.reduce((n,x)=>n+(x===s?1:0),0)},
+  say(s){this.log.unshift(s);this.log=this.log.slice(0,5)},
+  newRound(){this.round++;if(doneAll()){return this.gameOver()}this.phase="q";this.from=null;
+    if(!this.own("P")){this.o[5]="P";this.a[5]=5;this.say("The gods restore you at Memphis.")}
+    const qi=QI;nextQ(()=>{const bonus=FIRST.has(qi)?2:0;this.toPlace=Math.max(3,Math.floor(this.own("P")/2))+bonus;this.phase="place";this.say(`Round ${this.round}: +${this.toPlace} armies${bonus?" (+2 for a first-try answer!)":""}`);
+      if(this.own("P")===14){this.peace=true}})},
+  gameOver(){this.phase="end";const n=this.own("P");this.say(`You hold ${n} of 14 lands.`);this.endMsg=n===14?"THE TWO LANDS ARE UNITED!":n>=8?"YOU RULE MOST OF EGYPT!":"THE STRUGGLE CONTINUES...";setTimeout(finishStage,3200)},
+  autoPlace(){const border=[...Array(14).keys()].filter(i=>this.o[i]==="P"&&nb(i).some(j=>this.o[j]!=="P"));const pool=border.length?border:[...Array(14).keys()].filter(i=>this.o[i]==="P");while(this.toPlace>0){this.a[pick(pool)]++;this.toPlace--}this.startAttack()},
+  startAttack(){this.phase=this.peace||this.own("P")===14?"peace":"attack";if(this.phase==="peace"){this.say("Egypt is united. The granaries fill.");setTimeout(()=>this.aiTurns(),900)}else this.say("Attack: tap your land, then an enemy next to it.")},
+  hit(x,y){for(let i=0;i<14;i++)if(Math.hypot(x-T[i][1],y-T[i][2])<34)return i;return -1},
+  tap(x,y){if(inR(this.b1,x,y)){if(this.phase==="place")this.autoPlace();else if(this.phase==="attack"){this.from=null;this.aiTurns()}return}
+    const i=this.hit(x,y);if(i<0)return;
+    if(this.phase==="place"&&this.o[i]==="P"){this.a[i]++;this.toPlace--;if(this.toPlace<=0)this.startAttack();return}
+    if(this.phase==="attack"){if(this.o[i]==="P"){this.from=this.a[i]>1?i:null;if(this.a[i]<2)this.say("You need at least 2 armies to attack.");return}
+      if(this.from!=null&&nb(this.from).includes(i))this.battle(this.from,i,"P")}},
+  battle(f,t,side){/* blitz: roll until conquered or the attacker is down to 1 */const ds=this.o[t];let rounds=0;const roll=()=>1+Math.floor(Math.random()*6);
+    while(this.a[f]>1&&this.a[t]>0&&rounds<50){rounds++;const A=Array.from({length:Math.min(3,this.a[f]-1)},roll).sort((a,b)=>b-a),D=Array.from({length:Math.min(2,this.a[t])},roll).sort((a,b)=>b-a);
+      this.dice={A,D,t:NOW};for(let k=0;k<Math.min(A.length,D.length);k++){if(A[k]>D[k])this.a[t]--;else this.a[f]--}}
+    if(this.a[t]<=0){this.o[t]=side;const mv=this.a[f]-1;this.a[t]=mv;this.a[f]=1;this.say(`${SIDE[side].n} took ${T[t][0]}!`);burst(T[t][1],T[t][2],[SIDE[side].c,"#ffffff","#ffd86a"],26,8);if(side==="P"){this.from=this.a[t]>1?t:null;if(this.own("P")===14){this.say("ALL OF EGYPT IS YOURS!");setTimeout(()=>this.aiTurns(),900)}}}
+    else this.say(`${SIDE[side].n} failed to take ${T[t][0]}.`)},
+  aiTurns(){this.phase="ai";let d=600;for(const s of["D","S"]){setTimeout(()=>{if(PH!==this)return;const mine=[...Array(14).keys()].filter(i=>this.o[i]===s);if(!mine.length)return;
+      let r=Math.max(2,Math.floor(mine.length/2));const border=mine.filter(i=>nb(i).some(j=>this.o[j]!==s));while(r-->0)this.a[pick(border.length?border:mine)]++;
+      let tries=0;for(const f of border.sort(()=>Math.random()-.5)){if(tries>=2)break;const tgt=nb(f).filter(j=>this.o[j]!==s&&this.a[f]>=this.a[j]+2);if(tgt.length){this.battle(f,pick(tgt),s);tries++}}},d);d+=1100}
+    setTimeout(()=>{if(PH===this)this.newRound()},d+300)},
+  update(){},
+  draw(){X.fillStyle="#e8cc94";X.fillRect(0,0,W,H);
+    /* desert map: Nile and delta */X.save();X.fillStyle="#d8b478";for(let i=0;i<40;i++)ell((i*97)%820,(i*61)%720,60,14,"rgba(200,160,100,.35)");
+    X.strokeStyle="#3a8ab0";X.lineCap="round";X.lineWidth=26;X.beginPath();X.moveTo(720,720);X.bezierCurveTo(600,600,380,600,330,480);X.bezierCurveTo(300,400,320,320,340,260);X.stroke();
+    X.lineWidth=12;for(const[ex,ey] of[[160,90],[300,40],[560,70],[450,140]]){X.beginPath();X.moveTo(340,260);X.quadraticCurveTo((340+ex)/2,(260+ey)/2+20,ex,ey);X.stroke()}
+    X.fillStyle="#3a8ab0";X.fillRect(0,0,820,22);text("THE GREAT SEA",410,12,{size:13,color:"#fff",font:HF,w:400});X.restore();
+    text("LOWER EGYPT",660,250,{size:22,color:"rgba(90,60,20,.5)",font:TF,w:900});text("UPPER EGYPT",160,640,{size:22,color:"rgba(90,60,20,.5)",font:TF,w:900});
+    /* connections */X.strokeStyle="rgba(60,40,20,.45)";X.lineWidth=3;X.setLineDash([6,6]);for(const[a,b2] of ADJ){X.beginPath();X.moveTo(T[a][1],T[a][2]);X.lineTo(T[b2][1],T[b2][2]);X.stroke()}X.setLineDash([]);
+    for(let i=0;i<14;i++){const[n,x,y]=T[i],s=SIDE[this.o[i]],selF=this.from===i,canHit=this.phase==="attack"&&this.from!=null&&nb(this.from).includes(i)&&this.o[i]!=="P";
+      if(canHit){X.save();X.globalAlpha=.4+Math.sin(NOW*6)*.2;circ(x,y,42,"#ff3a2a");X.restore()}if(selF)circ(x,y,42,"rgba(255,240,120,.8)");
+      circ(x,y+4,32,"rgba(0,0,0,.35)");circ(x,y,32,"#1a1008");circ(x,y,28,s.c);text(this.a[i],x,y+2,{size:26,color:"#fff",font:HF,w:400,stroke:"#000",sw:4});
+      text(n,x,y+46,{size:15,color:"#2a1a08",font:HF,w:400,stroke:"rgba(255,245,220,.9)",sw:4})}
+    /* side panel */const px=850;rr(px-10,0,W-px+10,H,0,"#2a1e14");text("UNITE THE TWO LANDS",px+210,30,{size:24,color:"#ffd86a",font:TF,w:900});hudQ(px+87,50);
+    text(`ROUND ${Math.min(this.round,20)} OF 20`,px+210,124,{size:24,color:"#fff",font:HF,w:400});
+    ["P","D","S"].forEach((k,j)=>{circ(px+40,166+j*34,12,SIDE[k].c);text(`${SIDE[k].n}: ${this.own(k)} lands`,px+62,167+j*34,{size:18,color:"#fff",align:"left",w:700})});
+    const ph=this.phase,info=ph==="q"?"Answer the question...":ph==="place"?`Tap your gold lands to place armies: ${this.toPlace} left`:ph==="attack"?(this.from==null?"Tap one of your lands (2+ armies)":"Now tap a glowing enemy land"):ph==="ai"?"Your rivals are moving...":ph==="peace"?"Egypt is at peace.":this.endMsg||"";
+    rr(px+10,270,400,76,12,"rgba(255,255,255,.08)");wrap(info,px+210,308,380,20,"#ffe8b0");
+    this.b1=null;if(ph==="place")this.b1=btn(px+40,360,340,54,"AUTO-PLACE ARMIES");if(ph==="attack")this.b1=btn(px+40,360,340,54,"END MY TURN ▶");
+    if(this.dice&&NOW-this.dice.t<2){this.dice.A.forEach((v,k)=>{rr(px+50+k*48,436,40,40,8,"#e8b020");text(v,px+70+k*48,457,{size:24,color:"#1a1000",font:HF,w:400})});this.dice.D.forEach((v,k)=>{rr(px+250+k*48,436,40,40,8,"#c84a3a");text(v,px+270+k*48,457,{size:24,color:"#fff",font:HF,w:400})})}
+    this.log.forEach((l,k)=>text(l,px+210,520+k*32,{size:16,color:k?"rgba(255,255,255,.6)":"#fff",w:700}));
+    if(ph==="end"){rr(120,280,580,120,20,"rgba(0,0,0,.75)");text(this.endMsg,410,340,{size:34,color:"#ffd86a",font:TF,w:900})}}};
+ return S})();
+function wrap(s,x,y,max,size,col){X.save();X.font=`700 ${size}px 'Atkinson Hyperlegible',sans-serif`;const words=String(s).split(" "),lines=[];let cur="";for(const w of words){const t=cur?cur+" "+w:w;if(X.measureText(t).width>max){lines.push(cur);cur=w}else cur=t}lines.push(cur);
+  X.textAlign="center";X.textBaseline="middle";X.fillStyle=col;lines.forEach((l,i)=>X.fillText(l,x,y+(i-(lines.length-1)/2)*size*1.25));X.restore()}
+
+const MODES=[{key:"climb",name:"OVER THE PYRAMID",phase:CLIMB,blurb:"Climb the Great Pyramid in a clay jar with a copper mallet. Hard and hilarious.",how:"Move your mouse (or drag your finger) to swing the mallet. Push against the stones to climb."},
+ {key:"chess",name:"THE PHARAOH'S GAMBIT",phase:CHESS,blurb:"Chess with an Egyptian court. Answer a question to earn each move.",how:"Tap a piece, then tap a square. Pharaoh = king, Vizier = queen, Pyramid = rook, Priest = bishop, Chariot = knight, Spearman = pawn. To castle, tap your Pharaoh, then the square two steps toward a Pyramid. Each game, the rival gets a random strength (ELO)."},
+ {key:"risk",name:"UNITE THE TWO LANDS",phase:RISK,blurb:"A war for the Nile. Each round begins with a question; first-try answers earn extra armies.",how:"Place armies on your gold lands, then attack neighboring lands. Dice decide each battle."}];
+const GAMES=MODES.map(m=>({name:m.name,phases:[m.phase]}));
+
+
+/* ================= FLOW: sign in, three games, results, form ================= */
+const FORM_LINK="https://docs.google.com/forms/d/e/1FAIpQLSexHrH2colKDQdeSKhlKxDuWnrc7EL_wPRi-4P93F2vnVcg0g/viewform?usp=pp_url&entry.718226309=LAST&entry.168965934=FIRST&entry.572898618=SECTION&entry.2004249970=999&entry.1841713249=RESULT";
+const WHO={last:"",first:"",sec:""};let T0=0;
+const INTRO=[{h:"THE GREAT HOUSE",p:"Stage 1 · Pharaohs, Gods, and Pyramids (5.2)"}];
+const MNAMES=["The Pharaoh's Power","Gods and the Afterlife","Mummies and Medicine","Building the Pyramids","Daily Life"];
+const ACT=[[0,5],[5,11],[11,14],[14,18],[18,20]],NQ=ACT.map(a=>a[1]-a[0]);
+function signIn(msg){PAUSE=true;$("ov").innerHTML=`<div class="card"><h1 style="font-family:Cinzel,Georgia,serif;font-weight:900;color:#a8740a">THE GREAT HOUSE</h1><h2>STAGE 1 · PHARAOHS, GODS, AND PYRAMIDS (5.2) · 20 QUESTIONS</h2>${msg?`<p style="color:#c03a2a;font-weight:700">${msg}</p>`:"<p>Sign in: LAST name first, then FIRST name. Then choose your section.</p>"}
+  <div class="form"><label for="last">LAST NAME</label><label for="first">FIRST NAME</label><input id="last" value="${esc(WHO.last)}" autocomplete="off"><input id="first" value="${esc(WHO.first)}" autocomplete="off">
+  <label style="grid-column:1/3;margin-top:6px">SECTION</label><div class="secs">${["04","06","11","13","15"].map(s=>`<button class="sec${WHO.sec===s?" on":""}" data-s="${s}">${s}</button>`).join("")}</div></div>
+  <div class="row"><button class="big" id="begin">START</button></div></div>`;$("ov").hidden=false;
+  document.querySelectorAll(".sec").forEach(b=>b.onclick=()=>{WHO.sec=b.dataset.s;document.querySelectorAll(".sec").forEach(o=>o.classList.toggle("on",o===b))});
+  $("begin").onclick=()=>{WHO.last=$("last").value.trim();WHO.first=$("first").value.trim();const ok=v=>/^[A-Za-zÀ-ɏ][A-Za-zÀ-ɏ' .-]*$/.test(v);
+    if(!WHO.last||!WHO.first)return signIn("Please enter BOTH names.");if(!ok(WHO.last)||!ok(WHO.first))return signIn("Names can only use letters.");if(!WHO.sec)return signIn("Choose your section.");
+    $("ov").hidden=true;T0=Date.now();intro(0)}}
+function intro(gi){PH=null;PAUSE=true;
+  $("ov").innerHTML=`<div class="card"><h2>STAGE 1 · PHARAOHS, GODS, AND PYRAMIDS</h2><h1 style="font-family:Cinzel,Georgia,serif;color:#a8740a">THE GREAT HOUSE</h1>
+   <p style="font-size:19px">Same 20 questions, three ways to play. <b>Pick your game:</b></p>
+   <div class="modes">${MODES.map((m,k)=>`<button class="mode" data-k="${k}"><b>${m.name}</b><span>${m.blurb}</span></button>`).join("")}</div>
+   <p style="color:#6a5a7a;font-size:16px">Get a question wrong and you'll see the passage, then try again. Only your first try counts.</p></div>`;$("ov").hidden=false;
+  $("ov").querySelectorAll(".mode").forEach(b=>b.onclick=()=>{const m=MODES[+b.dataset.k];MODE_NAME=m.name;GAME=GAMES[+b.dataset.k];
+    card(`<h2>STAGE 1 · ${m.name}</h2><h1>${m.name}</h1><p>${m.blurb}</p><p style="font-size:18px"><b>How to play:</b> ${m.how}</p>`,"PLAY ▶",()=>startPhase(0))})}
+const per=gi=>[...FIRST].filter(i=>i>=ACT[gi][0]&&i<ACT[gi][1]).length;
+/* the ending, straight from the text */
+function storyEnd(){PH=null;PAUSE=true;
+  $("ov").innerHTML=`<div class="card"><h2>STAGE 1 COMPLETE · ${MODE_NAME}</h2><h1>The Great House</h1>
+   <blockquote style="font:italic 21px/1.45 Georgia,serif;background:#fff8e6;border-left:6px solid #f0b030;border-radius:8px;padding:12px 16px;margin:8px 0 14px">The Egyptian pharaohs were all-powerful rulers. Egyptians built such gigantic and sturdy pyramids in their honor that the pyramids still stand today.</blockquote>
+   <div class="row"><button class="big go" id="cgo">SEE MY SCORE ▶</button></div></div>`;$("ov").hidden=false;$("cgo").onclick=results}
+function clock(){const s=Math.floor((Date.now()-T0)/1000);return `${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`}
+function results(){PH=null;const tot=FIRST.size,time=clock();const res=`The Great House, Stage 1 (5.2 Pharaohs, Gods, and Pyramids), played as ${MODE_NAME}: ${tot}/20 first try (${MNAMES.map((n,i)=>n+" "+per(i)+"/"+NQ[i]).join(", ")}), finished in ${time}`;
+  const u=new URL(FORM_LINK),out=new URL(u.origin+u.pathname);out.searchParams.set("usp","pp_url");const m={LAST:WHO.last,FIRST:WHO.first,SECTION:WHO.sec,"999":String(tot),RESULT:res};u.searchParams.forEach((v,k)=>{if(k.startsWith("entry."))out.searchParams.set(k,m[v]??v)});
+  PAUSE=true;$("ov").innerHTML=`<div class="card"><h2>${esc(WHO.first)} ${esc(WHO.last)} · SECTION ${WHO.sec}</h2><h1>STAGE 1 COMPLETE!</h1>
+   <div class="tiles" style="grid-template-columns:repeat(5,1fr)">${MNAMES.map((n,i)=>`<div class="tile"><b>${per(i)}/${NQ[i]}</b>${n}</div>`).join("")}</div>
+   <p style="font-size:24px"><b>${tot} of 20</b> right on the first try · time <b>${time}</b></p>
+   <div class="row"><a class="big" id="send" href="${esc(out.toString())}" target="_blank" rel="noopener" style="text-decoration:none">SEND MY SCORE ▶</a></div>
+   <p style="font-size:16px;color:#6a5a7a;margin-top:10px">This opens a Google Form in a new tab with your score filled in. <b>Press SUBMIT on the form</b>, or your teacher won't get it.</p></div>`;$("ov").hidden=false}
+const canFS=!!(document.fullscreenEnabled||document.webkitFullscreenEnabled);$("fs").textContent=canFS?"FULL SCREEN":"OPEN BIG ↗";
+function openBig(){let w=null;try{w=window.open(URL.createObjectURL(new Blob([PAGE_SRC],{type:"text/html"})),"_blank")}catch(e){}
+  if(!w){try{w=window.open("","_blank");if(w){w.document.open();w.document.write(PAGE_SRC);w.document.close()}}catch(e){w=null}}
+  if(!w)alert("Your browser blocked the new tab. On a Chromebook, press the full-screen key in the top row of the keyboard.")}
+$("fs").onclick=()=>{const el=document.documentElement,r=el.requestFullscreen||el.webkitRequestFullscreen;if(document.fullscreenElement)return document.exitFullscreen();
+  if(canFS&&r)Promise.resolve(r.call(el)).catch(openBig);else openBig()};
+function fit(){const iw=innerWidth,ih=innerHeight,s=Math.min(iw/1280,ih/720),f=$("fit");f.style.width=1280*s+"px";f.style.height=720*s+"px";f.style.left=(iw-1280*s)/2+"px";f.style.top="0px";$("stage").style.transform=`scale(${s})`}
+addEventListener("resize",fit);document.addEventListener("fullscreenchange",fit);fit();
+requestAnimationFrame(frame);signIn();
+globalThis.P2={get PH(){return PH},get PI(){return PI},get GAME(){return GAME},FIRST,QS,GAMES,startPhase,intro,ask,get LV(){return PH}};
+</script>
+<script>
+/* ===== AUTO-SEND: posts results straight to the Google Form, adds a check code ===== */
+(function(){
+  let FL;try{FL=FORM_LINK}catch(e){const m=[...document.scripts].map(x=>x.textContent).join("\n").match(/FORM_LINK\s*=\s*"([^"]+)"/);FL=m&&m[1]}if(!FL)return;
+  let base;try{base=new URL(FL)}catch(e){return}
+  const map={};base.searchParams.forEach((v,k)=>{if(k.startsWith("entry."))map[v]=k});
+  const VIEW=base.origin+base.pathname,POST=VIEW.replace(/\/viewform$/,"/formResponse");
+  const hash=s=>{let a=7;for(const ch of s)a=(a*31+ch.codePointAt(0))%99991;return a};
+  function prep(href){const u=new URL(href,location.href);const g=k=>(u.searchParams.get(map[k])||"").trim();
+    if(map.RESULT){const r=u.searchParams.get(map.RESULT)||"";if(!/· check \d+$/.test(r))u.searchParams.set(map.RESULT,r+" · check "+hash([g("LAST"),g("FIRST"),g("999"),"osiris"].join("|")))}return u}
+  async function send(u){const body=new URLSearchParams();u.searchParams.forEach((v,k)=>{if(k.startsWith("entry."))body.append(k,v)});
+    /* only stops an accidental double-tap; resubmitting later always sends */
+    const key=hash(body.toString());if(send.last&&send.last.k===key&&Date.now()-send.last.t<15000)return"already";send.last={k:key,t:Date.now()};
+    await fetch(POST,{method:"POST",mode:"no-cors",body});return"sent"}
+  const css=document.createElement("style");css.textContent=`.as-box{flex:1 1 100%;margin:12px 0 4px;padding:14px 18px;border-radius:14px;font:700 20px/1.35 'Atkinson Hyperlegible',sans-serif;background:#eef6ff;color:#1e3a6a;border:3px solid #9ec0ee;text-align:center}
+   .as-box.ok{background:#e6f7df;color:#1e5a1e;border-color:#7ac46a}.as-box.bad{background:#fff0e8;color:#8a2a10;border-color:#f0a080}.as-box small{display:block;font-weight:400;font-size:15px;margin-top:6px}.as-box a{color:inherit}`;document.head.appendChild(css);
+  function ui(anchor,u){const box=document.createElement("div");box.className="as-box";box.textContent="Sending your results to your teacher…";
+    anchor.style.display="none";anchor.insertAdjacentElement("afterend",box);
+    /* hide the old "press SUBMIT on the form" instructions */
+    const card=anchor.closest(".card,section,#rcard,.rcard,#box")||(anchor.parentElement&&anchor.parentElement.parentElement);if(card)card.querySelectorAll("p,div").forEach(p=>{if(p!==box&&!p.contains(anchor)&&/submit/i.test(p.textContent)&&/form/i.test(p.textContent)&&p.textContent.length<400)p.style.display="none"});
+    const backup=`<small>Didn't show up for your teacher? <a data-noauto="1" href="${u.toString().replace(/"/g,"&quot;")}" target="_blank" rel="noopener">Open the form instead</a> and press SUBMIT.</small>`;
+    send(u).then(r=>{/* let the game know it was "clicked" (unlocks Play Again buttons) without opening the form */if(!anchor.dataset.noauto){const stop=e=>e.preventDefault();anchor.addEventListener("click",stop,{once:true});try{anchor.dispatchEvent(new MouseEvent("click",{bubbles:true,cancelable:true}))}catch(e){}}box.className="as-box ok";box.innerHTML=(r==="already"?"✓ Sent a moment ago.":"✓ Sent to your teacher!")+backup})
+      .catch(()=>{box.className="as-box bad";box.innerHTML="Couldn't send automatically. Press the button and then SUBMIT the form.";anchor.style.display="";anchor.href=u.toString()})}
+  function handle(a){if(a.dataset.noauto||a.dataset.auto)return;const h=a.getAttribute("href")||"";if(!h.startsWith(VIEW)||/=(LAST|FIRST|SECTION|RESULT)(&|$)/.test(h))return;a.dataset.auto="1";const u=prep(h);a.href=u.toString();ui(a,u)}
+  const scan=()=>document.querySelectorAll("a[href]").forEach(handle);
+  new MutationObserver(scan).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:["href"]});scan();
+  /* games that open the form with window.open */
+  const wo=window.open;window.open=function(url,...rest){try{if(typeof url==="string"&&url.startsWith(VIEW)){const u=prep(url);toast(u);return null}}catch(e){}return wo.call(window,url,...rest)};
+  function toast(u){const d=document.createElement("div");d.style.cssText="position:fixed;left:50%;top:18px;transform:translateX(-50%);z-index:99999;max-width:90vw";document.body.appendChild(d);const a=document.createElement("a");a.href=u.toString();a.dataset.noauto="1";d.appendChild(a);ui(a,u)}
+  window.AUTOSEND={prep,send,ui};
+})();
+</script>
+<script>
+/* ===== AUTO-SAVE: if a student gets kicked out, they can pick up where they left off ===== */
+(function(){
+  const KEY="gamesave_v1_"+document.title;
+  const ld=()=>{try{return JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){return null}};
+  const sv=o=>{try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}};
+  const clr=()=>{try{localStorage.removeItem(KEY)}catch(e){}};
+  let finished=false;
+  function prompt(s,n,onGo){const d=document.createElement("div");d.id="as-resume";
+    d.style.cssText="position:fixed;inset:0;z-index:999999;display:flex;align-items:center;justify-content:center;background:rgba(20,12,30,.72);font-family:'Atkinson Hyperlegible',system-ui,sans-serif";
+    const nm=String(s||"").replace(/[<>&"]/g,"");
+    d.innerHTML=`<div style="background:#fff8e6;border:4px solid #c8962a;border-radius:20px;padding:26px 30px;max-width:520px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.5)">
+      <div style="font:900 30px Georgia,serif;color:#7a4a0a;margin-bottom:6px">Welcome back${nm?", "+nm:""}!</div>
+      <p style="font-size:19px;color:#3a2a1a;margin:6px 0 18px">Your game was saved. You've answered <b>${n}</b> question${n===1?"":"s"} so far. Your score is safe, and you'll pick up near where you left off.</p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><button id="as-go" style="font:700 20px inherit;padding:12px 24px;border-radius:12px;border:none;background:#2a8a3a;color:#fff;cursor:pointer;box-shadow:0 4px 0 #1a5a22">KEEP GOING ▶</button>
+      <button id="as-new" style="font:700 17px inherit;padding:12px 18px;border-radius:12px;border:2px solid #8a6a3a;background:#fff;color:#5a3a1a;cursor:pointer">Start over</button></div>
+      <p style="font-size:13px;color:#8a7050;margin:14px 0 0">Not you? Press Start over.</p></div>`;
+    document.body.appendChild(d);d.querySelector("#as-go").onclick=()=>{d.remove();onGo()};d.querySelector("#as-new").onclick=()=>{clr();d.remove()}}
+  const has=n=>{try{return eval("typeof "+n)!=="undefined"}catch(e){return false}};
+
+  /* ---------- family 1: the shared framework (ask / startPhase / intro / WHO) ---------- */
+  if(has("startPhase")&&has("WHO")&&has("intro")&&has("FIRST")&&has("TRIED")){
+    let gi=0,pi=0,pending=null,skipping=false;
+    const GH=has("MODES")&&has("QI");
+    function extra(){try{
+      if(has("WORLD")&&PH===WORLD)return{mi:WORLD.mi};
+      if(GH){if(PH===CLIMB)return{check:PH.check};if(PH===CHESS)return{B:PH.B,caps:PH.caps,games:PH.games,cr:PH.cr,elo:PH.elo};if(PH===RISK)return{o:PH.o,a:PH.a,round:PH.round}}
+    }catch(e){}return null}
+    function save(){if(finished||!WHO.last||!T0)return;sv({who:WHO,first:[...FIRST],tried:[...TRIED],gi,pi,el:Date.now()-T0,qi:GH?QI:null,mode:GH?MODES.findIndex(m=>m.name===MODE_NAME):null,x:extra()})}
+    function apply(x){if(!x)return;try{
+      if(has("WORLD")&&PH===WORLD&&x.mi!=null){WORLD.cut=null;WORLD.mi=x.mi;WORLD.si=-1;WORLD.weapon=(x.mi===2||x.mi===3);WORLD.night=x.mi>=8;WORLD.next()}
+      if(GH&&PH===CLIMB&&x.check){PH.check=x.check;PH.respawn();PH.ANKH.forEach((a,k)=>{if(k<QI)a.got=true})}
+      if(GH&&PH===CHESS&&x.B){PH.B=x.B;PH.caps=x.caps||{w:[],b:[]};PH.games=x.games||1;if(x.cr)PH.cr=x.cr;if(x.elo)PH.elo=x.elo}
+      if(GH&&PH===RISK&&x.o){PH.o=x.o;PH.a=x.a;PH.round=x.round}
+    }catch(e){}}
+    const oIntro=intro;intro=function(g){gi=g||0;pi=0;const r=oIntro.apply(this,arguments);save();return r};
+    const oSP=startPhase;startPhase=function(i){if(pending&&i===0){i=pending.pi||0}pi=i;const r=oSP(i);if(pending){const x=pending.x;pending=null;apply(x)}save();return r};
+    const oAsk=ask;ask=function(i,done){if(skipping&&TRIED.has(i)){setTimeout(done,0);return}return oAsk(i,function(){save();return done.apply(this,arguments)})};
+    if(has("results")){const oRes=results;results=function(){finished=true;clr();return oRes.apply(this,arguments)}}
+    setInterval(save,3000);
+    const s=ld();
+    if(s&&s.who&&s.tried){prompt(s.who.first,s.tried.length,()=>{
+      Object.assign(WHO,s.who);FIRST.clear();s.first.forEach(x=>FIRST.add(x));TRIED.clear();s.tried.forEach(x=>TRIED.add(x));T0=Date.now()-(s.el||0);skipping=true;
+      const ov=document.getElementById("ov");if(ov){ov.hidden=true;ov.innerHTML=""}
+      if(GH&&s.mode!=null&&s.mode>=0){MODE_NAME=MODES[s.mode].name;GAME=GAMES[s.mode];QI=s.qi||0;pending={pi:0,x:s.x};
+        card(`<h2>WELCOME BACK</h2><h1>${MODE_NAME}</h1><p>You've answered ${s.tried.length} of ${QS.length} questions. Keep going!</p>`,"KEEP GOING ▶",()=>startPhase(0))}
+      else{pending={pi:s.pi||0,x:s.x};intro(s.gi||0)}})}
+    return}
+
+  /* ---------- family 2: Nile Quest / Isis's Quest (S, hero, npcs, toStart) ---------- */
+  const G2=globalThis.NQ||globalThis.IQ||null;
+  if(has("toStart")&&G2&&G2.S&&G2.S.cleared){const S=G2.S,hero=G2.hero,npcs=G2.npcs;
+    function save(){try{if(finished||!S.startTime||S.mode==="won"||S.mode==="title")return;const z=Math.min(6,Math.max(S.zone||1,...[...S.cleared].map(c=>c+1)));
+      sv({who:S.who,ft:S.firstTry,tried:[...S.tried],cleared:[...S.cleared],scarabs:[...S.scarabs],sb:S.sentBack,zone:z,talked:npcs.filter(n=>n.talked).map(n=>n.id),el:Date.now()-S.startTime})}catch(e){}}
+    setInterval(()=>{if(S.mode==="won"){finished=true;clr()}else save()},3000);
+    const s=ld();
+    if(s&&s.who){prompt(s.who.first,(s.tried||[]).length,()=>{try{
+      S.who=s.who;S.firstTry=s.ft||0;S.tried=new Set(s.tried||[]);S.cleared=new Set(s.cleared||[]);S.scarabs=new Set(s.scarabs||[]);S.sentBack=s.sb||0;
+      npcs.forEach(n=>{n.talked=(s.talked||[]).includes(n.id)});S.startTime=Date.now()-(s.el||0);
+      qclose();const pb=document.getElementById("pbody");if(pb)pb.innerHTML="";const hd=document.getElementById("hud");if(hd)hd.hidden=false;
+      const z=s.zone||1;toStart(z);hud();showBanner(z);idle()}catch(e){console.log(e)}})}
+    return}
+
+  /* ---------- family 3: Osiris Part 1 (P, load(page)) ---------- */
+  if(has("load")&&has("P")&&P.scores){let page=1;
+    function save(){if(finished||!P.t0||!P.last)return;sv({p:{last:P.last,first:P.first,section:P.section,scores:P.scores},page,el:Date.now()-P.t0})}
+    const oL=load;load=function(n){page=n;const r=oL(n);save();return r};
+    addEventListener("message",()=>setTimeout(save,50));
+    if(has("results")){const oRes=results;results=function(){finished=true;clr();return oRes.apply(this,arguments)}}
+    setInterval(save,3000);
+    const s=ld();
+    if(s&&s.p){const n=Object.keys(s.p.scores||{}).length*4;prompt(s.p.first,n,()=>{Object.assign(P,s.p);P.t0=Date.now()-(s.el||0);const st=document.getElementById("start");if(st)st.hidden=true;load(s.page||1)})}
+    return}
+})();
+</script>
+<a href="https://robotz4good.github.io/gameshelf.html" style="position:fixed;left:10px;bottom:10px;z-index:2147483646;background:#1f3a52;color:#fff;font:700 14px system-ui,sans-serif;padding:7px 12px;border-radius:10px;text-decoration:none">&larr; Game Shelf</a></body></html>

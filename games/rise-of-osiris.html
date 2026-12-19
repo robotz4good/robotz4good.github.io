@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<script>/* robotz4good public copy: play freely, but nothing is sent to the class Google Form */
+(function(){var F=/docs\.google\.com\/forms|forms\.gle/;
+ function note(){var d=document.getElementById('r4gnote');if(!d){d=document.createElement('div');d.id='r4gnote';d.style.cssText='position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:2147483647;background:rgba(20,18,30,.88);color:#fff;font:700 16px system-ui,sans-serif;padding:10px 16px;border-radius:12px;max-width:90vw;text-align:center';(document.body||document.documentElement).appendChild(d)}
+  d.textContent='Demo copy: scores are not sent anywhere.';d.style.display='block';clearTimeout(note.t);note.t=setTimeout(function(){d.style.display='none'},3500)}
+ var f0=window.fetch;window.fetch=function(u,o){try{if(F.test(String(u&&u.url||u))){note();return Promise.resolve(new Response(null,{status:200}))}}catch(e){}return f0.apply(this,arguments)};
+ var o0=window.open;window.open=function(u){if(u&&F.test(String(u))){note();return null}return o0.apply(this,arguments)};
+ if(navigator.sendBeacon){var b0=navigator.sendBeacon.bind(navigator);navigator.sendBeacon=function(u,d){if(F.test(String(u))){note();return true}return b0(u,d)}}
+ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href]');if(a&&F.test(a.href)){e.preventDefault();e.stopPropagation();note()}},true);
+ document.addEventListener('submit',function(e){var f=e.target;if(f&&F.test(f.action||'')){e.preventDefault();note()}},true);
+})();
+</script><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Osiris Myth: Rise of Osiris</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Press+Start+2P&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#140e28;font-family:'Atkinson Hyperlegible',sans-serif}
+[hidden]{display:none!important}
+#fit{position:fixed;left:0;top:0;overflow:hidden;contain:strict}
+#stage{position:absolute;left:0;top:0;width:1280px;height:720px;transform-origin:0 0;overflow:hidden;background:#140e28}
+#cv{display:block;width:1280px;height:720px;touch-action:none}
+#ov{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(14,8,30,.45);backdrop-filter:blur(2px);z-index:20}
+.card{width:820px;max-height:640px;overflow:auto;background:#fffaf0;border-radius:28px;padding:26px 32px;box-shadow:0 18px 50px rgba(0,0,0,.45),0 0 0 6px rgba(255,210,58,.85);color:#2a1a3a;font-size:20px;line-height:1.4;animation:pop .35s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+.card h1{font:800 44px/1.05 'Baloo 2',sans-serif;margin:0 0 4px;color:#6a2ab0}.card h2{font:800 20px 'Baloo 2',sans-serif;margin:0 0 12px;color:#d0602a;letter-spacing:.04em}
+.card p{margin:0 0 10px}
+.qh{font:800 16px 'Baloo 2',sans-serif;color:#d0602a;letter-spacing:.08em}.qq{font:700 26px/1.3 'Atkinson Hyperlegible',sans-serif;margin:4px 0 14px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;font:700 19px/1.25 'Atkinson Hyperlegible',sans-serif;padding:14px 16px;border:none;border-radius:18px;background:linear-gradient(#ffffff,#efe6ff);box-shadow:0 5px 0 #c8b8e8,0 6px 14px rgba(60,20,120,.15);cursor:pointer;color:#2a1a3a;transition:transform .08s}
+.opt span{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#6a2ab0;color:#fff;font:800 18px 'Baloo 2',sans-serif}
+.opt:hover:not(:disabled){transform:translateY(-2px)}.opt:disabled{cursor:default}
+.opt.right{background:linear-gradient(#c8ffd8,#7de8a0);box-shadow:0 5px 0 #3aa86a}.opt.wrong{background:linear-gradient(#ffd0d0,#ff9a9a);box-shadow:0 5px 0 #c84a4a;opacity:.85}
+.fbk{margin:14px 0 8px;padding:12px 16px;border-radius:16px;font-size:18px}.fbk.yes{background:#e2ffe9}.fbk.no{background:#ffecec}
+.fbk blockquote{margin:8px 0 0;padding:10px 14px;background:#fff8e6;border-left:6px solid #f0b030;border-radius:8px;font-style:italic}
+.big{font:800 22px 'Baloo 2',sans-serif;padding:12px 26px;border:none;border-radius:999px;cursor:pointer;color:#fff;background:linear-gradient(#ff9a3a,#e05a1a);box-shadow:0 6px 0 #a83a0a,0 10px 20px rgba(200,80,20,.35)}
+.big:active{transform:translateY(4px);box-shadow:0 2px 0 #a83a0a}
+.big.go{display:block;margin:6px 0 0 auto}.row{display:flex;justify-content:flex-end;gap:12px;margin-top:8px}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px}
+.form label{font:800 16px 'Baloo 2',sans-serif;color:#6a2ab0}
+.form input{font:700 20px 'Atkinson Hyperlegible',sans-serif;padding:10px 14px;border:3px solid #d8c8f0;border-radius:14px;outline:none}.form input:focus{border-color:#6a2ab0}
+.secs{grid-column:1/3;display:flex;gap:10px}.sec{font:800 20px 'Baloo 2',sans-serif;padding:8px 18px;border:none;border-radius:14px;background:#efe6ff;box-shadow:0 4px 0 #c8b8e8;cursor:pointer;color:#2a1a3a}.sec.on{background:#6a2ab0;color:#fff;box-shadow:0 4px 0 #3a1a70}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:10px 0}.tile{background:#f4ecff;border-radius:16px;padding:10px 12px;text-align:center}.tile b{display:block;font:800 30px 'Baloo 2',sans-serif;color:#6a2ab0}
+.meme{position:absolute;z-index:15;transform:rotate(var(--r));animation:memein .45s cubic-bezier(.2,1.6,.4,1);cursor:pointer;filter:drop-shadow(0 12px 22px rgba(0,0,0,.5))}
+.meme img{width:100%;display:block;border:8px solid #fff;border-radius:6px}
+.meme.out{transition:transform .35s,opacity .35s;opacity:0;transform:rotate(var(--r)) scale(.5)}
+@keyframes memein{from{transform:rotate(calc(var(--r)*3)) scale(.2);opacity:0}to{transform:rotate(var(--r)) scale(1);opacity:1}}
+#fs{position:absolute;right:14px;bottom:12px;z-index:25;font:800 14px 'Baloo 2',sans-serif;padding:6px 14px;border:none;border-radius:999px;background:rgba(20,14,40,.7);color:#ffd23a;cursor:pointer}
+.poster{display:inline-block;background:#f3e2b4;border:6px solid #8a5a20;padding:14px 22px;transform:rotate(-2deg);box-shadow:0 10px 24px rgba(0,0,0,.35);animation:shake .6s 2}
+.poster h1{font:800 64px/1 'Baloo 2',sans-serif;color:#b01a1a;margin:0;letter-spacing:.06em}
+.poster img{width:150px;display:block;margin:6px auto;filter:grayscale(.3) sepia(.4)}
+@keyframes shake{0%,100%{transform:rotate(-2deg)}25%{transform:rotate(3deg) scale(1.04)}75%{transform:rotate(-5deg)}}
+html,body{background:#ffffff!important}
+</style></head><body>
+<div id="fit"><div id="stage"><canvas id="cv"></canvas><div id="ov" hidden></div><button id="fs">FULL SCREEN</button></div></div>
+<script>
+const PAGE_SRC="<!DOCTYPE html>\n"+document.documentElement.outerHTML;
+/* ================= ENGINE: smooth 2010s mobile-game look ================= */
+const W=1280,H=720,Q=1.5; /* logical size; canvas backing is 1920x1080 */
+const $=id=>document.getElementById(id);
+const cv=$("cv");let X=cv.getContext("2d");cv.width=W*Q;cv.height=H*Q;
+let NOW=0;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t,ease=t=>t<0?0:t>1?1:t*t*(3-2*t),easeOut=t=>1-Math.pow(1-clamp(t,0,1),3);
+const back=t=>{t=clamp(t,0,1);const c=1.7;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2)};
+const rand=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function hex(h){h=h.replace("#","");return [0,2,4].map(i=>parseInt(h.slice(i,i+2),16))}
+function mix(a,b,t){const A=hex(a),B=hex(b);return "#"+A.map((v,i)=>Math.round(v+(B[i]-v)*clamp(t,0,1)).toString(16).padStart(2,"0")).join("")}
+const dk=(c,t=.2)=>mix(c,"#000000",t),lt=(c,t=.25)=>mix(c,"#ffffff",t);
+
+/* ---------- shapes ---------- */
+function rr(x,y,w,h,r,f){X.fillStyle=f;X.beginPath();X.roundRect(x,y,w,h,Math.min(r,Math.abs(w)/2,Math.abs(h)/2));X.fill()}
+function circ(x,y,r,f){X.fillStyle=f;X.beginPath();X.arc(x,y,Math.max(.1,r),0,7);X.fill()}
+function ell(x,y,rx,ry,f,rot=0){X.fillStyle=f;X.beginPath();X.ellipse(x,y,Math.max(.1,rx),Math.max(.1,ry),rot,0,7);X.fill()}
+function poly(p,f){X.fillStyle=f;X.beginPath();p.forEach(([x,y],i)=>i?X.lineTo(x,y):X.moveTo(x,y));X.closePath();X.fill()}
+function lg(x0,y0,x1,y1,stops){const g=X.createLinearGradient(x0,y0,x1,y1);stops.forEach((c,i)=>g.addColorStop(i/(stops.length-1),c));return g}
+function rg(x,y,r0,r1,stops){const g=X.createRadialGradient(x,y,r0,x,y,r1);stops.forEach((c,i)=>g.addColorStop(i/(stops.length-1),c));return g}
+function shadow(x,y,rx,ry=rx*.28,a=.28){X.fillStyle=rg(x,y,0,rx,[`rgba(20,10,30,${a})`,"rgba(20,10,30,0)"]);X.beginPath();X.ellipse(x,y,rx,ry,0,0,7);X.fill()}
+function text(s,x,y,o={}){X.save();X.font=`${o.w||800} ${o.size||28}px ${o.font||"'Baloo 2','Atkinson Hyperlegible',sans-serif"}`;X.textAlign=o.align||"center";X.textBaseline="middle";
+  if(o.stroke){X.lineJoin="round";X.lineWidth=o.sw||6;X.strokeStyle=o.stroke;X.strokeText(s,x,y)}X.fillStyle=o.color||"#fff";X.fillText(s,x,y);X.restore()}
+
+/* ---------- scenery ---------- */
+function sky(c0,c1,y1=H){X.fillStyle=lg(0,0,0,y1,[c0,c1]);X.fillRect(0,0,W,y1)}
+function sun(x,y,r){X.fillStyle=rg(x,y,r*.6,r*3.2,["rgba(255,240,180,.55)","rgba(255,220,120,0)"]);X.fillRect(x-r*3.2,y-r*3.2,r*6.4,r*6.4);circ(x,y,r,lg(x,y-r,x,y+r,["#fff6c8","#ffc93a"]))}
+function cloud(x,y,s=1,a=.9){X.globalAlpha=a;[[0,0,46],[40,-14,40],[80,0,44],[38,10,48]].forEach(([dx,dy,r])=>ell(x+dx*s,y+dy*s,r*s,r*.62*s,"#ffffff"));X.globalAlpha=1}
+function hills(y,c,amp=30,f=.006,ph=0){X.fillStyle=c;X.beginPath();X.moveTo(0,H);for(let x=0;x<=W;x+=16)X.lineTo(x,y-amp*(.5+.5*Math.sin(x*f+ph))-amp*.4*Math.sin(x*f*2.3+ph*2));X.lineTo(W,H);X.fill()}
+function river(y,h,t=NOW,c0="#3bb3f0",c1="#1a70c8"){X.fillStyle=lg(0,y,0,y+h,[c0,c1]);X.fillRect(0,y,W,h);X.strokeStyle="rgba(255,255,255,.55)";X.lineWidth=2.4;X.lineCap="round";
+  for(let i=0;i<22;i++){const xx=((i*137+t*40)%(W+120))-60,yy=y+12+((i*53)%Math.max(10,h-24));X.beginPath();X.moveTo(xx,yy);X.quadraticCurveTo(xx+14,yy-5,xx+28,yy);X.stroke()}}
+function palm(x,y,s=1,t=NOW){const sw=Math.sin(t*1.2+x)*.06;X.save();X.translate(x,y);X.scale(s,s);
+  X.strokeStyle="#8a5a30";X.lineWidth=12;X.lineCap="round";X.beginPath();X.moveTo(0,0);X.quadraticCurveTo(10,-60,4,-120);X.stroke();X.strokeStyle="#a8743e";X.lineWidth=4;for(let i=1;i<7;i++){X.beginPath();X.moveTo(-5+i*.6,-i*17);X.lineTo(9+i*.6,-i*17-3);X.stroke()}
+  X.translate(4,-122);X.rotate(sw);for(let k=0;k<7;k++){X.save();X.rotate(-2.9+k*.85);ell(34,0,38,10,k%2?"#3fae48":"#2f9440",.2);X.restore()}circ(0,6,7,"#7a4a20");X.restore()}
+function papyrus(x,y,h,s=1,t=NOW){const sw=Math.sin(t*1.4+x*.05)*6*s;X.strokeStyle="#3a9a40";X.lineWidth=4*s;X.beginPath();X.moveTo(x,y);X.quadraticCurveTo(x+sw*.5,y-h*.5,x+sw,y-h);X.stroke();
+  X.fillStyle="#6ccf52";X.beginPath();X.moveTo(x+sw,y-h);for(let k=-4;k<=4;k++)X.lineTo(x+sw+k*5*s,y-h-14*s+Math.abs(k)*2*s);X.closePath();X.fill()}
+function hut(x,y,s=1){X.save();X.translate(x,y);X.scale(s,s);shadow(0,2,60,12);rr(-46,-62,92,62,10,lg(0,-62,0,0,["#e2b57a","#c08a4e"]));rr(-52,-74,104,18,9,"#9c6a38");rr(-14,-36,28,36,12,"#5a3418");rr(16,-50,18,16,4,"#5a3418");X.restore()}
+function tent(x,y,s=1,c="#c86a3a"){X.save();X.translate(x,y);X.scale(s,s);shadow(0,2,50,10);poly([[-44,0],[0,-66],[44,0]],c);poly([[0,-66],[44,0],[10,0]],dk(c,.18));poly([[-8,0],[0,-26],[8,0]],"#3a1e10");X.restore()}
+function temple(x,y,s=1){X.save();X.translate(x,y);X.scale(s,s);shadow(0,4,230,22);rr(-210,-30,420,30,4,"#d8b47a");rr(-190,-200,380,172,6,lg(0,-200,0,-30,["#f4dca8","#d8b47a"]));
+  for(let i=0;i<6;i++){const cx=-160+i*64;rr(cx-14,-190,28,160,6,"#fbe8bc");rr(cx-18,-198,36,12,4,"#2fa0b0");rr(cx-14,-150,28,5,2,"#d03a2a")}
+  poly([[-220,-200],[0,-250],[220,-200]],"#e8c88a");rr(-220,-206,440,10,4,"#c09050");circ(0,-224,14,"#ffc93a");X.restore()}
+function sparkle(x,y,r,a=1){X.globalAlpha=a;X.fillStyle="#fffbe0";X.beginPath();for(let k=0;k<8;k++){const ang=k*Math.PI/4,rad=k%2?r*.35:r;X.lineTo(x+Math.cos(ang)*rad,y+Math.sin(ang)*rad)}X.closePath();X.fill();X.globalAlpha=1}
+
+/* the beautiful box: wood, gold and lapis, sized to fit Osiris (len = inside length) */
+function box(x,y,len,o={}){const h=o.h||46,lid=o.lid??1,open=o.open||0;X.save();X.translate(x,y);if(o.rot)X.rotate(o.rot);
+  shadow(0,6,len*.6,14);
+  rr(-len/2-10,-h,len+20,h,10,lg(0,-h,0,0,["#b47a3e","#7a4a20"]));
+  for(let i=0;i<6;i++){const bx=-len/2+12+i*(len-24)/5;circ(bx,-h/2,7,"#2a5ad0");circ(bx,-h/2,3.5,"#ffd23a")}
+  rr(-len/2-10,-h,len+20,7,4,"#ffd23a");rr(-len/2-10,-8,len+20,6,3,"#ffd23a");
+  if(lid>0){X.save();X.translate(-len/2-12,-h);X.rotate(-open*1.2);rr(0,-14,len+24,16,8,lg(0,-14,0,2,["#e0a050","#9c6a30"]));
+    for(let i=0;i<5;i++)poly([[22+i*(len-20)/4,-11],[30+i*(len-20)/4,-3],[14+i*(len-20)/4,-3]],"#ffd23a");X.restore()}
+  if(o.glow){X.globalCompositeOperation="lighter";X.fillStyle=rg(0,-h/2,10,len*.8,["rgba(255,220,120,.35)","rgba(255,220,120,0)"]);X.fillRect(-len,-h-len*.5,len*2,len*1.2);X.globalCompositeOperation="source-over"}
+  X.restore()}
+
+/* ---------- chibi characters: (x,y) = feet, height about 120*s ---------- */
+const LOOK={
+ osiris:{skin:"#54b860",cloth:"#f6f2e6",head:"osiris"},
+ set:{skin:"#c0503a",cloth:"#6a1e22",head:"set"},
+ isis:{skin:"#d9955c",cloth:"#2f62d8",head:"isis",dress:1},
+ thoth:{skin:"#d9955c",cloth:"#f6f2e6",head:"ibis"},
+ nomad:{skin:"#c98a52",cloth:"#a8763e",head:"wrap"},
+ citizen:{skin:"#c98a52",cloth:"#f6f2e6",head:"hair"},
+ woman:{skin:"#d9955c",cloth:"#e8e0c8",head:"long",dress:1},
+ plotter:{skin:"#8a5a40",cloth:"#2a2236",head:"hood"},
+ artisan:{skin:"#b8784a",cloth:"#f0e6d0",head:"hair"},
+ foreign:{skin:"#e0b090",cloth:"#7a9ad0",head:"curly"},
+ mourn:{skin:"#d9955c",cloth:"#3a3a4a",head:"isis",dress:1},
+ nephthys:{skin:"#d9955c",cloth:"#6a2ab0",head:"long",dress:1},
+ horus:{skin:"#c98a52",cloth:"#f6f2e6",head:"hair"},
+};
+function toon(x,y,kind,o={}){
+  const L={...LOOK[kind],...(o.look||{})},s=o.s||1,dir=o.dir||1,t=o.t??NOW,hs=o.hs||1;
+  const walk=o.walk?Math.sin(t*10):0,bob=o.still?0:Math.sin(t*3+x*.01)*1.6+Math.abs(walk)*2;
+  X.save();X.globalAlpha=o.alpha??1;X.translate(x,y);
+  if(o.lie){X.rotate(-Math.PI/2*o.lie)}
+  shadow(0,0,30*s,8*s);
+  X.scale(s*dir,s*hs);
+  const sk=L.skin,cl=L.cloth;
+  /* legs */
+  if(!L.dress){rr(-11+walk*3,-30,9,30,4.5,dk(sk,.06));rr(2-walk*3,-30,9,30,4.5,dk(sk,.16));ell(-7+walk*3,-1,7,3.5,"#5a3418");ell(7-walk*3,-1,7,3.5,"#4a2a12")}
+  /* body */
+  if(L.dress){X.fillStyle=lg(0,-74,0,0,[lt(cl,.15),dk(cl,.15)]);X.beginPath();X.moveTo(-15,-72);X.lineTo(15,-72);X.quadraticCurveTo(24,-30,22,0);X.lineTo(-22,0);X.quadraticCurveTo(-24,-30,-15,-72);X.fill()}
+  else{rr(-15,-74,30,30,12,lg(0,-74,0,-44,[lt(sk,.1),sk]));X.fillStyle=lg(0,-46,0,-24,[cl,dk(cl,.12)]);X.beginPath();X.moveTo(-16,-47);X.lineTo(16,-47);X.lineTo(19,-25);X.quadraticCurveTo(0,-21,-19,-25);X.closePath();X.fill();rr(-17,-49,34,6,3,"#f2c23a")}
+  if(L.head==="hood"){X.fillStyle=lg(0,-80,0,0,["#3a3048","#16121e"]);X.beginPath();X.moveTo(-18,-78);X.lineTo(18,-78);X.lineTo(24,0);X.lineTo(-24,0);X.fill()}
+  /* collar */
+  if(L.head!=="hood"&&!o.noCollar){[["#2f8ae0",15],["#f2c23a",11.5],["#d03a2a",8]].forEach(([c,r])=>{X.strokeStyle=c;X.lineWidth=3.4;X.beginPath();X.arc(0,-76,r,.15*Math.PI,.85*Math.PI);X.stroke()})}
+  /* arms */
+  const arm=o.arms||"down",ac=L.head==="hood"?"#2a2236":sk;
+  const A=(px,py,ang,len=26)=>{X.save();X.translate(px,py);X.rotate(ang);rr(-4.5,0,9,len,4.5,ac);circ(0,len,5.6,ac);X.restore()};
+  const sw=o.walk?walk*.35:Math.sin(t*2+x)*.05;
+  if(arm==="down"){A(-16,-70,.18+sw);A(16,-70,-.18-sw)}
+  else if(arm==="up"){A(-16,-72,2.7+Math.sin(t*8)*.15);A(16,-72,-2.7-Math.sin(t*8)*.15)}
+  else if(arm==="out"){A(-16,-70,.2);A(16,-70,-1.45)}
+  else if(arm==="hold"){A(-16,-70,.3);A(14,-68,-1.1,22)}
+  else if(arm==="cross"){A(-16,-70,.12,14);A(16,-70,-.12,14);rr(-17,-58,34,9,4.5,ac);circ(-12,-53.5,5,ac);circ(12,-53.5,5,ac)}
+  else if(arm==="cheer"){A(-16,-72,2.4+Math.sin(t*10)*.2);A(16,-70,-.3)}
+  if(o.prop==="crook"){X.strokeStyle="#f2c23a";X.lineWidth=4;X.lineCap="round";X.beginPath();X.moveTo(26,-40);X.lineTo(30,-96);X.arc(37,-96,7,Math.PI,0);X.stroke()}
+  if(o.prop==="harp"){X.strokeStyle="#c08a3a";X.lineWidth=5;X.beginPath();X.moveTo(18,-30);X.quadraticCurveTo(48,-60,30,-96);X.stroke();X.strokeStyle="rgba(255,255,255,.8)";X.lineWidth=1;for(let i=0;i<5;i++){X.beginPath();X.moveTo(20+i*3,-34-i*2);X.lineTo(26+i*1.5,-90+i*8);X.stroke()}}
+  if(o.prop==="rope"){X.strokeStyle="#d8b070";X.lineWidth=3;X.beginPath();X.arc(26,-46,9,0,7);X.stroke()}
+  if(o.prop==="tablet"){rr(14,-82,22,30,4,"#d8d0c0");for(let i=0;i<4;i++)rr(18,-76+i*6,14,2,1,"#6a6a7a")}
+  if(o.prop==="baby"){ell(18,-56,13,9,"#f6f2e6");circ(26,-62,8,"#d9955c")}
+  /* head */
+  head(L,o,t);
+  X.restore();
+  if(o.label)tag(o.label,x,y-(o.lh||158)*s*hs,o.lcol);
+}
+function eyes(cx,cy,o={}){const sh=o.shut;[[-9,0],[9,0]].forEach(([dx])=>{if(sh){X.strokeStyle="#2a1810";X.lineWidth=2.6;X.beginPath();X.arc(cx+dx,cy+1,5,.15*Math.PI,.85*Math.PI);X.stroke();return}
+  ell(cx+dx,cy,6,7,"#ffffff");circ(cx+dx+1.5,cy+1,4,o.iris||"#2a1810");circ(cx+dx+2.6,cy-1,1.4,"#ffffff");X.strokeStyle="#1a0e0a";X.lineWidth=2.2;X.beginPath();X.moveTo(cx+dx-7,cy-4);X.quadraticCurveTo(cx+dx,cy-9,cx+dx+7,cy-4);X.lineTo(cx+dx+11,cy-6);X.stroke()})}
+function mouth(cx,cy,m){X.strokeStyle="#7a2a1a";X.lineWidth=2.6;X.lineCap="round";X.beginPath();if(m==="sad")X.arc(cx,cy+6,6,1.15*Math.PI,1.85*Math.PI);else if(m==="o"){circ(cx,cy+2,4,"#7a2a1a");return}else if(m==="grin"){X.arc(cx,cy-1,8,.15*Math.PI,.85*Math.PI)}else X.arc(cx,cy-2,6,.2*Math.PI,.8*Math.PI);X.stroke()}
+function head(L,o,t){
+  const hy=-104,sk=L.skin,k=L.head,blush=()=>{X.globalAlpha=.35;ell(-16,hy+10,6,4,"#ff7a8a");ell(16,hy+10,6,4,"#ff7a8a");X.globalAlpha=1};
+  if(k==="ibis"){circ(0,hy,24,lg(0,hy-24,0,hy+24,["#2a2830","#0e0c12"]));X.strokeStyle="#16141a";X.lineWidth=7;X.lineCap="round";X.beginPath();X.moveTo(16,hy+2);X.quadraticCurveTo(44,hy+4,52,hy+34);X.stroke();ell(6,hy-4,6,7,"#ffffff");circ(8,hy-3,3.4,"#1a1010");rr(-26,hy-8,10,40,5,"#2f62d8");return}
+  if(k==="set"){circ(0,hy,24,lg(0,hy-24,0,hy+24,[lt(sk,.1),dk(sk,.1)]));X.fillStyle=sk;X.beginPath();X.moveTo(10,hy-6);X.quadraticCurveTo(44,hy-6,50,hy+14);X.quadraticCurveTo(30,hy+16,12,hy+10);X.fill();
+    rr(-12,hy-56,9,38,4,sk);rr(4,hy-56,9,38,4,dk(sk,.15));rr(-15,hy-60,15,8,4,sk);rr(1,hy-60,15,8,4,dk(sk,.15));
+    ell(8,hy-4,6.5,5,"#ffe14a");circ(10,hy-4,2.6,"#2a0a0a");X.strokeStyle="#3a0a0a";X.lineWidth=3;X.beginPath();X.moveTo(0,hy-12);X.lineTo(16,hy-8);X.stroke();
+    if(o.mood==="grin"){X.strokeStyle="#3a0a0a";X.lineWidth=2.5;X.beginPath();X.moveTo(24,hy+10);X.quadraticCurveTo(36,hy+14,46,hy+10);X.stroke()}return}
+  /* human-type heads */
+  if(k==="isis"||k==="long"){rr(-30,hy-18,14,46,7,"#1a1426");rr(16,hy-18,14,46,7,"#1a1426")}
+  circ(0,hy,26,lg(0,hy-26,0,hy+26,[lt(sk,.12),dk(sk,.06)]));
+  ell(-26,hy+2,5,7,dk(sk,.06));
+  eyes(2,hy+2,{shut:o.sleep||o.shut});blush();mouth(4,hy+14,o.mood||(o.sleep?"o":"smile"));
+  if(o.tears){X.fillStyle="#7ad0ff";for(const dx of [-8,12]){const ty=(t*40+dx*3)%22;ell(dx,hy+10+ty,2.4,3.6,"#7ad0ff")}}
+  if(k==="hair"){X.fillStyle="#1a1426";X.beginPath();X.arc(0,hy-4,27,Math.PI*1.02,Math.PI*1.98);X.lineTo(27,hy+4);X.lineTo(20,hy-6);X.lineTo(-20,hy-6);X.lineTo(-27,hy+6);X.fill()}
+  if(k==="isis"||k==="long"){X.fillStyle="#1a1426";X.beginPath();X.arc(0,hy-4,28,Math.PI,0);X.lineTo(28,hy-4);X.lineTo(-28,hy-4);X.fill();rr(-28,hy-12,56,7,3,"#f2c23a")}
+  if(k==="isis"){rr(-10,hy-54,20,24,4,"#f2c23a");rr(-10,hy-54,10,12,3,"#2f62d8");rr(-14,hy-34,28,6,3,"#2f62d8");if(o.lockCut!==undefined&&!o.lockCut)rr(20,hy-6,9,40,4,"#1a1426")}
+  if(k==="wrap"){X.fillStyle=L.wrap||"#e8dcc0";X.beginPath();X.arc(0,hy-4,28,Math.PI,0);X.lineTo(30,hy+18);X.lineTo(22,hy+18);X.lineTo(22,hy-6);X.lineTo(-22,hy-6);X.lineTo(-30,hy+22);X.fill();rr(-28,hy-12,56,6,3,dk(L.wrap||"#e8dcc0",.2))}
+  if(k==="hood"){X.fillStyle="#2a2236";X.beginPath();X.arc(0,hy-2,32,Math.PI*.95,Math.PI*2.05);X.lineTo(30,hy+24);X.lineTo(-30,hy+24);X.fill();ell(0,hy+4,20,18,"#0e0a14");circ(-7,hy+2,3,"#ffd23a");circ(9,hy+2,3,"#ffd23a")}
+  if(k==="curly"){for(let i=0;i<9;i++)circ(-24+i*6,hy-22+Math.sin(i)*3,9,"#6a3a1a")}
+  if(k==="osiris"){X.fillStyle="#f6f2e6";X.beginPath();X.moveTo(-14,hy-20);X.quadraticCurveTo(-16,hy-62,0,hy-78);X.quadraticCurveTo(16,hy-62,14,hy-20);X.fill();
+    X.fillStyle="#e2dccc";X.beginPath();X.moveTo(0,hy-78);X.quadraticCurveTo(16,hy-62,14,hy-20);X.lineTo(4,hy-20);X.fill();
+    for(const s of [-1,1]){X.fillStyle="#f6f2e6";X.beginPath();X.moveTo(s*14,hy-22);X.quadraticCurveTo(s*30,hy-50,s*24,hy-74);X.lineTo(s*16,hy-48);X.fill()}circ(0,hy-80,5,"#f2c23a");
+    rr(-4,hy+24,8,14,4,"#3a2210")}
+}
+/* name tags */
+function tag(s,x,y,col="#ffd23a"){X.save();X.font="800 19px 'Baloo 2','Atkinson Hyperlegible',sans-serif";const w=X.measureText(s).width+24;x=clamp(x,w/2+6,W-w/2-6);y=Math.max(18,y);
+  X.shadowColor="rgba(0,0,0,.35)";X.shadowBlur=8;X.shadowOffsetY=3;rr(x-w/2,y-15,w,30,15,"rgba(20,14,40,.85)");X.shadowColor="transparent";X.strokeStyle=col;X.lineWidth=2.5;X.beginPath();X.roundRect(x-w/2,y-15,w,30,15);X.stroke();
+  X.fillStyle="#fff";X.textAlign="center";X.textBaseline="middle";X.fillText(s,x,y+1);X.restore()}
+
+/* ---------- juice: particles and floating text ---------- */
+const PARTS=[],POPS=[];
+function burst(x,y,cols,n=18,sp=6,g=.25){for(let i=0;i<n;i++){const a=Math.random()*6.28,v=rand(sp*.3,sp);PARTS.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-sp*.3,g,life:1,c:pick(cols),r:rand(3,7)})}}
+function pop(s,x,y,col="#ffd23a",size=34){POPS.push({s,x,y,col,t:0,size})}
+function juice(dt){
+  for(const p of PARTS){p.x+=p.vx*dt*60;p.y+=p.vy*dt*60;p.vy+=p.g*dt*60;p.life-=dt*1.1}
+  for(let i=PARTS.length-1;i>=0;i--)if(PARTS[i].life<=0)PARTS.splice(i,1);
+  for(const p of PARTS){X.globalAlpha=clamp(p.life,0,1);circ(p.x,p.y,p.r*clamp(p.life*1.5,0,1),p.c)}X.globalAlpha=1;
+  for(const p of POPS){p.t+=dt;const k=p.t/1.1;X.globalAlpha=1-clamp((k-.6)/.4,0,1);text(p.s,p.x,p.y-k*60,{size:p.size*(.6+.4*back(k*3)),color:p.col,stroke:"#2a1a3a",sw:7})}
+  X.globalAlpha=1;for(let i=POPS.length-1;i>=0;i--)if(POPS[i].t>1.1)POPS.splice(i,1);
+}
+
+/* ---------- HUD ---------- */
+function hud(title,instr,goal){
+  X.save();X.shadowColor="rgba(0,0,0,.3)";X.shadowBlur=10;X.shadowOffsetY=3;rr(16,14,W-32,52,26,"rgba(20,14,40,.72)");X.restore();
+  text(title,40,40,{align:"left",size:24,color:"#ffd23a"});X.font="800 24px 'Baloo 2',sans-serif";const tw=X.measureText(title).width,gw=goal?150:0,avail=W-32-tw-gw-80;
+  X.font="700 21px 'Baloo 2',sans-serif";const iw=X.measureText(instr).width,sz=Math.max(14,Math.min(21,21*avail/iw));text(instr,40+tw+30+avail/2,41,{size:sz,w:700,color:"#ffffff"});
+  if(goal){const [n,m,lab]=goal;text(m===""?`${lab||""} ${n}`:`${lab||""} ${n}/${m}`,W-44,40,{align:"right",size:24,color:"#7dffb0"})}
+}
+/* progress meter used by several games */
+function meter(x,y,w,v,col="#7dffb0"){rr(x,y,w,16,8,"rgba(20,14,40,.6)");rr(x+3,y+3,(w-6)*clamp(v,0,1),10,5,col)}
+
+/* ================= QUESTIONS (first option is right; the game scrambles) ================= */
+const QS=[
+ /* ---- LEVEL 1: INTO THE OTHER WORLD ---- */
+ {q:"Once Osiris was buried, who led Isis and Nephthys to the world of the dead?",o:["Horus","Thoth","Anubis","Re"],
+  why:"Horus prepared to do his part to return his father to life. He led Isis and Nephthys to the world of the dead.",p:"Once Osiris was properly buried, Horus prepared to do his part to return his father to life. He led Isis and Nephthys to the world of the dead, where they found Osiris."},
+ {q:"Who spoke the magical words of power that gave Osiris new life?",o:["Isis and Nephthys","Thoth and Horus","Re and Geb","Nut and Thoth"],
+  why:"The two goddesses, Isis and Nephthys, pronounced the magical words of power.",p:"Then the two goddesses pronounced the magical words of power that would bring Osiris new life."},
+ {q:"As Osiris slowly came back to life, what happened first?",o:["He began to breathe","He stood up and walked","He spoke to his son","He climbed to the gods"],
+  why:"First he began to breathe, then his eyelids fluttered, and then he moved his limbs.",p:"Gradually, the dead god came back to life; he began to breathe, his eyelids fluttered, and he moved his limbs."},
+ /* ---- LEVEL 2: A GIFT FROM HORUS ---- */
+ {q:"What did Horus give to his father?",o:["His eternal eye","His golden crown","His magic staff","His royal throne"],
+  why:"Horus removed his eternal eye and placed it in his father's mouth.",p:"Horus then removed his eternal eye, placed it in his father's mouth, and directed him to swallow it."},
+ {q:"What did Horus tell Osiris to do with the gift?",o:["Swallow it","Wear it","Bury it","Guard it"],
+  why:"Horus placed his eye in his father's mouth and directed him to swallow it.",p:"Horus then removed his eternal eye, placed it in his father's mouth, and directed him to swallow it."},
+ {q:"After he swallowed the eye, what could Osiris do again?",o:["See, speak, and walk","Fly, swim, and hide","Hear, smell, and taste","Run, jump, and climb"],
+  why:"Osiris immediately became much stronger and regained the ability to see, speak, and walk.",p:"Osiris immediately became much stronger and regained the ability to see, speak, and walk."},
+ /* ---- LEVEL 3: THE LADDER ---- */
+ {q:"Who helped Horus set up the very tall ladder?",o:["Re","Thoth","Geb","Nut"],
+  why:"With the help of Re, Horus set up a ladder so tall that it reached the world of the gods.",p:"With the help of Re, Horus set up a ladder so tall that it reached from the Other World up to the world of the gods above the earth."},
+ {q:"How far did the ladder reach?",o:["From the Other World to the gods","From the Nile up to the Moon","From Abydos to the top of a temple","From the desert to Re's boat"],
+  why:"The ladder reached from the Other World up to the world of the gods above the earth.",p:"With the help of Re, Horus set up a ladder so tall that it reached from the Other World up to the world of the gods above the earth."},
+ {q:"As Osiris climbed the ladder, who led the way and who came behind?",o:["Isis led and Nephthys followed","Horus led and Isis followed","Nephthys led and Thoth followed","Re led and Horus followed"],
+  why:"Osiris slowly climbed up to join the gods, with Isis leading the way and Nephthys behind him.",p:"Osiris slowly climbed up to join the gods, with Isis leading the way and Nephthys behind him."},
+ {q:"Once Osiris rejoined the gods, what did Re make him?",o:["King of the gods and the Other World","King of Upper and Lower Egypt","Keeper of the sun god's boat","Judge of the floods of the Nile"],
+  why:"Re made Osiris king of the gods and king of the Other World. Horus became king of Upper and Lower Egypt.",p:"Once Osiris had rejoined the gods, Re made him king of the gods and king of the Other World. Horus then became king of Upper and Lower Egypt in his father's place."}
+];
+const SLOTS=(()=>{for(;;){const c=[0,0,0,0],s=[];let ok=true;for(let i=0;i<QS.length;i++){const opts=[0,1,2,3].filter(k=>k!==s[i-1]&&c[k]<4);if(!opts.length){ok=false;break}const k=pick(opts);c[k]++;s.push(k)}if(ok)return s}})();
+function arrange(i){const q=QS[i],rest=shuffle(q.o.slice(1));rest.splice(SLOTS[i],0,q.o[0]);return rest}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+/* ================= OVERLAYS ================= */
+let PAUSE=false;const FIRST=new Set(),TRIED=new Set();
+function ask(i,done){PAUSE=true;const q=QS[i],ord=arrange(i);
+  const show=()=>{$("ov").innerHTML=`<div class="card qc"><div class="qh">QUESTION ${i+1} OF ${QS.length}</div><p class="qq">${esc(q.q)}</p>
+    <div class="opts">${ord.map((o,k)=>`<button class="opt" data-k="${k}"><span>${"ABCD"[k]}</span>${esc(o)}</button>`).join("")}</div><div id="fb"></div></div>`;$("ov").hidden=false;
+    $("ov").querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const ok=ord[+b.dataset.k]===q.o[0];if(!TRIED.has(i)){TRIED.add(i);if(ok)FIRST.add(i)}
+      $("ov").querySelectorAll(".opt").forEach(x=>x.disabled=true);
+      if(ok){b.classList.add("right");$("fb").innerHTML=`<div class="fbk yes"><b>${FIRST.has(i)?"Correct, first try!":"Correct!"}</b> ${esc(q.why)}</div><button class="big go" id="qn">CONTINUE</button>`;
+        burstHTML(b);$("qn").onclick=()=>{$("ov").hidden=true;$("ov").innerHTML="";PAUSE=false;done()};$("qn").focus()}
+      else{b.classList.add("wrong");$("fb").innerHTML=`<div class="fbk no"><b>Not quite.</b> Here is what the story says:<blockquote>${esc(q.p)}</blockquote></div><button class="big go" id="qn">TRY AGAIN</button>`;$("qn").onclick=show;$("qn").focus()}})};
+  show()}
+function askSeq(list,done){if(!list.length)return done();ask(list[0],()=>askSeq(list.slice(1),done))}
+function burstHTML(el){const r=el.getBoundingClientRect(),s=$("stage").getBoundingClientRect(),k=s.width/W;burst((r.left+r.width/2-s.left)/k,(r.top-s.top)/k,["#7dffb0","#ffd23a","#ffffff"],24,7)}
+function card(html,btn,cb){PAUSE=true;$("ov").innerHTML=`<div class="card">${html}<div class="row"><button class="big go" id="cgo">${btn}</button></div></div>`;$("ov").hidden=false;$("cgo").onclick=()=>{$("ov").hidden=true;$("ov").innerHTML="";PAUSE=false;cb()};$("cgo").focus()}
+/* ================= FRAMEWORK ================= */
+let GAME=null,PH=null,PI=0,BANNER=null;
+function startPhase(i){PI=i;PH=GAME.phases[i];PH.t=0;PH.fin=false;PH.init&&PH.init();BANNER={s:PH.title,t:0}}
+function finish(qs,delay=.6){if(!PH||PH.fin)return;PH.fin=true;setTimeout(()=>askSeq(qs,()=>{if(PI+1<GAME.phases.length)startPhase(PI+1);else GAME.done()}),delay*1000)}
+function toLogical(e){const r=cv.getBoundingClientRect();return {x:(e.clientX-r.left)/r.width*W,y:(e.clientY-r.top)/r.height*H}}
+let DOWN=false;
+cv.addEventListener("pointerdown",e=>{if(PAUSE||!PH)return;e.preventDefault();DOWN=true;cv.setPointerCapture(e.pointerId);const p=toLogical(e);PH.tap&&PH.tap(p.x,p.y)});
+cv.addEventListener("pointermove",e=>{if(PAUSE||!PH)return;const p=toLogical(e);PH.move&&PH.move(p.x,p.y,DOWN)});
+cv.addEventListener("pointerup",e=>{DOWN=false;if(PAUSE||!PH)return;const p=toLogical(e);PH.up&&PH.up(p.x,p.y)});
+cv.addEventListener("pointercancel",()=>{DOWN=false;PH&&PH.up&&PH.up(-1,-1)});
+addEventListener("keydown",e=>{if(e.target.tagName==="INPUT")return;if(PAUSE||!PH||!PH.key)return;if(["Space","ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(e.code))e.preventDefault();if(!e.repeat)PH.key(e.code,true)});
+addEventListener("keyup",e=>{if(PH&&PH.key)PH.key(e.code,false)});
+let last=0;function frame(ts){requestAnimationFrame(frame);const dt=Math.min(.05,(ts-last)/1000||0);last=ts;NOW+=dt;X.setTransform(Q,0,0,Q,0,0);
+  if(PH){if(!PAUSE){PH.t+=dt;PH.update&&PH.update(dt)}if(PH)PH.draw();juice(PAUSE?0:dt);
+    if(BANNER&&BANNER.s){BANNER.t+=PAUSE?0:dt;const k=BANNER.t;if(k<2.2){const a=k<.3?k/.3:k>1.8?(2.2-k)/.4:1;X.globalAlpha=a;X.fillStyle="rgba(20,14,40,.55)";X.fillRect(0,H/2-60,W,120);text(BANNER.s,W/2,H/2,{size:58,color:"#ffd23a",stroke:"#2a1a3a",sw:10});X.globalAlpha=1}}}
+  else{sky("#2a3a8a","#e0a060");}
+  }
+
+
+
+/* ================= A SIMPLE PHYSICS PLATFORMER, drawn in flat outlined shapes ================= */
+const G=1900,JUMP=760,SPEED=330;
+const INK="#16141c";
+function hitRect(a,r){return a.x+a.w/2>r.x&&a.x-a.w/2<r.x+r.w&&a.y+a.h/2>r.y&&a.y-a.h/2<r.y+r.h}
+function stroked(fn,fill,lw=3){X.fillStyle=fill;X.strokeStyle=INK;X.lineWidth=lw;X.beginPath();fn();X.fill();X.stroke()}
+function ngon(x,y,r,n,a,fill){stroked(()=>{for(let i=0;i<n;i++){const t=a+i*Math.PI*2/n;X.lineTo(x+Math.cos(t)*r,y+Math.sin(t)*r)}X.closePath()},fill)}
+function ankh(x,y,s,c){X.save();X.strokeStyle=c;X.lineWidth=5*s;X.lineCap="round";X.beginPath();X.ellipse(x,y-14*s,8*s,11*s,0,0,7);X.moveTo(x,y-3*s);X.lineTo(x,y+26*s);X.moveTo(x-13*s,y+3*s);X.lineTo(x+13*s,y+3*s);X.stroke();X.restore()}
+function eyeShape(x,y,s,glow=1){X.save();X.globalCompositeOperation="lighter";X.fillStyle=rg(x,y,2,60*s,[`rgba(255,220,120,${.7*glow})`,"rgba(255,220,120,0)"]);X.fillRect(x-60*s,y-60*s,120*s,120*s);X.restore();
+  stroked(()=>{X.moveTo(x-26*s,y);X.quadraticCurveTo(x,y-22*s,x+26*s,y);X.quadraticCurveTo(x,y+18*s,x-26*s,y)},"#fff7da",3);circ(x,y,9*s,"#2a5ad0");circ(x,y,4*s,INK);
+  X.strokeStyle=INK;X.lineWidth=3;X.beginPath();X.moveTo(x-4*s,y+12*s);X.lineTo(x-10*s,y+30*s);X.moveTo(x+8*s,y+10*s);X.quadraticCurveTo(x+18*s,y+30*s,x+28*s,y+22*s);X.stroke()}
+/* the player: a round head with one eye, stick legs, and a glowing "field" pointing where you aim */
+function drawPlayer(p,aim){const t=NOW,w=p.ground&&Math.abs(p.vx)>20?Math.sin(t*16):0,hx=p.x,hy=p.y-12;
+  X.strokeStyle=INK;X.lineWidth=4;X.lineCap="round";
+  for(const s of [-1,1]){const k=w*s;X.beginPath();X.moveTo(hx,hy+14);X.lineTo(hx+k*10+s*4,hy+30);X.lineTo(hx+k*16+s*2,p.y+p.h/2);X.stroke()}
+  if(p.hurt>0&&Math.sin(t*50)>0)X.globalAlpha=.35;
+  circ(hx,hy,24,INK);circ(hx,hy,21,"#f4f4f8");const ex=Math.cos(aim)*9,ey=Math.sin(aim)*9;circ(hx+ex,hy+ey,6,INK);X.globalAlpha=1;
+  X.save();X.globalAlpha=.22;X.fillStyle="#3a9ad0";X.beginPath();X.moveTo(hx,hy);X.arc(hx,hy,58,aim-.75,aim+.75);X.closePath();X.fill();X.restore();
+  X.strokeStyle="rgba(58,154,208,.7)";X.lineWidth=2;X.beginPath();X.arc(hx,hy,58,aim-.75,aim+.75);X.stroke()}
+/* simple outlined figures for the gods */
+function figure(x,y,o){const c=o.col||"#fff";X.save();X.translate(x,y);if(o.lie){X.rotate(-Math.PI/2)}
+  stroked(()=>{X.moveTo(-18,0);X.lineTo(18,0);X.lineTo(9,-58);X.lineTo(-9,-58);X.closePath()},o.body||"#f4f0e4");
+  circ(0,-74,17,INK);circ(0,-74,14,o.skin||"#d9a070");
+  if(o.crown==="isis"){stroked(()=>X.rect(-6,-110,12,20),"#e8b020",2)}
+  if(o.crown==="neph"){stroked(()=>{X.moveTo(-12,-92);X.lineTo(12,-92);X.lineTo(8,-104);X.lineTo(-8,-104);X.closePath()},"#7a4ad0",2)}
+  if(o.crown==="osiris"){stroked(()=>{X.moveTo(-10,-88);X.lineTo(0,-124);X.lineTo(10,-88);X.closePath()},"#ffffff",2)}
+  if(o.crown==="re"){circ(0,-108,17,INK);circ(0,-108,14,"#ffb020")}
+  if(o.eyesShut){X.strokeStyle=INK;X.lineWidth=2;X.beginPath();X.moveTo(-6,-76);X.lineTo(-1,-76);X.moveTo(3,-76);X.lineTo(8,-76);X.stroke()}else{circ(-4,-76,2.5,INK);circ(5,-76,2.5,INK)}
+  X.restore();if(o.label)tag(o.label,x,y-(o.lie?70:140),o.lcol)}
+function mobDraw(m){const r=m.r,a=NOW*m.spin+m.i;X.save();X.globalAlpha=m.dead?Math.max(0,1-m.dead*3):1;ngon(m.x,m.y,r,m.n,a,m.hit>0?"#ffffff":m.col);circ(m.x+Math.cos(m.look)*r*.3,m.y+Math.sin(m.look)*r*.3,r*.18,INK);X.restore()}
+function boxDraw(b){stroked(()=>X.rect(b.x-b.w/2,b.y-b.h/2,b.w,b.h),"#a9a6b4",3);X.strokeStyle="rgba(22,20,28,.25)";X.lineWidth=2;X.beginPath();X.moveTo(b.x-b.w/2+6,b.y-b.h/2+6);X.lineTo(b.x+b.w/2-6,b.y+b.h/2-6);X.stroke()}
+
+/* touch buttons for phones and tablets (hidden on computers) */
+const TOUCH={L:false,R:false,J:false};
+(function(){const coarse=matchMedia("(pointer:coarse)").matches;const d=document.createElement("div");d.id="tc";d.hidden=true;
+  d.innerHTML=`<button data-k="L">◀</button><button data-k="R">▶</button><button data-k="J" class="j">JUMP</button>`;
+  const st=document.createElement("style");st.textContent=`#tc{position:absolute;inset:0;pointer-events:none;z-index:6}#tc button{pointer-events:auto;position:absolute;bottom:22px;width:96px;height:96px;border-radius:50%;border:4px solid #16141c;background:rgba(255,255,255,.75);font:800 30px 'Baloo 2',sans-serif;color:#16141c;touch-action:none}
+   #tc [data-k=L]{left:22px}#tc [data-k=R]{left:134px}#tc .j{right:22px;width:120px;font-size:22px}`;
+  document.head.appendChild(st);document.getElementById("stage").appendChild(d);
+  d.querySelectorAll("button").forEach(b=>{const k=b.dataset.k;b.addEventListener("pointerdown",e=>{e.preventDefault();e.stopPropagation();TOUCH[k]=true;if(k==="J"&&PH)PH.jb=.2});["pointerup","pointercancel","pointerleave"].forEach(ev=>b.addEventListener(ev,()=>TOUCH[k]=false))});
+  globalThis.showTouch=on=>{d.hidden=!(on&&coarse)}})();
+
+/* ================= ONE LEVEL ================= */
+function level(def){return{title:def.title,
+  init(){const L=def.build();Object.assign(this,L);this.p={x:L.start.x,y:L.start.y,w:34,h:64,vx:0,vy:0,ground:false,hp:100,hurt:0,calm:0,dir:1};
+   this.check={x:L.start.x,y:L.start.y};this.keys={};this.aim=0;this.mouse=null;this.shots=[];this.cam={x:0,y:0};this.cool=0;this.msg=def.hello||"";this.msgT=def.hello?5:0;
+   this.mobs=(L.mobs||[]).map((m,i)=>mkMob(m[0],m[1],i));this.boxes=[];this.gates.forEach(g=>g.open=0);
+   this.snapCam();showTouch(true);def.start&&def.start.call(this)},
+  snapCam(){this.cam.x=clamp(this.p.x-W/2,0,Math.max(0,this.w-W));this.cam.y=clamp(this.p.y-H*.58,0,Math.max(0,this.h-H))},
+  say(s,t=4){this.msg=s;this.msgT=t},
+  solids(){return[...this.rects,...this.gates.filter(g=>g.open<1)]},
+  key(c,d){this.keys[c]=d;if(d&&["ArrowUp","KeyW","Space"].includes(c))this.jb=.2;if(d&&(c==="KeyF"||c==="KeyX"||c==="KeyJ"||c==="Enter"))this.autoShoot()},
+  tap(x,y){this.mouse={x,y};this.shootAt(x+this.cam.x,y+this.cam.y)},
+  move(x,y){this.mouse={x,y}},
+  autoShoot(){const p=this.p,live=this.mobs.filter(m=>!m.dead);let t=null,b=1e9;for(const m of live){const d=Math.hypot(m.x-p.x,m.y-p.y);if(d<b&&d<700){b=d;t=m}}
+   if(t)this.shootAt(t.x,t.y);else this.shootAt(p.x+p.dir*300,p.y-12)},
+  shootAt(wx,wy){if(this.cool>0)return;this.cool=.18;const p=this.p,a=Math.atan2(wy-(p.y-12),wx-p.x);this.aim=a;p.dir=Math.cos(a)<0?-1:1;
+   this.shots.push({x:p.x+Math.cos(a)*40,y:p.y-12+Math.sin(a)*40,vx:Math.cos(a)*950,vy:Math.sin(a)*950,life:.9})},
+  update(dt){dt=Math.min(dt,1/30);const p=this.p,k=this.keys;this.cool-=dt;this.msgT-=dt;
+   if(this.frozen){this.frozen-=dt;if(this.frozen<=0)this.frozen=0}
+   /* move */
+   const L=k.ArrowLeft||k.KeyA||TOUCH.L,R=k.ArrowRight||k.KeyD||TOUCH.R,J=k.ArrowUp||k.KeyW||k.Space||TOUCH.J,Dn=k.ArrowDown||k.KeyS;
+   const want=(R?1:0)-(L?1:0);if(want)p.dir=want;p.vx=lerp(p.vx,want*SPEED,Math.min(1,dt*(p.ground?14:6)));
+   const lad=this.ladder&&hitRect({x:p.x,y:p.y,w:10,h:p.h},this.ladder);
+   if(lad&&(J||Dn)){p.onLad=true}if(!lad)p.onLad=false;
+   if(p.onLad){p.vy=(Dn?1:0)*260-(J?1:0)*300;p.ground=false}else{p.vy+=G*dt;if(p.ground)this.coy=.1;else this.coy-=dt;this.jb-=dt;if((J||this.jb>0)&&this.coy>0){p.vy=-JUMP;p.ground=false;this.coy=0;this.jb=0}}
+   p.vy=Math.min(p.vy,1400);
+   /* collide, one axis at a time */
+   const S=this.solids();p.x+=p.vx*dt;for(const r of S)if(hitRect(p,r)){p.x=p.vx>0?r.x-p.w/2-.01:r.x+r.w+p.w/2+.01;p.vx=0}
+   p.y+=p.vy*dt;p.ground=false;for(const r of S)if(hitRect(p,r)){if(p.vy>0){p.y=r.y-p.h/2-.01;p.ground=true}else p.y=r.y+r.h+p.h/2+.01;p.vy=0}
+   /* boxes: pushed by you and knocked by shots */
+   for(const b of this.boxes){b.vy+=G*dt;b.vx*=Math.pow(.02,dt);b.x+=b.vx*dt;for(const r of S)if(hitRect(b,r)){b.x=b.vx>0?r.x-b.w/2-.01:r.x+r.w+b.w/2+.01;b.vx=0}
+     b.y+=b.vy*dt;for(const r of S)if(hitRect(b,r)){if(b.vy>0)b.y=r.y-b.h/2-.01;else b.y=r.y+r.h+b.h/2+.01;b.vy=0}
+     if(hitRect(p,b)){const dx=p.x-b.x;if(Math.abs(dx)>(b.w+p.w)/2-8&&Math.abs(p.y-b.y)<(b.h+p.h)/2-6){b.vx=-Math.sign(dx)*Math.max(Math.abs(p.vx),120);p.x=b.x+Math.sign(dx)*((b.w+p.w)/2+.01)}
+       else if(p.vy>=0&&p.y<b.y){p.y=b.y-b.h/2-p.h/2-.01;p.vy=0;p.ground=true}}}
+   /* gates ask questions */
+   for(const g of this.gates){if(g.open>=1)continue;if(g.open>0){g.open=Math.min(1,g.open+dt*2);continue}
+     const near={x:g.x-24,y:g.y-24,w:g.w+48,h:g.h+48};if(hitRect(p,near)&&!g.asking){g.asking=true;p.vx=0;
+       askSeq(g.q,()=>{g.open=.01;this.check={x:p.x,y:p.y-4};g.after&&g.after.call(this);burst(g.x+g.w/2-this.cam.x,p.y-this.cam.y,["#ffd23a","#ffffff"],26,8);this.say(g.msg||"The gate opens!",3)})}}
+   /* shots */
+   for(const s of this.shots){s.x+=s.vx*dt;s.y+=s.vy*dt;s.life-=dt;if(this.solids().some(r=>s.x>r.x&&s.x<r.x+r.w&&s.y>r.y&&s.y<r.y+r.h))s.life=0;
+     for(const b of this.boxes)if(Math.abs(s.x-b.x)<b.w/2&&Math.abs(s.y-b.y)<b.h/2){b.vx+=s.vx*.25;b.vy-=180;s.life=0}
+     for(const m of this.mobs)if(!m.dead&&Math.hypot(s.x-m.x,s.y-m.y)<m.r+6){m.hp--;m.hit=.12;m.vx+=s.vx*.25;m.vy+=s.vy*.25;s.life=0;if(m.hp<=0){m.dead=.01;burst(m.x-this.cam.x,m.y-this.cam.y,[m.col,"#ffffff",INK],22,7)}}}
+   this.shots=this.shots.filter(s=>s.life>0);
+   /* mobs drift toward you, slowly */
+   for(const m of this.mobs){if(m.dead){m.dead+=dt;continue}m.hit-=dt;const dx=p.x-m.x,dy=(p.y-12)-m.y,d=Math.hypot(dx,dy)||1;m.look=Math.atan2(dy,dx);
+     if(d<m.sight){m.vx+=dx/d*m.acc*dt;m.vy+=dy/d*m.acc*dt}else{m.vx+=Math.cos(NOW+m.i)*20*dt;m.vy+=Math.sin(NOW*1.3+m.i)*20*dt}
+     const sp=Math.hypot(m.vx,m.vy);if(sp>m.max){m.vx*=m.max/sp;m.vy*=m.max/sp}m.x+=m.vx*dt;m.y+=m.vy*dt;
+     if(d<m.r+26&&p.hurt<=0&&!this.frozen){p.hp-=14;p.hurt=1;p.calm=0;p.vx=-dx/d*520;p.vy=-360;m.vx=dx/d*-260;m.vy=dy/d*-260;this.say("Ouch! Zap the shadows before they reach you.",2.5)}}
+   this.mobs=this.mobs.filter(m=>!m.dead||m.dead<.4);
+   p.hurt-=dt;p.calm+=dt;if(p.calm>2)p.hp=Math.min(100,p.hp+12*dt);
+   if(p.hp<=0||p.y>this.h+200){p.hp=100;p.x=this.check.x;p.y=this.check.y;p.vx=p.vy=0;this.say("You were knocked back to the last gate. Try again!",3)}
+   def.tick&&def.tick.call(this,dt);
+   /* camera */
+   const tx=clamp(p.x-W/2,0,Math.max(0,this.w-W)),ty=clamp(p.y-H*.58,0,Math.max(0,this.h-H));this.cam.x=lerp(this.cam.x,tx,Math.min(1,dt*6));this.cam.y=lerp(this.cam.y,ty,Math.min(1,dt*6));
+   if(this.mouse){this.aim=Math.atan2(this.mouse.y+this.cam.y-(p.y-12),this.mouse.x+this.cam.x-p.x)}else this.aim=p.dir>0?0:Math.PI},
+  draw(){def.bg.call(this);X.save();X.translate(-Math.round(this.cam.x),-Math.round(this.cam.y));
+   def.under&&def.under.call(this);
+   for(const r of this.rects){X.fillStyle=def.map||"#45434d";X.fillRect(r.x,r.y,r.w,r.h);X.strokeStyle=INK;X.lineWidth=3;X.strokeRect(r.x,r.y,r.w,r.h)}
+   if(this.ladder){const l=this.ladder;X.strokeStyle="#c8962a";X.lineWidth=7;X.beginPath();X.moveTo(l.x,l.y);X.lineTo(l.x,l.y+l.h);X.moveTo(l.x+l.w,l.y);X.lineTo(l.x+l.w,l.y+l.h);X.stroke();
+     X.lineWidth=5;for(let yy=l.y+20;yy<l.y+l.h;yy+=34){X.beginPath();X.moveTo(l.x,yy);X.lineTo(l.x+l.w,yy);X.stroke()}}
+   for(const g of this.gates){if(g.open>=1)continue;X.save();X.globalAlpha=1-g.open;X.fillStyle="rgba(255,210,58,.28)";X.fillRect(g.x,g.y,g.w,g.h);X.strokeStyle="#c8962a";X.lineWidth=4;X.strokeRect(g.x,g.y,g.w,g.h);
+     const cx=g.x+g.w/2,cy=g.horiz?g.y+g.h/2:Math.min(g.y+g.h-80,this.p.y-20);ankh(cx,cy-10,1.2,"#c8962a");text("?",cx,cy+42,{size:30+Math.sin(NOW*5)*4,color:"#c8962a"});X.restore()}
+   for(const b of this.boxes)boxDraw(b);
+   def.over&&def.over.call(this);
+   for(const m of this.mobs)mobDraw(m);
+   for(const s of this.shots){circ(s.x,s.y,7,INK);circ(s.x,s.y,5,"#ffd23a")}
+   drawPlayer(this.p,this.aim);
+   X.restore();
+   /* HUD: thin health line, level name, one line of help */
+   rr(20,16,240,12,6,"rgba(22,20,28,.25)");rr(20,16,240*clamp(this.p.hp/100,0,1),12,6,this.p.hp<35?"#e8503a":"#3aa860");
+   text(def.title,22,46,{size:18,color:INK,align:"left"});
+   if(this.msgT>0){rr(240,640,800,52,26,"rgba(255,255,255,.88)");text(this.msg,640,667,{size:21,color:INK})}
+   else text(def.help||"Move: ← →   Jump: ↑ or SPACE   Zap: click or tap, or press F",640,700,{size:16,color:"rgba(22,20,28,.75)"})}}}
+function mkMob(x,y,i){const t=i%3;return{x,y,i,r:[26,22,32][t],n:[5,3,6][t],col:["rgba(120,70,200,.85)","rgba(200,60,120,.85)","rgba(60,60,80,.85)"][t],hp:2,vx:0,vy:0,acc:220,max:110,sight:520,spin:[.6,-.9,.4][t],look:0,hit:0,dead:0}}
+function G_(x,y,w,h){return{x,y,w,h}}
+
+/* ================= LEVEL 1: INTO THE OTHER WORLD ================= */
+const L1={title:"LEVEL 1 · INTO THE OTHER WORLD",map:"#4a4658",hello:"You are guiding two goddesses into the world of the dead. Gold gates ask a question.",
+ build(){return{w:3400,h:900,start:{x:160,y:600},
+  rects:[G_(-40,0,40,900),G_(3400,0,40,900),G_(0,700,3400,200),G_(0,0,3400,50),G_(480,640,180,60),G_(1150,560,240,26),G_(1460,640,140,60),G_(2180,620,260,80),G_(2440,660,140,40)],
+  gates:[{x:860,y:50,w:34,h:650,q:[0]},{x:1760,y:50,w:34,h:650,q:[1]},{x:2700,y:50,w:34,h:650,q:[2],msg:"Through the last gate. Osiris lies ahead..."}],
+  mobs:[[1300,420],[2050,380],[2450,300]],boxes:[[620,560],[1500,560],[2300,520]]}},
+ bg(){X.fillStyle=lg(0,0,0,H,["#cfcadb","#b8b2c8"]);X.fillRect(0,0,W,H);X.strokeStyle="rgba(22,20,28,.07)";X.lineWidth=2;for(let i=0;i<14;i++){const x=((i*211)-this.cam.x*.3)%1500;X.strokeRect(x,120+(i*53)%300,90,90)}},
+ start(){this.follow=[{x:60,col:"isis"},{x:20,col:"neph"}];this.chant=0;this.waves=0},
+ over(){const p=this.p;this.follow.forEach((f,i)=>{const target=this.chanting?(i?2880:2960):p.x-70-i*60;f.x=lerp(f.x,target,.05);
+    figure(f.x,700,{crown:f.col,body:f.col==="isis"?"#ffffff":"#e8def8",label:f.col==="isis"?"ISIS":"NEPHTHYS",lcol:f.col==="isis"?"#c8962a":"#7a4ad0"})});
+  const k=this.chant/22;figure(3180,700,{lie:1,crown:"osiris",skin:mix("#9aa0a8","#4aa060",k),body:"#f6f2e6",eyesShut:k<.6,label:"OSIRIS",lcol:"#2a8a4a"});
+  if(this.chanting){for(let i=0;i<5;i++){const a=NOW*2+i*1.25;ankh(3120+Math.cos(a)*60,600+Math.sin(a)*24,.6,"rgba(200,150,40,.8)")}
+   X.save();X.globalCompositeOperation="lighter";X.fillStyle=rg(3150,640,10,180,[`rgba(255,230,150,${.25+k*.4})`,"rgba(255,230,150,0)"]);X.fillRect(2950,450,400,400);X.restore()}},
+ tick(dt){const p=this.p;
+  if(!this.chanting&&!this.done&&p.x>2900){this.chanting=true;this.say("The goddesses begin the words of power. Protect them from the shadows!",4.5)}
+  if(this.chanting&&!this.done){this.chant+=dt;if(this.mobs.filter(m=>!m.dead).length<2&&this.waves<5&&Math.random()<dt*.9){this.waves++;this.mobs.push(mkMob(3300,rand(200,500),this.waves))}
+   const k=this.chant/22;if(k>.25&&!this.s1){this.s1=1;this.say("He's starting to breathe!",3)}if(k>.55&&!this.s2){this.s2=1;this.say("His eyelids are fluttering!",3)}if(k>.85&&!this.s3){this.s3=1;this.say("He moves his arms and legs!",3)}
+   if(this.chant>=22){this.done=true;this.mobs.forEach(m=>m.dead=m.dead||.01);setTimeout(()=>{showTouch(false);gameDone(0)},2200);this.say("Osiris is alive again!",3)}}}};
+
+/* ================= LEVEL 2: A GIFT FROM HORUS ================= */
+const L2={title:"LEVEL 2 · A GIFT FROM HORUS",map:"#504a5c",hello:"Osiris is alive, but very weak. Find what he needs. Answer the gates first.",
+ build(){return{w:2700,h:900,start:{x:420,y:600},
+  rects:[G_(-40,0,40,900),G_(2700,0,40,900),G_(0,700,2700,200),G_(0,0,2700,50),G_(1500,620,140,80),G_(1700,540,160,30),G_(1930,460,160,30),G_(2160,380,260,30),G_(2420,560,120,140)],
+  gates:[{x:760,y:50,w:34,h:650,q:[3],msg:"A gift for Osiris... somewhere ahead."},{x:1300,y:50,w:34,h:650,q:[4]}],
+  mobs:[[1100,350],[1900,250]],boxes:[[1000,600],[1560,540]]}},
+ bg(){X.fillStyle=lg(0,0,0,H,["#d8d2e2","#c2bad0"]);X.fillRect(0,0,W,H);X.strokeStyle="rgba(22,20,28,.07)";X.lineWidth=2;for(let i=0;i<14;i++){const x=((i*197)-this.cam.x*.3)%1500;X.beginPath();X.arc(x,140+(i*61)%280,40,0,7);X.stroke()}},
+ start(){this.eye={x:2290,y:330,held:false};this.given=false;this.osStand=0},
+ over(){const e=this.eye,o=this.osStand;
+  if(o<1)figure(240,700,{crown:"osiris",skin:mix("#7a9a80","#4aa060",o),body:"#f6f2e6",eyesShut:false,label:"OSIRIS",lcol:"#2a8a4a"});else figure(240,700,{crown:"osiris",skin:"#4aa060",body:"#ffffff",label:"OSIRIS",lcol:"#2a8a4a"});
+  if(o>0){X.save();X.globalCompositeOperation="lighter";X.fillStyle=rg(240,620,10,160,[`rgba(255,220,120,${.5*o})`,"rgba(0,0,0,0)"]);X.fillRect(80,460,320,320);X.restore()}
+  if(!this.given)eyeShape(e.x,e.y+Math.sin(NOW*3)*6,.9);
+  figure(560,700,{crown:"isis",label:"ISIS",lcol:"#c8962a"});figure(630,700,{crown:"neph",body:"#e8def8",label:"NEPHTHYS",lcol:"#7a4ad0"})},
+ tick(dt){const p=this.p,e=this.eye;
+  if(!e.held&&!this.given&&Math.hypot(p.x-e.x,p.y-e.y)<70){e.held=true;this.say("You have it! Carry it back to Osiris. Shadows are coming for it!",4);this.mobs.push(mkMob(2600,200,7),mkMob(1200,200,8))}
+  if(e.held){e.x=lerp(e.x,p.x-p.dir*40,.2);e.y=lerp(e.y,p.y-70,.2)}
+  if(e.held&&!this.given&&p.x<330&&!this.asking){this.asking=true;askSeq([5],()=>{this.given=true;e.held=false;this.grow=1;this.say("Osiris swallows the eye. He can see, speak, and walk!",4)})}
+  if(this.grow){this.osStand=Math.min(1,this.osStand+dt*.6);if(this.osStand>=1&&!this.fin2){this.fin2=1;setTimeout(()=>{showTouch(false);gameDone(1)},2400)}}}};
+
+/* ================= LEVEL 3: THE LADDER ================= */
+const L3={title:"LEVEL 3 · THE LADDER",map:"#6a6070",help:"Climb: stand on the ladder and hold ↑   Zap: click or tap, or press F",hello:"A ladder rises out of the Other World. Hold UP on the ladder to climb.",
+ build(){return{w:1280,h:3300,start:{x:300,y:3180},
+  rects:[G_(-40,0,40,3300),G_(1280,0,40,3300),G_(0,3240,1280,60),
+   G_(0,2860,560,30),G_(740,2860,540,30), G_(0,1660,560,30),G_(740,1660,540,30), G_(0,460,560,30),G_(740,460,540,30),
+   G_(120,2500,200,24),G_(960,2200,200,24),G_(140,1300,200,24),G_(940,950,200,24)],
+  ladder:{x:600,y:400,w:100,h:2840},
+  gates:[{x:560,y:2860,w:180,h:30,horiz:1,q:[6,7],msg:"The ladder reaches all the way up. Climb!"},{x:560,y:1660,w:180,h:30,horiz:1,q:[8],msg:"Isis leads the way, and Nephthys climbs behind Osiris.",after(){this.escort=true}},{x:560,y:460,w:180,h:30,horiz:1,q:[9],msg:"The world of the gods is just above!"}],
+  mobs:[[900,2600],[250,2000],[1000,1400],[300,800]],boxes:[[200,3180],[1050,2820]]}},
+ bg(){const k=clamp(1-this.cam.y/2600,0,1);X.fillStyle=lg(0,0,0,H,[mix("#bdb4cc","#fff3cf",k),mix("#a8a0b8","#ffe0a0",k)]);X.fillRect(0,0,W,H);
+  X.save();X.globalAlpha=.08+k*.2;for(let i=0;i<10;i++){circ((i*173)%W,((i*97)-this.cam.y*.2)%H+H*.1,30+i*4,"#ffffff")}X.restore()},
+ start(){this.escort=false;this.os={y:3170};this.ending=0},
+ under(){X.save();X.globalCompositeOperation="lighter";X.fillStyle=rg(650,120,10,500,["rgba(255,220,140,.8)","rgba(255,220,140,0)"]);X.fillRect(150,-200,1000,800);X.restore()},
+ over(){const p=this.p;
+  figure(400,460,{crown:"re",skin:"#d9a070",body:"#ffe9a8",label:"RE",lcol:"#c8781a"});figure(260,460,{body:"#f4f0e4"});figure(940,460,{body:"#e8f0ff"});figure(1060,460,{body:"#f4e8f0"});
+  if(this.escort){const oy=Math.max(this.os.y=lerp(this.os.y,p.y+40,.03),440);
+   figure(650,oy-80+60,{crown:"isis",label:"ISIS",lcol:"#c8962a"});figure(650,oy+60+60,{crown:"osiris",skin:"#4aa060",label:"OSIRIS",lcol:"#2a8a4a"});figure(650,oy+200+60,{crown:"neph",body:"#e8def8",label:"NEPHTHYS",lcol:"#7a4ad0"})}},
+ tick(dt){if(this.p.y<420&&!this.ending){this.ending=1;this.say("The gods welcome Osiris warmly!",4);setTimeout(()=>{showTouch(false);gameDone(2)},3000)}}};
+
+const GAMES=[{name:"INTO THE OTHER WORLD",phases:[level(L1)]},{name:"A GIFT FROM HORUS",phases:[level(L2)]},{name:"THE LADDER",phases:[level(L3)]}];
+
+
+/* ================= FLOW: sign in, three games, results, form ================= */
+const FORM_LINK="https://docs.google.com/forms/d/e/1FAIpQLSexHrH2colKDQdeSKhlKxDuWnrc7EL_wPRi-4P93F2vnVcg0g/viewform?usp=pp_url&entry.718226309=LAST&entry.168965934=FIRST&entry.572898618=SECTION&entry.2004249970=999&entry.1841713249=RESULT";
+const WHO={last:"",first:"",sec:""};let T0=0;
+const INTRO=[
+ {h:"INTO THE OTHER WORLD",p:"Osiris has been buried with care. Now you will guide Isis and Nephthys down into the world of the dead. Shadows drift through the dark. Zap them before they touch you!"},
+ {h:"A GIFT FROM HORUS",p:"Osiris is back, but he is very weak. Something will make him strong again. Answer the gates, find it, and bring it back to him."},
+ {h:"THE LADDER",p:"A ladder rises from the Other World toward the sky. Climb it, answer the gates, and see where it leads."}];
+const ACT=[[0,3],[3,6],[6,10]],NQ=[3,3,4];
+function signIn(msg){PAUSE=true;$("ov").innerHTML=`<div class="card"><h1>RISE OF OSIRIS</h1><h2>THE OSIRIS MYTH · THE RESURRECTION OF OSIRIS AND HORUS'S ASCENSION · 10 QUESTIONS</h2>${msg?`<p style="color:#c03a2a;font-weight:700">${msg}</p>`:"<p>Sign in: LAST name first, then FIRST name. Then choose your section.</p>"}
+  <div class="form"><label for="last">LAST NAME</label><label for="first">FIRST NAME</label><input id="last" value="${esc(WHO.last)}" autocomplete="off"><input id="first" value="${esc(WHO.first)}" autocomplete="off">
+  <label style="grid-column:1/3;margin-top:6px">SECTION</label><div class="secs">${["04","06","11","13","15"].map(s=>`<button class="sec${WHO.sec===s?" on":""}" data-s="${s}">${s}</button>`).join("")}</div></div>
+  <div class="row"><button class="big" id="begin">START</button></div></div>`;$("ov").hidden=false;
+  document.querySelectorAll(".sec").forEach(b=>b.onclick=()=>{WHO.sec=b.dataset.s;document.querySelectorAll(".sec").forEach(o=>o.classList.toggle("on",o===b))});
+  $("begin").onclick=()=>{WHO.last=$("last").value.trim();WHO.first=$("first").value.trim();const ok=v=>/^[A-Za-zÀ-ɏ][A-Za-zÀ-ɏ' .-]*$/.test(v);
+    if(!WHO.last||!WHO.first)return signIn("Please enter BOTH names.");if(!ok(WHO.last)||!ok(WHO.first))return signIn("Names can only use letters.");if(!WHO.sec)return signIn("Choose your section.");
+    $("ov").hidden=true;T0=Date.now();intro(0)}}
+function intro(gi){GAME=GAMES[gi];PH=null;card(`<h2>LEVEL ${gi+1} OF 3</h2><h1>${INTRO[gi].h}</h1><p>${INTRO[gi].p}</p><p style="color:#6a5a7a;font-size:17px">This level has ${NQ[gi]} questions. Get one wrong and you'll see the passage, then try again.</p>`,"PLAY ▶",()=>startPhase(0))}
+const per=gi=>[...FIRST].filter(i=>i>=ACT[gi][0]&&i<ACT[gi][1]).length;
+function gameDone(gi){if(gi<2){card(`<h2>LEVEL ${gi+1} COMPLETE</h2><h1>${INTRO[gi].h}</h1><div class="tiles"><div class="tile"><b>${per(gi)}/${NQ[gi]}</b>right on the first try</div><div class="tile"><b>${FIRST.size}/${ACT[gi][1]}</b>so far</div><div class="tile"><b>${clock()}</b>time</div></div>`,"NEXT LEVEL ▶",()=>intro(gi+1))}else storyEnd()}
+/* the ending, straight from the text */
+function storyEnd(){PH=null;PAUSE=true;
+  $("ov").innerHTML=`<div class="card"><h2>THE END OF THE OSIRIS MYTH</h2><h1>Two kings</h1>
+   <blockquote style="font:italic 22px/1.45 Georgia,serif;background:#fff8e6;border-left:6px solid #f0b030;border-radius:8px;padding:12px 16px;margin:8px 0 14px">The gods welcomed Osiris warmly, for they were delighted to have him living among them once again. Once Osiris had rejoined the gods, Re made him king of the gods and king of the Other World. Horus then became king of Upper and Lower Egypt in his father's place.</blockquote>
+   
+   <div class="row"><button class="big go" id="cgo">SEE MY SCORE ▶</button></div></div>`;$("ov").hidden=false;$("cgo").onclick=results}
+function clock(){const s=Math.floor((Date.now()-T0)/1000);return `${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`}
+function results(){PH=null;const tot=FIRST.size,time=clock();const res=`Osiris Myth, Rise of Osiris (Resurrection and Ascension): ${tot}/10 first try (Other World ${per(0)}/3, Gift from Horus ${per(1)}/3, The Ladder ${per(2)}/4), finished in ${time}`;
+  const u=new URL(FORM_LINK),out=new URL(u.origin+u.pathname);out.searchParams.set("usp","pp_url");const m={LAST:WHO.last,FIRST:WHO.first,SECTION:WHO.sec,"999":String(tot),RESULT:res};u.searchParams.forEach((v,k)=>{if(k.startsWith("entry."))out.searchParams.set(k,m[v]??v)});
+  PAUSE=true;$("ov").innerHTML=`<div class="card"><h2>${esc(WHO.first)} ${esc(WHO.last)} · SECTION ${WHO.sec}</h2><h1>THE MYTH IS COMPLETE!</h1>
+   <div class="tiles"><div class="tile"><b>${per(0)}/3</b>Into the Other World</div><div class="tile"><b>${per(1)}/3</b>A Gift from Horus</div><div class="tile"><b>${per(2)}/4</b>The Ladder</div></div>
+   <p style="font-size:24px"><b>${tot} of 10</b> right on the first try · time <b>${time}</b></p>
+   <div class="row"><a class="big" id="send" href="${esc(out.toString())}" target="_blank" rel="noopener" style="text-decoration:none">SEND MY SCORE ▶</a></div>
+   <p style="font-size:16px;color:#6a5a7a;margin-top:10px">This opens a Google Form in a new tab with your score filled in. <b>Press SUBMIT on the form</b>, or your teacher won't get it.</p></div>`;$("ov").hidden=false}
+const canFS=!!(document.fullscreenEnabled||document.webkitFullscreenEnabled);$("fs").textContent=canFS?"FULL SCREEN":"OPEN BIG ↗";
+function openBig(){let w=null;try{w=window.open(URL.createObjectURL(new Blob([PAGE_SRC],{type:"text/html"})),"_blank")}catch(e){}
+  if(!w){try{w=window.open("","_blank");if(w){w.document.open();w.document.write(PAGE_SRC);w.document.close()}}catch(e){w=null}}
+  if(!w)alert("Your browser blocked the new tab. On a Chromebook, press the full-screen key in the top row of the keyboard.")}
+$("fs").onclick=()=>{const el=document.documentElement,r=el.requestFullscreen||el.webkitRequestFullscreen;if(document.fullscreenElement)return document.exitFullscreen();
+  if(canFS&&r)Promise.resolve(r.call(el)).catch(openBig);else openBig()};
+function fit(){const iw=innerWidth,ih=innerHeight,s=Math.min(iw/1280,ih/720),f=$("fit");f.style.width=1280*s+"px";f.style.height=720*s+"px";f.style.left=(iw-1280*s)/2+"px";f.style.top="0px";$("stage").style.transform=`scale(${s})`}
+addEventListener("resize",fit);document.addEventListener("fullscreenchange",fit);fit();
+requestAnimationFrame(frame);signIn();
+globalThis.P2={get PH(){return PH},get PI(){return PI},get GAME(){return GAME},FIRST,QS,GAMES,startPhase,intro,ask,get LV(){return PH}};
+</script>
+<script>
+/* ===== AUTO-SEND: posts results straight to the Google Form, adds a check code ===== */
+(function(){
+  let FL;try{FL=FORM_LINK}catch(e){const m=[...document.scripts].map(x=>x.textContent).join("\n").match(/FORM_LINK\s*=\s*"([^"]+)"/);FL=m&&m[1]}if(!FL)return;
+  let base;try{base=new URL(FL)}catch(e){return}
+  const map={};base.searchParams.forEach((v,k)=>{if(k.startsWith("entry."))map[v]=k});
+  const VIEW=base.origin+base.pathname,POST=VIEW.replace(/\/viewform$/,"/formResponse");
+  const hash=s=>{let a=7;for(const ch of s)a=(a*31+ch.codePointAt(0))%99991;return a};
+  function prep(href){const u=new URL(href,location.href);const g=k=>(u.searchParams.get(map[k])||"").trim();
+    if(map.RESULT){const r=u.searchParams.get(map.RESULT)||"";if(!/· check \d+$/.test(r))u.searchParams.set(map.RESULT,r+" · check "+hash([g("LAST"),g("FIRST"),g("999"),"osiris"].join("|")))}return u}
+  async function send(u){const body=new URLSearchParams();u.searchParams.forEach((v,k)=>{if(k.startsWith("entry."))body.append(k,v)});
+    /* only stops an accidental double-tap; resubmitting later always sends */
+    const key=hash(body.toString());if(send.last&&send.last.k===key&&Date.now()-send.last.t<15000)return"already";send.last={k:key,t:Date.now()};
+    await fetch(POST,{method:"POST",mode:"no-cors",body});return"sent"}
+  const css=document.createElement("style");css.textContent=`.as-box{flex:1 1 100%;margin:12px 0 4px;padding:14px 18px;border-radius:14px;font:700 20px/1.35 'Atkinson Hyperlegible',sans-serif;background:#eef6ff;color:#1e3a6a;border:3px solid #9ec0ee;text-align:center}
+   .as-box.ok{background:#e6f7df;color:#1e5a1e;border-color:#7ac46a}.as-box.bad{background:#fff0e8;color:#8a2a10;border-color:#f0a080}.as-box small{display:block;font-weight:400;font-size:15px;margin-top:6px}.as-box a{color:inherit}`;document.head.appendChild(css);
+  function ui(anchor,u){const box=document.createElement("div");box.className="as-box";box.textContent="Sending your results to your teacher…";
+    anchor.style.display="none";anchor.insertAdjacentElement("afterend",box);
+    /* hide the old "press SUBMIT on the form" instructions */
+    const card=anchor.closest(".card,section,#rcard,.rcard,#box")||(anchor.parentElement&&anchor.parentElement.parentElement);if(card)card.querySelectorAll("p,div").forEach(p=>{if(p!==box&&!p.contains(anchor)&&/submit/i.test(p.textContent)&&/form/i.test(p.textContent)&&p.textContent.length<400)p.style.display="none"});
+    const backup=`<small>Didn't show up for your teacher? <a data-noauto="1" href="${u.toString().replace(/"/g,"&quot;")}" target="_blank" rel="noopener">Open the form instead</a> and press SUBMIT.</small>`;
+    send(u).then(r=>{/* let the game know it was "clicked" (unlocks Play Again buttons) without opening the form */if(!anchor.dataset.noauto){const stop=e=>e.preventDefault();anchor.addEventListener("click",stop,{once:true});try{anchor.dispatchEvent(new MouseEvent("click",{bubbles:true,cancelable:true}))}catch(e){}}box.className="as-box ok";box.innerHTML=(r==="already"?"✓ Sent a moment ago.":"✓ Sent to your teacher!")+backup})
+      .catch(()=>{box.className="as-box bad";box.innerHTML="Couldn't send automatically. Press the button and then SUBMIT the form.";anchor.style.display="";anchor.href=u.toString()})}
+  function handle(a){if(a.dataset.noauto||a.dataset.auto)return;const h=a.getAttribute("href")||"";if(!h.startsWith(VIEW)||/=(LAST|FIRST|SECTION|RESULT)(&|$)/.test(h))return;a.dataset.auto="1";const u=prep(h);a.href=u.toString();ui(a,u)}
+  const scan=()=>document.querySelectorAll("a[href]").forEach(handle);
+  new MutationObserver(scan).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:["href"]});scan();
+  /* games that open the form with window.open */
+  const wo=window.open;window.open=function(url,...rest){try{if(typeof url==="string"&&url.startsWith(VIEW)){const u=prep(url);toast(u);return null}}catch(e){}return wo.call(window,url,...rest)};
+  function toast(u){const d=document.createElement("div");d.style.cssText="position:fixed;left:50%;top:18px;transform:translateX(-50%);z-index:99999;max-width:90vw";document.body.appendChild(d);const a=document.createElement("a");a.href=u.toString();a.dataset.noauto="1";d.appendChild(a);ui(a,u)}
+  window.AUTOSEND={prep,send,ui};
+})();
+</script>
+<script>
+/* ===== AUTO-SAVE: if a student gets kicked out, they can pick up where they left off ===== */
+(function(){
+  const KEY="gamesave_v1_"+document.title;
+  const ld=()=>{try{return JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){return null}};
+  const sv=o=>{try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}};
+  const clr=()=>{try{localStorage.removeItem(KEY)}catch(e){}};
+  let finished=false;
+  function prompt(s,n,onGo){const d=document.createElement("div");d.id="as-resume";
+    d.style.cssText="position:fixed;inset:0;z-index:999999;display:flex;align-items:center;justify-content:center;background:rgba(20,12,30,.72);font-family:'Atkinson Hyperlegible',system-ui,sans-serif";
+    const nm=String(s||"").replace(/[<>&"]/g,"");
+    d.innerHTML=`<div style="background:#fff8e6;border:4px solid #c8962a;border-radius:20px;padding:26px 30px;max-width:520px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.5)">
+      <div style="font:900 30px Georgia,serif;color:#7a4a0a;margin-bottom:6px">Welcome back${nm?", "+nm:""}!</div>
+      <p style="font-size:19px;color:#3a2a1a;margin:6px 0 18px">Your game was saved. You've answered <b>${n}</b> question${n===1?"":"s"} so far. Your score is safe, and you'll pick up near where you left off.</p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><button id="as-go" style="font:700 20px inherit;padding:12px 24px;border-radius:12px;border:none;background:#2a8a3a;color:#fff;cursor:pointer;box-shadow:0 4px 0 #1a5a22">KEEP GOING ▶</button>
+      <button id="as-new" style="font:700 17px inherit;padding:12px 18px;border-radius:12px;border:2px solid #8a6a3a;background:#fff;color:#5a3a1a;cursor:pointer">Start over</button></div>
+      <p style="font-size:13px;color:#8a7050;margin:14px 0 0">Not you? Press Start over.</p></div>`;
+    document.body.appendChild(d);d.querySelector("#as-go").onclick=()=>{d.remove();onGo()};d.querySelector("#as-new").onclick=()=>{clr();d.remove()}}
+  const has=n=>{try{return eval("typeof "+n)!=="undefined"}catch(e){return false}};
+
+  /* ---------- family 1: the shared framework (ask / startPhase / intro / WHO) ---------- */
+  if(has("startPhase")&&has("WHO")&&has("intro")&&has("FIRST")&&has("TRIED")){
+    let gi=0,pi=0,pending=null,skipping=false;
+    const GH=has("MODES")&&has("QI");
+    function extra(){try{
+      if(has("WORLD")&&PH===WORLD)return{mi:WORLD.mi};
+      if(GH){if(PH===CLIMB)return{check:PH.check};if(PH===CHESS)return{B:PH.B,caps:PH.caps,games:PH.games};if(PH===RISK)return{o:PH.o,a:PH.a,round:PH.round}}
+    }catch(e){}return null}
+    function save(){if(finished||!WHO.last||!T0)return;sv({who:WHO,first:[...FIRST],tried:[...TRIED],gi,pi,el:Date.now()-T0,qi:GH?QI:null,mode:GH?MODES.findIndex(m=>m.name===MODE_NAME):null,x:extra()})}
+    function apply(x){if(!x)return;try{
+      if(has("WORLD")&&PH===WORLD&&x.mi!=null){WORLD.cut=null;WORLD.mi=x.mi;WORLD.si=-1;WORLD.weapon=(x.mi===2||x.mi===3);WORLD.night=x.mi>=8;WORLD.next()}
+      if(GH&&PH===CLIMB&&x.check){PH.check=x.check;PH.respawn();PH.ANKH.forEach((a,k)=>{if(k<QI)a.got=true})}
+      if(GH&&PH===CHESS&&x.B){PH.B=x.B;PH.caps=x.caps||{w:[],b:[]};PH.games=x.games||1}
+      if(GH&&PH===RISK&&x.o){PH.o=x.o;PH.a=x.a;PH.round=x.round}
+    }catch(e){}}
+    const oIntro=intro;intro=function(g){gi=g||0;pi=0;const r=oIntro.apply(this,arguments);save();return r};
+    const oSP=startPhase;startPhase=function(i){if(pending&&i===0){i=pending.pi||0}pi=i;const r=oSP(i);if(pending){const x=pending.x;pending=null;apply(x)}save();return r};
+    const oAsk=ask;ask=function(i,done){if(skipping&&TRIED.has(i)){setTimeout(done,0);return}return oAsk(i,function(){save();return done.apply(this,arguments)})};
+    if(has("results")){const oRes=results;results=function(){finished=true;clr();return oRes.apply(this,arguments)}}
+    setInterval(save,3000);
+    const s=ld();
+    if(s&&s.who&&s.tried){prompt(s.who.first,s.tried.length,()=>{
+      Object.assign(WHO,s.who);FIRST.clear();s.first.forEach(x=>FIRST.add(x));TRIED.clear();s.tried.forEach(x=>TRIED.add(x));T0=Date.now()-(s.el||0);skipping=true;
+      const ov=document.getElementById("ov");if(ov){ov.hidden=true;ov.innerHTML=""}
+      if(GH&&s.mode!=null&&s.mode>=0){MODE_NAME=MODES[s.mode].name;GAME=GAMES[s.mode];QI=s.qi||0;pending={pi:0,x:s.x};
+        card(`<h2>WELCOME BACK</h2><h1>${MODE_NAME}</h1><p>You've answered ${s.tried.length} of ${QS.length} questions. Keep going!</p>`,"KEEP GOING ▶",()=>startPhase(0))}
+      else{pending={pi:s.pi||0,x:s.x};intro(s.gi||0)}})}
+    return}
+
+  /* ---------- family 2: Nile Quest / Isis's Quest (S, hero, npcs, toStart) ---------- */
+  const G2=globalThis.NQ||globalThis.IQ||null;
+  if(has("toStart")&&G2&&G2.S&&G2.S.cleared){const S=G2.S,hero=G2.hero,npcs=G2.npcs;
+    function save(){try{if(finished||!S.startTime||S.mode==="won"||S.mode==="title")return;const z=Math.min(6,Math.max(S.zone||1,...[...S.cleared].map(c=>c+1)));
+      sv({who:S.who,ft:S.firstTry,tried:[...S.tried],cleared:[...S.cleared],scarabs:[...S.scarabs],sb:S.sentBack,zone:z,talked:npcs.filter(n=>n.talked).map(n=>n.id),el:Date.now()-S.startTime})}catch(e){}}
+    setInterval(()=>{if(S.mode==="won"){finished=true;clr()}else save()},3000);
+    const s=ld();
+    if(s&&s.who){prompt(s.who.first,(s.tried||[]).length,()=>{try{
+      S.who=s.who;S.firstTry=s.ft||0;S.tried=new Set(s.tried||[]);S.cleared=new Set(s.cleared||[]);S.scarabs=new Set(s.scarabs||[]);S.sentBack=s.sb||0;
+      npcs.forEach(n=>{n.talked=(s.talked||[]).includes(n.id)});S.startTime=Date.now()-(s.el||0);
+      qclose();const pb=document.getElementById("pbody");if(pb)pb.innerHTML="";const hd=document.getElementById("hud");if(hd)hd.hidden=false;
+      const z=s.zone||1;toStart(z);hud();showBanner(z);idle()}catch(e){console.log(e)}})}
+    return}
+
+  /* ---------- family 3: Osiris Part 1 (P, load(page)) ---------- */
+  if(has("load")&&has("P")&&P.scores){let page=1;
+    function save(){if(finished||!P.t0||!P.last)return;sv({p:{last:P.last,first:P.first,section:P.section,scores:P.scores},page,el:Date.now()-P.t0})}
+    const oL=load;load=function(n){page=n;const r=oL(n);save();return r};
+    addEventListener("message",()=>setTimeout(save,50));
+    if(has("results")){const oRes=results;results=function(){finished=true;clr();return oRes.apply(this,arguments)}}
+    setInterval(save,3000);
+    const s=ld();
+    if(s&&s.p){const n=Object.keys(s.p.scores||{}).length*4;prompt(s.p.first,n,()=>{Object.assign(P,s.p);P.t0=Date.now()-(s.el||0);const st=document.getElementById("start");if(st)st.hidden=true;load(s.page||1)})}
+    return}
+})();
+</script>
+<a href="https://robotz4good.github.io/gameshelf.html" style="position:fixed;left:10px;bottom:10px;z-index:2147483646;background:#1f3a52;color:#fff;font:700 14px system-ui,sans-serif;padding:7px 12px;border-radius:10px;text-decoration:none">&larr; Game Shelf</a></body></html>

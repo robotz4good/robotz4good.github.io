@@ -1291,6 +1291,18 @@ const SAMPLE_IMG={};const SAMPLE=(()=>{const W=800,H=600;
    bubble(g,x+pw/2,y+60+(k%2)*30,lines[k])}
   g.font='16px sans-serif';g.fillStyle='#555';g.textAlign='right';g.fillText('Sample comic made for this demo',W-14,H-4);
   const id='sample'+i;SAMPLE_IMG[id]=c.toDataURL('image/png');return {id,n,w:W,h:H}})})();
+/* empty frames further down the hall become bubbly "Post ___ here!" boards */
+function postBoards(){try{const SL=SLOTS||[];const LAB=[['student work','#ff5d8f'],['class projects','#ffb703'],['maps','#3a86ff'],['readings','#8338ec'],['reminders','#fb5607'],['class policies','#06a77d'],['the schedule','#ef476f'],['games to play','#00b4d8'],['shout-outs','#f15bb5'],['club news','#80b918']];
+ const BG=['#fff3b0','#d7f9f1','#ffe5ec','#e0f0ff','#f1e8ff'];let k=0;
+ for(let i=LIST.length;i<SL.length&&k<LAB.length;i+=2){const S=SL[i],[word,col]=LAB[k],bg=BG[k%BG.length];k++;
+  const w=S.w,h=w*.66,y=Math.max(YLO+h/2,Math.min(YHI-h/2,YEYE)),g=new THREE.Group();g.position.set(S.x,0,S.z);g.rotation.y=S.ry;
+  const tx=T(768,512,(c,W,H)=>{c.fillStyle=bg;c.fillRect(0,0,W,H);for(let j=0;j<40;j++){c.fillStyle=['#ff5d8f','#ffb703','#3a86ff','#06a77d','#8338ec'][j%5];c.globalAlpha=.35;c.beginPath();c.arc(Math.random()*W,Math.random()*H,6+Math.random()*12,0,7);c.fill()}c.globalAlpha=1;
+   c.lineJoin='round';c.textAlign='center';c.textBaseline='middle';const F=s=>'900 '+s+'px "Baloo 2","Arial Rounded MT Bold","Comic Sans MS","Chalkboard SE",system-ui,sans-serif';
+   const big=(t,yy,s,fill)=>{c.font=F(s);let sz=s;while(c.measureText(t).width>W-70&&sz>30){sz-=4;c.font=F(sz)}c.fillStyle='rgba(0,0,0,.25)';c.fillText(t,W/2+6,yy+7);c.strokeStyle='#1b1b2f';c.lineWidth=sz*.22;c.strokeText(t,W/2,yy);c.strokeStyle='#fff';c.lineWidth=sz*.1;c.strokeText(t,W/2,yy);c.fillStyle=fill;c.fillText(t,W/2,yy)};
+   big('Post',H*.24,96,'#1b1b2f');big(word,H*.52,120,col);big('here!',H*.8,96,'#1b1b2f')});
+  const fr=new THREE.Mesh(new THREE.BoxGeometry(w+0.22,h+0.22,0.1),lam(0xffffff));fr.position.set(0,y,0.06);g.add(fr);
+  const pic=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:tx}));pic.position.set(0,y,0.13);g.add(pic);pic.userData.name='Post '+word+' here!';pick.push(pic);
+  g.traverse(o=>{o.userData.comicPart=1});scene.add(g)}}catch(e){console.error('boards',e)}}
 
 const CW=3.0,CMIN=2.5,CHMAX=3.6,GAP=0.8,YLO=2.15,YHI=HH-0.6,YEYE=4.5,MID=-7,NEAR=40,FAR=70,MAXTEX=IOS?12:18,TEXW=IOS?640:800;
 let LIST=[],SLOTS=null,FR=[],inflight=0;const DATA=new Map();
@@ -1355,7 +1367,7 @@ function tick(){if(!FR.length)return;const by=FR.map(F=>({F,d:Math.hypot(F.S.x-p
   img(F.c.id,'wall',d=>{inflight--;if(!d){F.busy=0;F.fail=(F.fail||0)+1;if(F.fail<4)return;return}toTex(d,t=>{F.busy=0;if(!t||!FR.includes(F))return;F.tex=t;F.pic.material.map=t;F.pic.material.needsUpdate=true})})}}
 setInterval(tick,450);
 function getList(){jp('w=comics',L=>{if(!Array.isArray(L)){setTimeout(getList,60000);return}const sig=L.map(c=>c.id).join();if(sig!==window.__comicSig){window.__comicSig=sig;LIST=L;build()}},30000)}
-LIST=SAMPLE;build();
+LIST=SAMPLE;build();postBoards();
 /* full screen viewer */
 const st=document.createElement('style');st.textContent='#cgv{position:fixed;inset:0;z-index:90;background:#0d0b09;display:flex;align-items:center;justify-content:center;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}#cgv[hidden]{display:none}'
  +'#cgv img{max-width:100%;max-height:100%;object-fit:contain;transform-origin:0 0;will-change:transform;-webkit-user-drag:none}'

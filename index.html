@@ -148,7 +148,7 @@ function signCanvas(w,h,{top=null,main,col=null}){
  lines.forEach((t,i)=>{const y=ym-(lines.length-1)*lh/2+i*lh+fs*.04;
   g.lineJoin='round';g.strokeStyle='#000';g.lineWidth=Math.max(4,fs*.14);g.strokeText(t,w/2,y);g.fillStyle='#ffe680';g.fillText(t,w/2,y)});
  noise(g,w,h,.2,Math.round(w*h/60),2);return c}
-const signMat=(w,h,o,ei=.15)=>{const t=tex(signCanvas(w,h,o));const m=new THREE.MeshStandardMaterial({map:t,emissiveMap:t,emissive:0xffffff,color:OPT.lim?0x000000:0xffffff,emissiveIntensity:OPT.lim?.85:OPT.look!=='gritty'?.4:ei,roughness:.5});return m}; // 2020s: signs ignore room lights so every wall's sign matches
+const signMat=(w,h,o,ei=.15)=>{const t=tex(signCanvas(w,h,o));const m=new THREE.MeshStandardMaterial({map:t,emissiveMap:t,emissive:0xffffff,color:OPT.lim?0x000000:0xffffff,emissiveIntensity:OPT.lim?.85:OPT.look!=='gritty'?.4:ei,roughness:.5,fog:!OPT.lim});return m}; // no haze on signs, so the far (front) sign is as dark and crisp as the side ones // 2020s: signs ignore room lights so every wall's sign matches
 
 function doorTex(name,hex){
  const [c,g]=cv(512,1024);const [e,ge]=cv(512,1024);ge.fillStyle='#000';ge.fillRect(0,0,512,1024);
@@ -265,7 +265,7 @@ function office(d,name,th,t){const [x,z,ry]=wallPt(th,t,.06);
 function hangSign(scene,th,w,h,yBot,sm,view){const k=.8;w*=k;h*=k;yBot+=.1;const out=1.1;const [x,z,ry]=wallPt(th,0,N>16?RC*(1-Math.cos(Math.min(1.5,w/2/RC)))+out:out);
  const g=new THREE.Group();g.position.set(x,yBot+h/2,z);g.rotation.y=ry;scene.add(g);
  const sg=new THREE.Mesh(new THREE.PlaneGeometry(w,h),sm);sg.position.z=.035;g.add(sg);sg.userData.view=view;if(TIP[view]){sg.userData.tip=TIP[view];TIPS.push(sg)}PICK.push(sg);
- box(w+.08,h+.08,.06,std(0x14100c,.6,.3),0,0,0,g);box(w+.12,.06,.1,std(0xc9a24a,.35,.85),0,h/2+.05,0,g);
+ {const fm=std(0x14100c,.6,.3);fm.fog=!OPT.lim;box(w+.08,h+.08,.06,fm,0,0,0,g)}box(w+.12,.06,.1,std(0xc9a24a,.35,.85),0,h/2+.05,0,g);
  const cl=RH+1-(yBot+h);const cm=std(0x2a2a2a,.4,.85);for(const sx of[-1,1]){const c=new THREE.Mesh(new THREE.CylinderGeometry(.018,.018,cl,6),cm);c.position.set(sx*w*.4,h/2+cl/2,0);g.add(c)}
  return sg}
 function dept(d,th){const n=d.rooms.length;let top=0;

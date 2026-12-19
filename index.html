@@ -437,11 +437,11 @@ function shelves(th,SH,span,yTop){const [x,z,ry]=wallPt(th,SH,.2);const g=new TH
  g.userData.tip="Parts shelves: bins, spare robot heads and wire";TIPS.push(g)}
 // tall patina-bronze plaque flat on the Tinkerer's wall, left of the shelves, over brick and tile only (Matt)
 function wallPlaque(th,t,lines,pw,ph,yc){const [x,z,ry]=wallPt(th,t,.035);
- const CW=320,CH=Math.round(320*ph/pw);const [c,g]=cv(CW,CH);const gr=g.createLinearGradient(0,0,CW,CH);gr.addColorStop(0,'#3f7d6d');gr.addColorStop(.5,'#2f6a5c');gr.addColorStop(1,'#46857a');g.fillStyle=gr;g.fillRect(0,0,CW,CH);
+ const CW=640,CH=Math.round(640*ph/pw);const [c,g]=cv(CW,CH);const gr=g.createLinearGradient(0,0,CW,CH);gr.addColorStop(0,'#3f7d6d');gr.addColorStop(.5,'#2f6a5c');gr.addColorStop(1,'#46857a');g.fillStyle=gr;g.fillRect(0,0,CW,CH);
  for(let i=0;i<220;i++){const px=R()*CW,py=R()*CH,r=3+R()*18;g.fillStyle=R()<.6?`rgba(150,205,185,${.05+R()*.12})`:`rgba(20,50,42,${.05+R()*.15})`;g.beginPath();g.arc(px,py,r,0,7);g.fill()}
  g.strokeStyle='#b07a3c';g.lineWidth=12;g.strokeRect(8,8,CW-16,CH-16);g.strokeStyle='rgba(255,220,160,.35)';g.lineWidth=3;g.strokeRect(20,20,CW-40,CH-40);
  for(const [rx,ry2] of[[34,34],[CW-34,34],[34,CH-34],[CW-34,CH-34]]){g.fillStyle='#c08a48';g.beginPath();g.arc(rx,ry2,8,0,7);g.fill();g.fillStyle='rgba(255,240,200,.6)';g.beginPath();g.arc(rx-3,ry2-3,3,0,7);g.fill()}
- g.textAlign='center';g.textBaseline='middle';let fs=74;const F=n=>`800 ${n}px "DejaVu Sans",sans-serif`;g.font=F(fs);while(lines.some(l=>g.measureText(l).width>CW-70)){fs-=2;g.font=F(fs)}
+ g.textAlign='center';g.textBaseline='middle';let fs=Math.min(CW*.26,(CH-150)/lines.length*.78);const F=n=>`800 ${n}px "DejaVu Sans",sans-serif`;g.font=F(fs);while(lines.some(l=>g.measureText(l).width>CW-90)){fs-=2;g.font=F(fs)}
  const gap=(CH-120)/lines.length;lines.forEach((l,k)=>{const y=60+gap*(k+.5)+(k>=lines.length/2?18:-18);g.lineJoin='round';g.strokeStyle='#15241f';g.lineWidth=fs*.16;g.strokeText(l,CW/2,y);g.fillStyle='#f4ead0';g.fillText(l,CW/2,y)});
  g.fillStyle='#b07a3c';g.fillRect(CW*.25,CH/2-3,CW*.5,6);
  const tx=tex(c);const m=new THREE.MeshStandardMaterial({map:tx,emissiveMap:tx,emissive:0xffffff,emissiveIntensity:OPT.lim?.8:.45,color:OPT.lim?0x222222:0xffffff,roughness:.45,metalness:.3,fog:false});const ed=std(0x8a5a2a,.4,.7);
@@ -456,7 +456,7 @@ function tinkerWall(th){FOCUS.k={mats:[],signs:[],lights:[]};
   for(const sx of[-W/2,W/2]){box(.07,.85,.07,pm,sx,.425,0,tg);box(.3,.05,.3,std(0x222222,.8),sx,.025,0,tg)}
   for(const [y,tilt] of[[.76,.02],[.42,-.02]]){const st=tapeStrip(tg,W+.1,0,y,0,tilt);st.userData.tip="Tinkerer's Table: under construction";TIPS.push(st)}}
  const tw2=Math.min(span,3.6*TS);const [x,z,ry]=wallPt(th,0,N>16?RC*(1-Math.cos(tw2/2/RC))+.08:.08);const sY=window.SIGN_Y??3.25,sH=window.SIGN_H??tw2*460/1700,sW=Math.min(tw2,window.SIGN_W??tw2);const sm=signMat(2048,Math.round(2048*sH/sW),{main:"TINKERER'S TABLE",col:0xb48cff});const ksg=hangSign(scene,th,sW,sH,sY,sm,'k');FOCUS.k.signs.push(sm);
- {const pw=.62,ph=1.9,Wsh=span+.3,tp=Math.max(-FW/2+pw/2+.3,SH-Wsh/2-.3-pw/2);wallPlaque(th,tp,['AI','CODES.','HUMANS','BUILD.'],pw,ph,2.15)} // same height and size as the other dept signs (Matt)
+ {const Wsh=span+.3,room=(SH-Wsh/2-.1)-(-FW/2+.15),pw=Math.min(1.15,room),ph=1.8,tp=(SH-Wsh/2-.1)-pw/2;wallPlaque(th,tp,['AI','CODES.','HUMANS','BUILD.'],pw,ph,2.1)} // wide plaque, big text, fills the brick/tile gap left of the shelves (Matt)
  shelves(th,SH,span,sY+.1);
  const [lx,lz]=wallPt(th,0,1.5);const L=new THREE.PointLight(0xb48cff,4,7,2);L.position.set(lx,4.4,lz);scene.add(L);FOCUS.k.lights.push(L);
  const mat=new THREE.Mesh(new THREE.PlaneGeometry(span,2.6),std(0x1c1c1c,.95));const [mx,mz]=wallPt(th,SH,1.3);mat.rotation.x=-Math.PI/2;mat.rotation.z=ry;mat.position.set(mx,.005,mz);scene.add(mat);

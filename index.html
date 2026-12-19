@@ -148,7 +148,7 @@ function signCanvas(w,h,{top=null,main,col=null}){
  lines.forEach((t,i)=>{const y=ym-(lines.length-1)*lh/2+i*lh+fs*.04;
   g.lineJoin='round';g.strokeStyle='#000';g.lineWidth=Math.max(4,fs*.14);g.strokeText(t,w/2,y);g.fillStyle='#ffe680';g.fillText(t,w/2,y)});
  noise(g,w,h,.2,Math.round(w*h/60),2);return c}
-const signMat=(w,h,o,ei=.15)=>{const t=tex(signCanvas(w,h,o));const m=new THREE.MeshStandardMaterial({map:t,emissiveMap:t,emissive:0xffffff,emissiveIntensity:OPT.look!=='gritty'?.4:ei,roughness:.5});return m};
+const signMat=(w,h,o,ei=.15)=>{const t=tex(signCanvas(w,h,o));const m=new THREE.MeshStandardMaterial({map:t,emissiveMap:t,emissive:0xffffff,color:OPT.lim?0x000000:0xffffff,emissiveIntensity:OPT.lim?.85:OPT.look!=='gritty'?.4:ei,roughness:.5});return m}; // 2020s: signs ignore room lights so every wall's sign matches
 
 function doorTex(name,hex){
  const [c,g]=cv(512,1024);const [e,ge]=cv(512,1024);ge.fillStyle='#000';ge.fillRect(0,0,512,1024);
@@ -182,10 +182,10 @@ const FILES=[
  {label:'SAMPLE CLIP',kind:'video',col:'#d9c2ff',title:'SAMPLE CLIP',sub:'Your video plays here'},
 ];
 // doors that open a real page (new tab). Add more here: 'DOOR NAME':'https://...'
-const LINKS={'IMMERSIVE EXPERIENCES':'https://robotz4good.github.io/room.html'};
+const LINKS={'IMMERSIVE EXPERIENCES':'https://robotz4good.github.io/room.html','CONTENT GAMES':'https://robotz4good.github.io/gameshelf.html'};
 // hover explainers (tap on phones): short, plain words
 const TIP={'IMAGE SORTING':'Image Sorting: sort and label class pictures','ROBOT RUBRIC REPAIR':'Robot Rubric Repair: fix up a rubric with robot help','UI MODS':'UI Mods: change how your room looks and works',
- 'CONTENT GAMES':'Content Games: review games made from class material','IMMERSIVE EXPERIENCES':'Immersive Experiences: walk through a 3D classroom. Tap to open.','NOTES SUPPORT':'Notes Support: games that reward good notes',
+ 'CONTENT GAMES':'Content Games: the Game Shelf of review games. Tap to open.','IMMERSIVE EXPERIENCES':'Immersive Experiences: walk through a 3D classroom. Tap to open.','NOTES SUPPORT':'Notes Support: games that reward good notes',
  t:'Dept. 1: tools for teachers',s:'Dept. 2: tools for students',k:"Dept. 3: Tinkerer's Table, where custom builds get made (under construction)"};
 const DEPTS={
  s:{view:'s',col:0x3fd6ff,name:'STUDENT RESOURCES',n:2,rooms:['CONTENT GAMES','IMMERSIVE EXPERIENCES','NOTES SUPPORT'],cap:'DEPT. 2 · STUDENTS',sub:'Games · Immersive · Notes',lbl:'Students'},
@@ -417,22 +417,22 @@ function messAround(par,x0,x1,z0,z1,n){if(OPT.clean)return;for(let i=0;i<n;i++){
  if(k===0)box(.4,.35,.4,beige,x,.175,z,par).rotation.y=R()*6;else if(k===1)box(.55,.4,.4,std(0x6e5232,.9),x,.2,z,par).rotation.y=R()*6;else box(.34,.02,.28,std(0x1f5a2c,.5),x,.01,z,par).rotation.y=R()*6}}
 const K_SUB='Code · Robots · Charts';
 function tinkerWall(th){FOCUS.k={mats:[],signs:[],lights:[]};
- const span=N>16?6.4:Math.min(FW-.4,6.4),len=(span-.6)/2;
- for(const [kind,t] of[['code',-(len/2+.3)],['bots',len/2+.3]]){const [x,z,ry]=wallPt(th,t,N>16?RC*(1-Math.cos(len/2/RC))+.05:.02);const p=new THREE.Group();p.position.set(x,0,z);p.rotation.y=ry;scene.add(p);
+ const SH=N>16?0:.6,span=N>16?6.4:Math.min(FW-1.6,5.2),len=(span-.6)/2; // Matt: keep everything clear of the front-wall doors (shifted toward the back)
+ for(const [kind,t] of[['code',SH-(len/2+.3)],['bots',SH+len/2+.3]]){const [x,z,ry]=wallPt(th,t,N>16?RC*(1-Math.cos(len/2/RC))+.05:.02);const p=new THREE.Group();p.position.set(x,0,z);p.rotation.y=ry;scene.add(p);
   p.userData.tip=kind==='code'?'Code bench: screens of code and charts for new builds':'Robot bench: one robot solders a board while another is taken apart for repair';TIPS.push(p);desk(p,len,kind,true);mess(p,len,kind);if(kind==='bots')robot(p,-len/2+1.3+.33,1.08,Math.PI,{eyes:0x40e0ff,work:true}).scale.setScalar(.82)}
  // tape across the Tinkerer's Table: two posts with sagging strips, between the benches and the rover lane
- {const [tx,tz,tr]=wallPt(th,0,1.35);const tg=new THREE.Group();tg.position.set(tx,0,tz);tg.rotation.y=tr;scene.add(tg);const W=span+.4,pm=std(0xf59e0b,.6);
+ {const [tx,tz,tr]=wallPt(th,SH,1.35);const tg=new THREE.Group();tg.position.set(tx,0,tz);tg.rotation.y=tr;scene.add(tg);const W=span+.2,pm=std(0xf59e0b,.6);
   for(const sx of[-W/2,W/2]){box(.07,.85,.07,pm,sx,.425,0,tg);box(.3,.05,.3,std(0x222222,.8),sx,.025,0,tg)}
   for(const [y,tilt] of[[.76,.02],[.42,-.02]]){const st=tapeStrip(tg,W+.1,0,y,0,tilt);st.userData.tip="Tinkerer's Table: under construction";TIPS.push(st)}}
  // a delivery rover hauls a parts crate back and forth in front of the benches
- {const [rx,rz,rry]=wallPt(th,0,2.1);const lane=new THREE.Group();lane.position.set(rx,0,rz);lane.rotation.y=rry;scene.add(lane);const rv=new THREE.Group();lane.add(rv);rv.userData.tip='Delivery rover: hauls a crate of parts';TIPS.push(rv);
+ {const [rx,rz,rry]=wallPt(th,SH,2.1);const lane=new THREE.Group();lane.position.set(rx,0,rz);lane.rotation.y=rry;scene.add(lane);const rv=new THREE.Group();lane.add(rv);rv.userData.tip='Delivery rover: hauls a crate of parts';TIPS.push(rv);
   box(.56,.14,.4,std(0x2563eb,.5,.3),0,.13,0,rv);box(.5,.24,.36,std(0xf59e0b,.6),0,.33,0,rv);for(let j=0;j<2;j++)box(.36,.012,.26,std(0x1f5a2c,.5),0,.46+j*.02,0,rv);
   const eye=new THREE.Mesh(new THREE.CircleGeometry(.035,12),glow(0x40e0ff,3));eye.position.set(.285,.15,0);eye.rotation.y=Math.PI/2;rv.add(eye);
   for(const sx of[-.2,.2])for(const sz of[-.22,.22]){const w=new THREE.Mesh(new THREE.CylinderGeometry(.07,.07,.05,14),dk);w.rotation.x=Math.PI/2;w.position.set(sx,.07,sz);rv.add(w)}
   const run=span/2-.6;anim.push(t=>{const c=(t*.18)%2,u=c<1?c:2-c,e=u*u*(3-2*u);rv.position.x=-run+2*run*e;rv.rotation.y=c<1?0:Math.PI});rv.position.x=-run*.2}
  const tw2=Math.min(span,3.6*TS);const [x,z,ry]=wallPt(th,0,N>16?RC*(1-Math.cos(tw2/2/RC))+.08:.08);const sm=signMat(1700,460,{top:'DEPT. 3',main:"TINKERER'S TABLE",col:0xb48cff});hangSign(scene,th,tw2,tw2*460/1700,3.25,sm,'k');FOCUS.k.signs.push(sm);
  const [lx,lz]=wallPt(th,0,1.5);const L=new THREE.PointLight(0xb48cff,4,7,2);L.position.set(lx,4.4,lz);scene.add(L);FOCUS.k.lights.push(L);
- const mat=new THREE.Mesh(new THREE.PlaneGeometry(span,2.6),std(0x1c1c1c,.95));const [mx,mz]=wallPt(th,0,1.3);mat.rotation.x=-Math.PI/2;mat.rotation.z=ry;mat.position.set(mx,.005,mz);scene.add(mat);
+ const mat=new THREE.Mesh(new THREE.PlaneGeometry(span,2.6),std(0x1c1c1c,.95));const [mx,mz]=wallPt(th,SH,1.3);mat.rotation.x=-Math.PI/2;mat.rotation.z=ry;mat.position.set(mx,.005,mz);scene.add(mat);
  V.k=camFor(th,{cap:"DEPT. 3 · TINKERER'S TABLE",sub:K_SUB,lbl:'Tinkerers'},1.6)}
 function tinkerIsland(){FOCUS.k={mats:[],signs:[],lights:[]};
  const len=2.6;
@@ -691,8 +691,8 @@ function place(pos,tgt,f){cam.position.copy(pos);// wide screens: keep the HORIZ
  cam.fov=cam.aspect<1?Math.min(f*1.25,88):Math.max(50,2*Math.atan(Math.tan(f*Math.PI/360)/cam.aspect)*180/Math.PI);cam.updateProjectionMatrix();PJ.place();
  const d=tmp.copy(tgt).sub(pos);const r=d.length();const yaw0=Math.atan2(d.x,-d.z),pit0=Math.asin(d.y/r)+(cam.aspect>1.3?.07:0);const yy=yaw0+yaw,pp=Math.max(-1.45,Math.min(1.45,pit0+pitch));
  cam.lookAt(pos.x+Math.sin(yy)*Math.cos(pp),pos.y+Math.sin(pp),pos.z-Math.cos(yy)*Math.cos(pp))}
-function focusDept(k){for(const [key,f] of Object.entries(FOCUS)){const on=key===k,any=!!FOCUS[k];const sb=OPT.look!=='gritty'?.4:.15;
- f.signs.forEach(m=>m.emissiveIntensity=on?sb+.4:any?sb*.3:sb);f.mats.forEach(m=>m.emissiveIntensity=on?1.7:any?.6:1.1);f.lights.forEach((l,i)=>l.intensity=f.base[i]*(on?1.6:any?.45:1))}}
+function focusDept(k){for(const [key,f] of Object.entries(FOCUS)){const on=key===k,any=!!FOCUS[k];const sb=OPT.lim?.85:OPT.look!=='gritty'?.4:.15;
+ f.signs.forEach(m=>m.emissiveIntensity=OPT.lim?(on?1:any?.55:sb):on?sb+.4:any?sb*.3:sb);f.mats.forEach(m=>m.emissiveIntensity=on?1.7:any?.6:1.1);f.lights.forEach((l,i)=>l.intensity=f.base[i]*(on?1.6:any?.45:1))}}
 const curT=new THREE.Vector3();
 function go(k,instant){if(!V[k])return;if(k!=='play'&&PLAY&&PLAY.cur!==null)PLAY.stop();if(PROJ&&SLIDES.includes(k))PROJ.show(k);focusDept(k);const v=V[k];
  if(instant){cam.position.set(...v.p);curT.set(...v.t);cam.fov=v.f;tw=1}else{from={p:cam.position.clone(),t:curT.clone(),f:cam.fov};to={p:new THREE.Vector3(...v.p),t:new THREE.Vector3(...v.t),f:v.f};tw=0}

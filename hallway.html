@@ -1272,29 +1272,11 @@ document.getElementById('load').remove();{const bk=document.getElementById('back
 try{(()=>{
 const CU='';
 /* public copy: the comic wall shows made-up sample comics drawn here (no real student work, no names, nothing fetched) */
-const SAMPLE_IMG={};const SAMPLE=(()=>{const W=800,H=600;
- const fig=(g,x,y,s,c,robot)=>{g.strokeStyle='#111';g.lineWidth=4;g.fillStyle=c;if(robot){g.fillRect(x-14*s,y-60*s,28*s,24*s);g.strokeRect(x-14*s,y-60*s,28*s,24*s);g.fillRect(x-18*s,y-34*s,36*s,34*s);g.strokeRect(x-18*s,y-34*s,36*s,34*s);g.fillStyle='#38bdf8';g.fillRect(x-8*s,y-52*s,5*s,5*s);g.fillRect(x+3*s,y-52*s,5*s,5*s)}
-  else{g.beginPath();g.arc(x,y-50*s,13*s,0,7);g.fill();g.stroke();g.beginPath();g.moveTo(x,y-37*s);g.lineTo(x,y-5*s);g.moveTo(x-16*s,y-26*s);g.lineTo(x+16*s,y-26*s);g.moveTo(x,y-5*s);g.lineTo(x-12*s,y+14*s);g.moveTo(x,y-5*s);g.lineTo(x+12*s,y+14*s);g.stroke()}};
- const bubble=(g,x,y,t)=>{g.font='bold 22px Comic Sans MS,Chalkboard,sans-serif';const w=g.measureText(t).width+24;g.fillStyle='#fff';g.strokeStyle='#111';g.lineWidth=3;g.beginPath();g.ellipse(x,y,w/2,24,0,0,7);g.fill();g.stroke();g.fillStyle='#111';g.textAlign='center';g.textBaseline='middle';g.fillText(t,x,y)};
- const IDEAS=[['The Lost Pencil',['#fde68a','#fbcfe8','#bbf7d0'],['Where did it go?','Under the desk?','Found it!'],0],
-  ['Robot Helps With Notes',['#bfdbfe','#ddd6fe','#fed7aa'],['Too many notes!','Let me sort them.','Color coded!'],1],
-  ['Flood Season on the Nile',['#a5f3fc','#bbf7d0','#fde68a'],['The river is rising!','Good soil for crops.','Big harvest!'],0],
-  ['The Big Review Game',['#fecaca','#fde68a','#c7d2fe'],['Question 1...','I know this one!','Team wins!'],0],
-  ['Map Mix-Up',['#d9f99d','#e0e7ff','#fef3c7'],['Which way is north?','Check the compass.','Oh, up!'],1],
-  ['Building a Pyramid',['#fef3c7','#fde68a','#fed7aa'],['One block...','A thousand blocks...','Done! (20 years)'],0],
-  ['Note-Taking Hero',['#e9d5ff','#bae6fd','#bbf7d0'],['Quiz tomorrow?!','I have my notes.','Ready!'],1],
-  ['The Lunch Line Robot',['#fecdd3','#fef9c3','#cffafe'],['Next please!','Beep: one apple.','Have a nice day!'],1]];
- return IDEAS.map(([n,cols,lines,rb],i)=>{const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,W,H);
-  g.fillStyle='#111';g.font='900 34px Comic Sans MS,Chalkboard,sans-serif';g.textAlign='center';g.fillText(n,W/2,42);
-  const pw=(W-40)/3;for(let k=0;k<3;k++){const x=10+k*(pw+10),y=64;g.fillStyle=cols[k];g.fillRect(x,y,pw,H-78);g.strokeStyle='#111';g.lineWidth=5;g.strokeRect(x,y,pw,H-78);
-   g.fillStyle='rgba(0,0,0,.08)';g.fillRect(x,H-120,pw,106);fig(g,x+pw*.32,H-90,1.6,'#f4a261',false);fig(g,x+pw*.72,H-90,1.6,rb?'#94a3b8':'#e76f51',!!rb&&k>0);
-   bubble(g,x+pw/2,y+60+(k%2)*30,lines[k])}
-  g.font='16px sans-serif';g.fillStyle='#555';g.textAlign='right';g.fillText('Sample comic made for this demo',W-14,H-4);
-  const id='sample'+i;SAMPLE_IMG[id]=c.toDataURL('image/png');return {id,n,w:W,h:H}})})();
+const SAMPLE_IMG={},SAMPLE=[]; /* no sample comics: the wall shows only the "Post ___ here!" boards */
 /* empty frames further down the hall become bubbly "Post ___ here!" boards */
 function postBoards(){try{const SL=SLOTS||[];const LAB=[['student work','#ff5d8f'],['class projects','#ffb703'],['maps','#3a86ff'],['readings','#8338ec'],['reminders','#fb5607'],['class policies','#06a77d'],['the schedule','#ef476f'],['games to play','#00b4d8'],['shout-outs','#f15bb5'],['club news','#80b918']];
  const BG=['#fff3b0','#d7f9f1','#ffe5ec','#e0f0ff','#f1e8ff'];let k=0;
- for(let i=LIST.length;i<SL.length&&k<LAB.length;i+=2){const S=SL[i],[word,col]=LAB[k],bg=BG[k%BG.length];k++;
+ for(let i=0;i<SL.length&&k<LAB.length;i+=2){const S=SL[i],[word,col]=LAB[k],bg=BG[k%BG.length];k++;
   const w=S.w,h=w*.66,y=Math.max(YLO+h/2,Math.min(YHI-h/2,YEYE)),g=new THREE.Group();g.position.set(S.x,0,S.z);g.rotation.y=S.ry;
   const tx=T(768,512,(c,W,H)=>{c.fillStyle=bg;c.fillRect(0,0,W,H);for(let j=0;j<40;j++){c.fillStyle=['#ff5d8f','#ffb703','#3a86ff','#06a77d','#8338ec'][j%5];c.globalAlpha=.35;c.beginPath();c.arc(Math.random()*W,Math.random()*H,6+Math.random()*12,0,7);c.fill()}c.globalAlpha=1;
    c.lineJoin='round';c.textAlign='center';c.textBaseline='middle';const F=s=>'900 '+s+'px "Baloo 2","Arial Rounded MT Bold","Comic Sans MS","Chalkboard SE",system-ui,sans-serif';

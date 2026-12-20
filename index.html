@@ -477,7 +477,7 @@ function shelves(th,SH,span,yTop){const [x,z,ry]=wallPt(th,SH,.2);const g=new TH
   if(!noLean){const lean=mesh(new THREE.BoxGeometry(.085,.3,.22),std(0x7c3aed,.7),bx+.09,.15,0,q);lean.rotation.z=-.35}return tip(q,tipT||'Books: coding, grammar, history, myths, logic, music theory, neuroscience, AI')};
  // bobblehead of a long-dead thinker: big head, name plate
  const bobble=(px,py,o)=>{const q=grp(px,py);const s=o.s||1;q.scale.setScalar(s);
-  mesh(new THREE.CylinderGeometry(.075,.08,.035,20),std(0x222222,.5,.3),0,.0175,0,q);mesh(new THREE.PlaneGeometry(.15,.03),label(o.plate,.15,.03,'#ffe7a0','#222'),0,.018,.081,q);
+  mesh(new THREE.CylinderGeometry(.075,.08,.035,20),std(0x222222,.5,.3),0,.0175,0,q);if(o.plate)mesh(new THREE.PlaneGeometry(.15,.03),label(o.plate,.15,.03,'#ffe7a0','#222'),0,.018,.081,q);
   mesh(new THREE.CylinderGeometry(.042,.06,.11,16),std(o.coat,.7),0,.09,0,q);
   if(o.toga){const t=mesh(new THREE.CylinderGeometry(.044,.062,.1,16,1,true,-.6,2.2),std(0xf5f0e1,.8),0,.09,.003,q)}
   if(o.collar)mesh(new THREE.BoxGeometry(.05,.025,.02),std(o.collar,.6),0,.135,.04,q);
@@ -585,7 +585,7 @@ function tinkerWall(th){FOCUS.k={mats:[],signs:[],lights:[]};
  {const Wsh=span+.3,room=(SH-Wsh/2-.1)-(-FW/2+.15),pw=Math.min(1.15,room),ph=1.8,tp=(SH-Wsh/2-.1)-pw/2;wallPlaque(th,tp,['AI','CODES.','HUMANS','BUILD.'],pw,ph,2.1)} // wide plaque, big text, fills the brick/tile gap left of the shelves (Matt)
  shelves(th,SH,span,sY+.1);
  // standalone reporter bobblehead on the code bench (Matt): bald, scowling, original face, plain round glasses, fedora with PRESS card, arms crossed; no tattoos, no name
- if(window.__bobble&&(window.__botBench||window.__codeBench)){const [cb,cl]=window.__botBench||window.__codeBench;const rb=window.__bobble(0,0,{plate:'REPORTER',skin:0xd9a88a,coat:0x8a8f96,collar:0xf4f1ea,tie:0x1f3a5f,notepad:true,pencilEar:true,hair:'none',hairCol:0x4a3426,glasses:true,thinGlasses:true,brows:'#2a1e16',skeptic:true,mouth:'flat',oval:true,ears:true,nose:true,hat:true,hatCol:0xa88a5c,bandCol:0x4a3222,tip:'Reporter: ask hard questions.',s:2.1});rb.parent.remove(rb);cb.add(rb);rb.position.set(-cl/2+.28,.93,.74);rb.rotation.y=-.2;window.__REP=[cb,-cl/2+.28]} // front edge, toward the viewer (Matt)
+ if(window.__bobble&&(window.__botBench||window.__codeBench)){const [cb,cl]=window.__botBench||window.__codeBench;const rb=window.__bobble(0,0,{plate:'',skin:0xd9a88a,coat:0x8a8f96,collar:0xf4f1ea,tie:0x1f3a5f,notepad:true,pencilEar:true,hair:'none',hairCol:0x4a3426,glasses:true,thinGlasses:true,brows:'#2a1e16',skeptic:true,mouth:'flat',oval:true,ears:true,nose:true,hat:true,hatCol:0xa88a5c,bandCol:0x4a3222,tip:'Press: ask hard questions.',s:2.1});rb.parent.remove(rb);cb.add(rb);rb.position.set(-cl/2+.28,.93,.74);rb.rotation.y=-.2;window.__REP=[cb,-cl/2+.28]} // front edge, toward the viewer (Matt)
  const [lx,lz]=wallPt(th,0,1.5);const L=new THREE.PointLight(0xb48cff,4,7,2);L.position.set(lx,4.4,lz);scene.add(L);FOCUS.k.lights.push(L);
  const mat=new THREE.Mesh(new THREE.PlaneGeometry(span,2.6),std(0x1c1c1c,.95));const [mx,mz]=wallPt(th,SH,1.3);mat.rotation.x=-Math.PI/2;mat.rotation.z=ry;mat.position.set(mx,.005,mz);scene.add(mat);
  V.k=camFor(th,{cap:"TINKERER'S TABLE",sub:K_SUB,lbl:'Tinkerers'},1.6)}

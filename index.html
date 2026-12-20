@@ -74,7 +74,7 @@ body.player #slides .file:hover{animation-play-state:paused}
 /* short landscape (phones on their side): smaller nav + chips so they fit beside the floor name instead of over doors (Matt) */
 @media(max-height:520px) and (orientation:landscape){#nav{width:min(215px,26vw);gap:5px;padding:6px 6px calc(6px + env(safe-area-inset-bottom))}#nav button{min-height:30px;font-size:12px}body.player #slides .file{width:44px;padding:4px}body.player #slides .file .win{font-size:8px}body.player #slides{gap:7px}}
 #slideFS{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}#slideFS[hidden]{display:none}
-#fsC{filter:brightness(1.12) contrast(1.06);width:100%;height:auto;max-height:100%;max-width:calc(100vh*16/9);aspect-ratio:16/9}
+#fsC{width:100%;height:auto;max-height:100%;max-width:calc(100vh*16/9);aspect-ratio:16/9}
 #fsHint{color:#e8e2d4;font:700 16px Inter,Arial,sans-serif;margin:14px 0 0;display:none}@media(orientation:portrait){#fsHint{display:block}}
 #fsX{position:absolute;top:calc(10px + env(safe-area-inset-top));right:calc(10px + env(safe-area-inset-right));width:48px;height:48px;border-radius:50%;border:2px solid rgba(255,255,255,.7);background:rgba(30,30,30,.85);color:#fff;font:700 30px/1 Arial,sans-serif;cursor:pointer}
 #fsBtn{position:fixed;top:12px;right:12px;z-index:6;padding:8px 14px;border-radius:10px;border:2px solid rgba(255,255,255,.6);background:rgba(20,24,30,.85);color:#fff;font:800 15px Inter,Arial,sans-serif;cursor:pointer}#fsBtn[hidden]{display:none}
@@ -677,7 +677,7 @@ function player(){
    if(!f._im)f._im=f.imgs.map(src=>{const im=new Image();im.src=src;return im});const im=f._im[si];g.fillStyle='#000';g.fillRect(0,0,CW,CH);g.globalAlpha=b;
    if(im.complete&&im.naturalWidth){const z=1+.035*u,dx=Math.sin(t*9)*1.2,dy=Math.cos(t*7)*.8;g.filter='contrast(1.18) saturate(1.35) brightness(1.16)';g.drawImage(im,CW/2-CW*z/2+dx,CH/2-CH*z/2+dy,CW*z,CH*z);g.filter='none'}
    else{g.fillStyle=f.col;g.font=F(800,48);g.fillText('Loading slide...',CW/2,CH/2)}
-   if(f.caps){const c=f.caps[si];g.font=F(800,62);const w=g.measureText(c).width+90;g.fillStyle='rgba(10,20,60,.9)';g.fillRect(CW/2-w/2,CH-140,w,96);g.strokeStyle='#fff';g.lineWidth=6;g.strokeRect(CW/2-w/2,CH-140,w,96);g.fillStyle='#fff';g.fillText(c,CW/2,CH-90)}
+   if(f.caps){const c=f.caps[si];let cp=84;g.font=F(800,cp);while(g.measureText(c).width>CW-160&&cp>40){cp-=4;g.font=F(800,cp)}const w=g.measureText(c).width+100;g.fillStyle='rgba(6,12,40,.96)';g.fillRect(CW/2-w/2,CH-176,w,132);g.strokeStyle='#fff';g.lineWidth=7;g.strokeRect(CW/2-w/2,CH-176,w,132);g.fillStyle='#fff';g.fillText(c,CW/2,CH-108)}
    const vg=g.createRadialGradient(CW/2,CH/2,CH*.45,CW/2,CH/2,CW*.62);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.22)');g.fillStyle=vg;g.fillRect(0,0,CW,CH);
    g.globalAlpha=1;f._b=b;f._i=i;window.__fsDraw&&window.__fsDraw(cc)}
   else if(f.kind==='slides'){const n=f.pages.length,i=Math.floor(t/2.6)%n,[num,txt]=f.pages[i],u=(t%2.6)/2.6;

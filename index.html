@@ -8,7 +8,7 @@
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%;background:#000;overflow:hidden;font:16px/1.4 Inter,system-ui,sans-serif;color:#fff}
 #wrap{position:fixed;inset:0}
-canvas#gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+canvas#gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
 canvas#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 nav{position:absolute;left:0;right:0;bottom:0;margin:0 auto;max-width:900px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:12px 12px calc(12px + env(safe-area-inset-bottom));pointer-events:none}
 nav button{pointer-events:auto;--c:#ffd27a;--c2:#e0a020;min-height:52px;border-radius:999px;border:3px solid #fff;color:#111;font:800 16px/1.1 Inter,system-ui,sans-serif;letter-spacing:.01em;
@@ -58,7 +58,7 @@ body.proj nav{left:auto;right:0;margin:0;max-width:min(460px,55vw);grid-template
 #tip.on{opacity:1}
 
 /* compact 2x2 nav, bottom right (Matt Dec 19): Teachers | Students / Tinkerers | Reset (Reset bottom right) */
-#nav{left:auto;right:0;margin:0;width:min(300px,48vw);max-width:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:10px 10px calc(10px + env(safe-area-inset-bottom))}
+#nav{left:auto;right:0;margin:0;width:min(300px,max(24vw,220px));max-width:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:10px 10px calc(10px + env(safe-area-inset-bottom))}
 #nav button{min-height:40px;font-size:14px;padding:0 6px;border-width:2px;box-shadow:0 4px 0 rgba(0,0,0,.55),0 6px 12px rgba(0,0,0,.4),inset 0 -3px 0 rgba(0,0,0,.18)}
 #nav button[data-k=t]{grid-area:1/1}#nav button[data-k=s]{grid-area:1/2}#nav button[data-k=k]{grid-area:2/1}#nav button[data-k=reset]{grid-area:2/2}
 /* placeUI() parks these where they never cover the floor name/tagline, the projector or door words; no motion (Matt) */
@@ -66,14 +66,17 @@ body.proj nav{left:auto;right:0;margin:0;max-width:min(460px,55vw);grid-template
 @media(max-width:560px){#slides{gap:8px}#slides .file{width:68px}#slides .file .win{font-size:9px;letter-spacing:0;padding:1px}#slides .slide{padding:6px}}
 /* file chips float low, just right of the projector, so they never cover it or a door label (Matt) */
 body.player #slides{position:fixed;left:clamp(72px,18vw,250px);bottom:calc(14px + env(safe-area-inset-bottom));gap:10px;z-index:3}
-body.player #slides .file{width:clamp(58px,min(6.4vw,11vh),84px);padding:6px;--r:-3deg;transform:rotate(var(--r))}
-body.player #slides .file:nth-child(even){--r:3deg}
+body.player #slides .file{width:clamp(58px,min(6.4vw,11vh),84px);padding:6px;--r:0deg;transform:none}
+body.player #slides .file:nth-child(n){--r:0deg;transform:none}
 body.player #slides .file .win{font-size:clamp(9px,.9vw,12px);letter-spacing:0}
 body.player #slides .file:hover{animation-play-state:paused}
 @keyframes bob{0%,100%{transform:translateY(0) rotate(var(--r))}50%{transform:translateY(-6px) rotate(var(--r))}}
 /* short landscape (phones on their side): smaller nav + chips so they fit beside the floor name instead of over doors (Matt) */
 @media(max-height:520px) and (orientation:landscape){#nav{width:min(215px,26vw);gap:5px;padding:6px 6px calc(6px + env(safe-area-inset-bottom))}#nav button{min-height:30px;font-size:12px}body.player #slides .file{width:44px;padding:4px}body.player #slides .file .win{font-size:8px}body.player #slides{gap:7px}}
-#howmini{display:none}body.player #howmini{display:block;position:fixed;left:200px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:3}
+#howmini{display:none}body.player #howmini{display:block;pointer-events:auto;position:fixed;left:200px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:3}
+#zoomc{display:none}body.player #zoomc{display:flex;flex-direction:column;gap:3px;position:fixed;left:250px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:3;pointer-events:auto}
+#zoomc button{box-sizing:border-box;width:clamp(22px,2vw,26px);height:calc((clamp(40px,min(4.2vw,6.4vh),50px) - 3px)/2);min-height:0;padding:0;border-radius:5px;border:1.5px solid rgba(232,226,212,.45);background:rgba(58,66,74,.8);color:#efe9dc;font:800 15px/1 Inter,Arial,sans-serif;cursor:pointer;box-shadow:0 2px 0 rgba(0,0,0,.4)}
+#zoomc button:active{transform:translateY(1px)}
 #howmini .mini{box-sizing:border-box;min-height:0;display:flex;align-items:center;justify-content:center;width:clamp(40px,min(4.2vw,6.4vh),50px);height:clamp(40px,min(4.2vw,6.4vh),50px);aspect-ratio:1;padding:0;border-radius:7px;border:1.5px solid rgba(232,226,212,.55);background:rgba(58,66,74,.88);box-shadow:0 3px 0 rgba(0,0,0,.45);transform:none;animation:none}
 #howmini .mini .win{display:flex;align-items:center;justify-content:center;width:100%;height:100%;text-align:center;background:none;border:0;color:#efe9dc;font:800 clamp(8.5px,.85vw,10px)/1.12 Inter,Arial,sans-serif;letter-spacing:.02em;text-shadow:none;padding:0}
 #howmini .mini[aria-pressed=true]{outline:3px solid #fff3b0;box-shadow:0 0 14px 3px rgba(255,236,150,.7)}
@@ -103,7 +106,7 @@ body.player #slides.col{flex-direction:column} /* narrow screens: chips stack ov
 <div id="wrap"><canvas id="gl"></canvas><canvas id="fx"></canvas>
 <button id="optBtn" type="button" aria-expanded="false" aria-controls="opts">Views</button>
 <div id="opts"></div>
-<div id="proj"><div id="howmini"></div><div id="slides" role="group" aria-label="Slides"></div><canvas id="projC" width="600" height="500" aria-hidden="true"></canvas></div>
+<div id="proj"><div id="howmini"></div><div id="zoomc" role="group" aria-label="Zoom"><button type="button" data-z="in" aria-label="Zoom in">+</button><button type="button" data-z="out" aria-label="Zoom out">&minus;</button></div><div id="slides" role="group" aria-label="Slides"></div><canvas id="projC" width="600" height="500" aria-hidden="true"></canvas></div>
 <div id="enterFx" aria-hidden="true"></div><div id="shelfP" hidden role="dialog" aria-label="Shelf close-up"><button type="button" class="x" aria-label="Close">✕</button><h3></h3><div class="row"></div><div class="plates"></div></div><nav id="nav"></nav><div id="tip" role="tooltip"></div></div>
 <script>/* links leave the page through a real <a> the viewer taps: Safari blocks window.open from inside the Claude viewer */
 (function(){let b=null,a=null;
@@ -571,7 +574,7 @@ function wallPlaque(th,t,lines,pw,ph,yc){const [x,z,ry]=wallPt(th,t,.035);
 function tinkerWall(th){FOCUS.k={mats:[],signs:[],lights:[]};
  const SH=N>16?0:.6,span=N>16?6.4:Math.min(FW-1.6,5.2),len=(span-.6)/2; // Matt: keep everything clear of the front-wall doors (shifted toward the back)
  for(const [kind,t] of[['code',SH-(len/2+.3)],['bots',SH+len/2+.3]]){const [x,z,ry]=wallPt(th,t,N>16?RC*(1-Math.cos(len/2/RC))+.05:.02);const p=new THREE.Group();p.position.set(x,0,z);p.rotation.y=ry;scene.add(p);
-  p.userData.tip=kind==='code'?'Code bench: screens of code and charts for new builds':'Robot bench: one robot solders a board while another is taken apart for repair';TIPS.push(p);if(kind==='code')window.__codeBench=[p,len];p.position.y=.2;for(const sx of[-len/2+.06,len/2-.06])box(.06,.2,.84,dk,sx,-.1,.45,p);desk(p,len,kind,true);mess(p,len,kind)} // standing-height benches, clear floor, no chairs or floor robots (Matt)
+  p.userData.tip=kind==='code'?'Code bench: screens of code and charts for new builds':'Robot bench: one robot solders a board while another is taken apart for repair';TIPS.push(p);if(kind==='code')window.__codeBench=[p,len];else window.__botBench=[p,len];p.position.y=.2;for(const sx of[-len/2+.06,len/2-.06])box(.06,.2,.84,dk,sx,-.1,.45,p);desk(p,len,kind,true);mess(p,len,kind)} // standing-height benches, clear floor, no chairs or floor robots (Matt)
  // tape across the Tinkerer's Table: two posts with sagging strips, between the benches and the rover lane
  {const [tx,tz,tr]=wallPt(th,SH,1.35);const tg=new THREE.Group();tg.position.set(tx,0,tz);tg.rotation.y=tr;scene.add(tg);const W=span+.2,pm=std(0xf59e0b,.6);
   for(const sx of[-W/2,W/2]){box(.07,.85,.07,pm,sx,.425,0,tg);box(.3,.05,.3,std(0x222222,.8),sx,.025,0,tg)}
@@ -580,7 +583,7 @@ function tinkerWall(th){FOCUS.k={mats:[],signs:[],lights:[]};
  {const Wsh=span+.3,room=(SH-Wsh/2-.1)-(-FW/2+.15),pw=Math.min(1.15,room),ph=1.8,tp=(SH-Wsh/2-.1)-pw/2;wallPlaque(th,tp,['AI','CODES.','HUMANS','BUILD.'],pw,ph,2.1)} // wide plaque, big text, fills the brick/tile gap left of the shelves (Matt)
  shelves(th,SH,span,sY+.1);
  // standalone reporter bobblehead on the code bench (Matt): bald, scowling, original face, plain round glasses, fedora with PRESS card, arms crossed; no tattoos, no name
- if(window.__bobble&&window.__codeBench){const [cb,cl]=window.__codeBench;const rb=window.__bobble(0,0,{plate:'REPORTER',skin:0xd9a88a,coat:0x2b2b2b,collar:0xdde8ee,tie:0x8b1a1a,notepad:true,pencilEar:true,hair:'none',hairCol:0x4a3426,glasses:true,brows:'#2a1e16',scowl:true,hat:true,tip:'Reporter: ask hard questions.',s:2.1});rb.parent.remove(rb);cb.add(rb);rb.position.set(cl/2-.25,.93,.74);rb.rotation.y=.2} // front edge, toward the viewer (Matt)
+ if(window.__bobble&&(window.__botBench||window.__codeBench)){const [cb,cl]=window.__botBench||window.__codeBench;const rb=window.__bobble(0,0,{plate:'REPORTER',skin:0xd9a88a,coat:0x2b2b2b,collar:0xdde8ee,tie:0x8b1a1a,notepad:true,pencilEar:true,hair:'none',hairCol:0x4a3426,glasses:true,brows:'#2a1e16',scowl:true,hat:true,tip:'Reporter: ask hard questions.',s:2.1});rb.parent.remove(rb);cb.add(rb);rb.position.set(-cl/2+.28,.93,.74);rb.rotation.y=-.2} // front edge, toward the viewer (Matt)
  const [lx,lz]=wallPt(th,0,1.5);const L=new THREE.PointLight(0xb48cff,4,7,2);L.position.set(lx,4.4,lz);scene.add(L);FOCUS.k.lights.push(L);
  const mat=new THREE.Mesh(new THREE.PlaneGeometry(span,2.6),std(0x1c1c1c,.95));const [mx,mz]=wallPt(th,SH,1.3);mat.rotation.x=-Math.PI/2;mat.rotation.z=ry;mat.position.set(mx,.005,mz);scene.add(mat);
  V.k=camFor(th,{cap:"TINKERER'S TABLE",sub:K_SUB,lbl:'Tinkerers'},1.6)}
@@ -705,17 +708,16 @@ if(OPT.layout==='bays'&&!PM){ // brick piers between the departments, with an ar
  for(const c of[-A,0,A]){const [x,z,ry]=wallPt(c,0,1.7);const b=new THREE.Mesh(new THREE.BoxGeometry(N>16?2*RC*Math.sin(A/2):FW,.35,.3),std(0x2c2a26,.6,.4));b.position.set(x,RH-.6,z);b.rotation.y=ry;scene.add(b)}}
 
 // floor logo, reads upright from the start; wide screens pull it forward (logoZ)
-window.logoZ=()=>{const L=window.__LOGO;if(L)L.position.z=innerWidth/innerHeight>1?-1.2:-2.9};
+window.logoZ=()=>{const L=window.__LOGO;if(L)L.position.z=innerWidth/innerHeight>1?-2.0:-3.6}; // Matt Dec 20: raised ~0.8 m off the bottom of the screen, a bit smaller
 {const S=1024,[c,g]=cv(S,S);const C=S/2;
  const hexP=r=>{g.beginPath();for(let i=0;i<6;i++){const a=i*Math.PI/3;i?g.lineTo(C+r*Math.cos(a),C+r*Math.sin(a)):g.moveTo(C+r*Math.cos(a),C+r*Math.sin(a))}g.closePath()}; // flat sides front and back, like the room
- g.fillStyle='#6a1410';hexP(510);g.fill();g.strokeStyle='#c9a24a';g.lineWidth=20;hexP(492);g.stroke();
- g.fillStyle=OPT.clean?'#0d0d0d':'#1a120c';hexP(448);g.fill();g.fillStyle='#c9a24a';
- for(let i=0;i<6;i++){const a=i*Math.PI/3,b=(i+1)*Math.PI/3;for(let k=1;k<6;k++){const u=k/6,x=C+448*((1-u)*Math.cos(a)+u*Math.cos(b)),y=C+448*((1-u)*Math.sin(a)+u*Math.sin(b));g.save();g.translate(x,y);g.rotate((a+b)/2+Math.PI/2);g.fillRect(-14,0,28,36);g.restore()}}
- g.textAlign='center';g.textBaseline='middle';let fs=130;const F=s=>`800 ${s}px "DejaVu Sans",sans-serif`;g.font=F(fs);while(g.measureText('robotz4good').width>720){fs-=4;g.font=F(fs)}
- g.fillStyle='#ffe7a0';g.fillText('robotz4good',C,C-20);let ts=54;g.font=F(ts);while(g.measureText('WRITE. PLAY. BUILD. SHARE.').width>580){ts-=2;g.font=F(ts)}g.fillStyle='#fff4d8';g.fillText('WRITE. PLAY. BUILD. SHARE.',C,C+90); // fits inside the hexagon on every device fontg.fillStyle='#c9a24a';g.fillRect(C-250,C+44,500,5);
+ g.fillStyle='#22262b';hexP(510);g.fill();g.strokeStyle='#c9a24a';g.lineWidth=7;hexP(486);g.stroke();
+ g.fillStyle='#111316';hexP(468);g.fill();
+ g.textAlign='center';g.textBaseline='middle';let fs=138;const F=(s,w=800)=>`${w} ${s}px "Helvetica Neue",Inter,"Segoe UI",Arial,sans-serif`;try{g.letterSpacing='-3px'}catch(_){}g.font=F(fs);while(g.measureText('robotz4good').width>740){fs-=4;g.font=F(fs)}
+ g.fillStyle='#f2efe8';g.fillText('robotz4good',C,C-24);g.fillStyle='#c9a24a';g.fillRect(C-230,C+42,460,4);try{g.letterSpacing='9px'}catch(_){}let ts=46;g.font=F(ts,700);while(g.measureText('WRITE. PLAY. BUILD. SHARE.').width>640){ts-=2;g.font=F(ts,700)}g.fillStyle='#d9b45a';g.fillText('WRITE. PLAY. BUILD. SHARE.',C,C+92);try{g.letterSpacing='0px'}catch(_){} // fits inside the hexagon on every device fontg.fillStyle='#c9a24a';g.fillRect(C-250,C+44,500,5);
  if(G()){for(let i=0;i<7000;i++){g.fillStyle=R()<.5?`rgba(0,0,0,${R()*.25})`:`rgba(255,240,210,${R()*.1})`;g.fillRect(R()*S,R()*S,3,3)}}
  g.globalCompositeOperation='destination-in';g.fillStyle='#000';hexP(510);g.fill();
- const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=16;const m=new THREE.Mesh(new THREE.PlaneGeometry(PM?7.6:6.0,PM?7.6:6.0),new THREE.MeshStandardMaterial({map:t,transparent:true,roughness:.4}));
+ const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=16;const m=new THREE.Mesh(new THREE.PlaneGeometry(PM?7.6:5.3,PM?7.6:5.3),new THREE.MeshStandardMaterial({map:t,transparent:true,roughness:.4}));
  m.rotation.x=-Math.PI/2;if(PM)m.position.set(1.1,.012,-3.0);else m.position.set(0,.012,OPT.layout==='center'?2.6:-2.9);m.receiveShadow=true;if(!PM&&OPT.layout!=='center'){window.__LOGO=m;logoZ()}m.userData.tip='robotz4good: Write. Play. Build. Share.';TIPS.push(m);scene.add(m)}
 
 // sparks (deterministic, so stills catch them)
@@ -806,7 +808,7 @@ for(const f of Object.values(FOCUS)){f.base=f.lights.map(l=>l.intensity)}
 }
 
 const ORDER=['lobby','t','s','k'];
-const cam=new THREE.PerspectiveCamera(60,W/H,.05,90);SCENE.add(cam);
+const cam=new THREE.PerspectiveCamera(60,W/H,.012,90);SCENE.add(cam);
 // ---------- the slide projector: the same 3D model as the "Projector model" page, held in the bottom-left corner at the angle Matt chose there
 // (yaw -65, pitch 36, zoom 2.0). Generic carousel projector, no brand. Lens points along the model's +x.
 const ADJ=q.has('adjust'); // adjust mode: sliders to set the projector (the real page keeps it fixed)
@@ -843,14 +845,14 @@ const PJ=(()=>{const g=new THREE.Group(),H=new THREE.Group(),Rg=new THREE.Group(
   eject(i,col,now){if(i<0){ej=null;slide.visible=false;return}winM.color.set(col);winM.emissive.set(col);ej={i,t0:null,rot0:tray.rotation.y}},
   tick(now){if(!ej)return;if(ej.t0===null)ej.t0=now;const u=now-ej.t0;tray.rotation.y=ej.rot0+Math.min(1,u/.4)*(Math.PI/6);
    const up=u<.4?0:u<.8?(u-.4)/.4:u<1.3?1-(u-.8)/.5:0;slide.visible=u>.35&&u<1.35;slide.position.y=.32+up*.42;if(u>1.4)ej.done=true},
-  place(){const k=PJS.size,h=D*k*Math.tan(cam.fov*Math.PI/360),w=h*cam.aspect;g.scale.setScalar(k);
+  place(){const r=window.__FOV0?Math.tan(cam.fov*Math.PI/360)/Math.tan(window.__FOV0*Math.PI/360):1,k=PJS.size,h=D*k*Math.tan((window.__FOV0||cam.fov)*Math.PI/360),w=h*cam.aspect;g.scale.set(k*r,k*r,k); // zoom: shrink x/y only, so the projector keeps its size and spot on screen
   // the model page view, shrunk, then slid to the bottom-left so only its front corner and lens show
-  const sh=Math.min(1,w/(h*.9));g.position.set(-w+D*k*PJS.x*sh,-h+D*k*PJS.y,-D*k*PJS.z)}}})();
+  const sh=Math.min(1,w/(h*.9));g.position.set((-w+D*k*PJS.x*sh)*r,(-h+D*k*PJS.y)*r,-D*k*PJS.z)}}})();
 let capEl=null;
 let cur='lobby',from=null,to=null,tw=1,yaw=0,pitch=0;const tmp=new THREE.Vector3();
 function setCap(k){const v=V[k];if(!capEl)return;capEl.textContent='';capEl.append(v.cap);const s=document.createElement('small');s.textContent=v.sub;capEl.append(s);if(k!=='lobby'){const b=document.createElement('span');b.className='back';b.textContent='Tap for lobby';capEl.append(b)}}
 function place(pos,tgt,f){cam.position.copy(pos);// wide screens: keep the HORIZONTAL view at f degrees, which zooms in so doors and words stay big (drag to look around)
- cam.fov=cam.aspect<1?Math.min(f*1.25,88):Math.max(50,2*Math.atan(Math.tan(f*Math.PI/360)/cam.aspect)*180/Math.PI);cam.updateProjectionMatrix();PJ.place();
+ cam.fov=cam.aspect<1?Math.min(f*1.25,88):Math.max(50,2*Math.atan(Math.tan(f*Math.PI/360)/cam.aspect)*180/Math.PI);window.__FOV0=cam.fov;cam.fov=Math.max(14,Math.min(100,cam.fov*(window.__ZM||1)));cam.updateProjectionMatrix();PJ.place();
  const d=tmp.copy(tgt).sub(pos);const r=d.length();const yaw0=Math.atan2(d.x,-d.z),pit0=Math.asin(d.y/r)+(cam.aspect>1.3?.07:0);const yy=yaw0+yaw,pp=Math.max(-1.45,Math.min(1.45,pit0+pitch));
  cam.lookAt(pos.x+Math.sin(yy)*Math.cos(pp),pos.y+Math.sin(pp),pos.z-Math.cos(yy)*Math.cos(pp))}
 function focusDept(k){for(const [key,f] of Object.entries(FOCUS)){const on=key===k,any=!!FOCUS[k];const sb=OPT.lim?.85:OPT.look!=='gritty'?.4:.15;
@@ -928,7 +930,7 @@ function doorView(o){const DH=o.geometry.parameters.height;const p=new THREE.Vec
 function focusDoor(o){const k='door:'+o.userData.door;if(!V[k])V[k]=doorView(o);go(k);return k}
 function go(k,instant){if(!V[k])return;if(!String(k).startsWith('shelf:'))closeShelf();if(k!=='play'&&PLAY&&PLAY.cur!==null)PLAY.stop();if(PROJ&&SLIDES.includes(k))PROJ.show(k);focusDept(V[k].dept||k);const v=V[k];
  if(instant){cam.position.set(...v.p);curT.set(...v.t);cam.fov=v.f;tw=1}else{from={p:cam.position.clone(),t:curT.clone(),f:cam.fov};to={p:new THREE.Vector3(...v.p),t:new THREE.Vector3(...v.t),f:v.f};tw=0}
- cur=k;yaw=0;pitch=0;setCap(k);document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===(V[k].dept||k)));
+ cur=k;yaw=0;pitch=0;window.__ZM=1;setCap(k);document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===(V[k].dept||k)));
  if(!STILL&&!V[k].dept&&location.hash!=='#'+k)try{history.replaceState(null,'','#'+k)}catch(e){/* blocked in embeds (srcdoc, Google Sites): fine to skip */}}
 
 const clock=new THREE.Clock();
@@ -953,15 +955,15 @@ window.floatClear=()=>{const nav=document.getElementById('nav'),sl=document.getE
  const Wd=innerWidth,Hd=innerHeight,v=new THREE.Vector3(),rects=[];
  const scr=pts=>{let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9,ok=0;for(const p of pts){v.copy(p).project(cam);if(v.z>1||v.z<-1)continue;ok++;const x=(v.x+1)/2*Wd,y=(1-v.y)/2*Hd;x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}if(ok&&x1>0&&x0<Wd&&y1>0&&y0<Hd)rects.push([x0-6,y0-6,x1+6,y1+6])};
  const box=o=>{const b=new THREE.Box3().setFromObject(o);if(b.isEmpty())return;const c=[];for(const x of[b.min.x,b.max.x])for(const y of[b.min.y,b.max.y])for(const z of[b.min.z,b.max.z])c.push(new THREE.Vector3(x,y,z));scr(c)};
- const L=window.__LOGO;if(L){const Z=L.position.z;for(const [hw,a,b] of[[2.15,-.6,.34],[1.75,.33,.75]])scr([[-hw,a],[hw,a],[-hw,b],[hw,b]].map(([x,z])=>new THREE.Vector3(x,.012,Z+z)))} // name band, then the narrower tagline band
+ const L=window.__LOGO;if(L){const Z=L.position.z;const k=5.3/6;for(const [hw,a,b] of[[2.15*k,-.6*k,.34*k],[1.75*k,.33*k,.75*k]])scr([[-hw,a],[hw,a],[-hw,b],[hw,b]].map(([x,z])=>new THREE.Vector3(x,.012,Z+z)))} // name band, then the narrower tagline band
  for(const o of PICK)if(o.userData.door&&isFinite(o.position.x)&&(o.userData.link||o.userData.view!=='t'))box(o); // taped-off doors on the Teachers wall may sit under buttons (Matt)
  if(window.__PLAQUE)box(window.__PLAQUE);if(PJ&&PJ.g&&PJ.g.visible){cam.updateMatrixWorld();box(PJ.g)}
  const hit=(r,a)=>{let s=0;for(const q of rects){const w=Math.min(r[2],q[2])-Math.max(r[0],q[0]),h=Math.min(r[3],q[3])-Math.max(r[1],q[1]);if(w>0&&h>0)s+=w*h}for(const q of(a&&a.length&&typeof a[0]==='object'?a:a?[a]:[])){if(!q)continue;const w=Math.min(r[2],q[2])-Math.max(r[0],q[0]),h=Math.min(r[3],q[3])-Math.max(r[1],q[1]);if(w>0&&h>0)s+=w*h*4}return s};
  const place=(el,dxs,avoid)=>{const was=el.style.transform;el.style.transform='none';const b=el.getBoundingClientRect();el.style.transform=was;let best=null;
   for(let dy=0;dy<=Hd*.55;dy+=10)for(const dx of dxs){const r=[b.left+dx,b.top-dy,b.right+dx,b.bottom-dy];if(r[1]<4)continue;if(r[0]<Math.min(4,b.left)||r[2]>Math.max(Wd-4,b.right))continue;const c=hit(r,avoid)*1e3+dy+(dx<0?-dx*5:dx*1.5);if(!best||c<best[0])best=[c,dx,dy,r]}
   el.style.transform=best&&(best[1]||best[2])?`translate(${best[1]}px,${-best[2]}px)`:'none';el._cost=best?best[0]:1e12;return best?best[3]:null};
- {const hm=document.getElementById('howmini');if(hm&&PJ&&PJ.g&&PJ.g.visible){const n0=rects.length;box(PJ.g);const q=rects.splice(n0)[0];if(q){const w=hm.offsetWidth,hh=hm.offsetHeight,y1=Hd-(hm.getBoundingClientRect().bottom>0?Hd-hm.getBoundingClientRect().bottom:8),others=rects.filter(r=>!(Math.abs(r[0]-q[0])<1&&Math.abs(r[2]-q[2])<1));let x=Math.max(4,Math.min(Wd-w-4,q[2]-22));const ov=x=>others.some(r=>Math.min(x+w,r[2])>Math.max(x,r[0])&&Math.min(y1,r[3])>Math.max(y1-hh,r[1]));while(ov(x)&&x>Math.max(4,q[2]-110))x-=3;hm.style.left=x+'px'}}}
- const hb=(()=>{const hm=document.getElementById('howmini');if(!hm||!hm.offsetWidth)return null;const b=hm.getBoundingClientRect();return [b.left-8,b.top-8,b.right+8,b.bottom+8]})();
+ {const hm=document.getElementById('howmini');if(hm&&PJ&&PJ.g&&PJ.g.visible){const n0=rects.length;box(PJ.g);const q=rects.splice(n0)[0];if(q){const w=hm.offsetWidth,hh=hm.offsetHeight,y1=Hd-(hm.getBoundingClientRect().bottom>0?Hd-hm.getBoundingClientRect().bottom:8),others=rects.filter(r=>!(Math.abs(r[0]-q[0])<1&&Math.abs(r[2]-q[2])<1));let x=Math.max(4,Math.min(Wd-w-4,q[2]-22));const ov=x=>others.some(r=>Math.min(x+w,r[2])>Math.max(x,r[0])&&Math.min(y1,r[3])>Math.max(y1-hh,r[1]));while(ov(x)&&x>Math.max(4,q[2]-110))x-=3;hm.style.left=x+'px';const zc=document.getElementById('zoomc');if(zc)zc.style.left=(x+w+6)+'px'}}}
+ const hb=(()=>{const hm=document.getElementById('howmini'),zc=document.getElementById('zoomc');if(!hm||!hm.offsetWidth)return null;const b=hm.getBoundingClientRect(),z=zc&&zc.offsetWidth?zc.getBoundingClientRect():b;return [b.left-8,Math.min(b.top,z.top)-8,Math.max(b.right,z.right)+8,b.bottom+8]})();
  window.__FCR=rects;const nr=place(nav,[0]);if(sl&&document.body.classList.contains('player')&&sl.offsetWidth){const DX=[-120,-90,-60,-30,0,30,60,90,120,160,200];sl.classList.remove('col');place(sl,DX,[nr,hb]);if(sl._cost>=1e3||Wd<600){const c1=sl._cost,t1=sl.style.transform;sl.classList.add('col');place(sl,DX,[nr,hb]);if(sl._cost>=c1){sl.classList.remove('col');sl.style.transform=t1}}}};
 function navH(){const n=document.getElementById('nav');document.body.style.setProperty('--navh',n.offsetHeight+'px')}
 function filesUI(){document.querySelectorAll('.slide.file').forEach(b=>{const on=!!PLAY&&PLAY.cur===+b.dataset.f;b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',(on?'Stop ':'Play ')+FILES[+b.dataset.f].label.toLowerCase())})}
@@ -1023,6 +1025,12 @@ else{
  let drag=null;const cvs=document.getElementById('gl');
  cvs.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,yaw,pitch};cvs.setPointerCapture(e.pointerId)});
  cvs.addEventListener('pointermove',e=>{if(!drag)return;yaw=drag.yaw+(e.clientX-drag.x)*.004;pitch=drag.pitch-(e.clientY-drag.y)*.004});
+ const zoomBy=f=>{window.__ZM=Math.max(.45,Math.min(1.25,(window.__ZM||1)*f))};window.__zoomBy=zoomBy;
+ cvs.addEventListener('wheel',e=>{e.preventDefault();zoomBy(Math.exp(e.deltaY*(e.ctrlKey?.01:.0015)))},{passive:false}); // scroll wheel / trackpad pinch
+ document.getElementById('zoomc').addEventListener('click',e=>{const b=e.target.closest('button');if(b)zoomBy(b.dataset.z==='in'?1/1.18:1.18)});
+ {let pd=0;cvs.addEventListener('touchstart',e=>{if(e.touches.length===2){pd=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);drag=null}},{passive:true});
+  cvs.addEventListener('touchmove',e=>{if(e.touches.length!==2||!pd)return;const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);zoomBy(pd/d);pd=d;drag=null},{passive:true});
+  cvs.addEventListener('touchend',e=>{if(e.touches.length<2)pd=0},{passive:true})}
  const ray=new THREE.Raycaster(),ndc=new THREE.Vector2();
  cvs.addEventListener('pointerup',e=>{const moved=drag&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>6;drag=null;if(moved)return;const r=cvs.getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(ndc,cam);
   const hit=ray.intersectObjects(PICK,false)[0];if(hit&&hit.object.userData.shelf){const o=hit.object,k='shelf:'+o.userData.shelf;if(!V[k])V[k]=shelfView(o);if(cur!==k)go(k);openShelf(o.userData.shelf);return}if(hit&&hit.object.userData.door){const o=hit.object,k='door:'+o.userData.door;if(cur!==k)focusDoor(o);else if(o.userData.link)enterDoor(o);else go(o.userData.view);return}if(hit&&hit.object.userData.view)go(hit.object.userData.view===cur?'lobby':hit.object.userData.view)});
@@ -1036,7 +1044,7 @@ else{
   document.addEventListener('pointerover',e=>{const b=e.target.closest&&e.target.closest('[data-tip]');if(!b||!b.dataset.tip)return;if(e.pointerType==='mouse'){const r=b.getBoundingClientRect();show(b.dataset.tip,r.left+r.width/2-40,r.top-56)}});
   document.addEventListener('pointerout',e=>{if(e.target.closest&&e.target.closest('[data-tip]'))show('')});
   document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('[data-tip]');if(b&&e.pointerType!=='mouse'&&b.dataset.tip){const r=b.getBoundingClientRect();show(b.dataset.tip,r.left,r.top-60,2200)}})}
- const resize=()=>{W=innerWidth;H=innerHeight;logoZ();renderer.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix();drawFx();navH();if(cur==='lobby')floatClear()};addEventListener('resize',resize);resize();{let lp=new THREE.Vector3(1e9,0,0),lq=new THREE.Quaternion(),still=0;setInterval(()=>{if(document.hidden)return;const moved=cam.position.distanceTo(lp)>.002||Math.abs(cam.quaternion.dot(lq))<.99999;lp.copy(cam.position);lq.copy(cam.quaternion);if(moved){still=0;return}if(++still===2&&cur==='lobby')floatClear()},250)} // placed for the home view only, then they stay put
+ const resize=()=>{W=innerWidth;H=innerHeight;logoZ();renderer.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix();drawFx();navH();if(cur==='lobby')floatClear()};addEventListener('resize',resize);resize();{let lp=new THREE.Vector3(1e9,0,0),lq=new THREE.Quaternion(),still=0;setInterval(()=>{if(document.hidden)return;const moved=cam.position.distanceTo(lp)>.002||Math.abs(cam.quaternion.dot(lq))<.99999;lp.copy(cam.position);lq.copy(cam.quaternion);if(moved){still=0;return}if(++still===2&&cur==='lobby'&&(window.__ZM||1)===1)floatClear()},250)} // placed for the home view only, then they stay put
  const h=location.hash.slice(1);go(ORDER.includes(h)?h:'lobby',true);
  addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(V[h]&&h!==cur)go(h)});
  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;

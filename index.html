@@ -73,6 +73,10 @@ body.player #slides .file:hover{animation-play-state:paused}
 @keyframes bob{0%,100%{transform:translateY(0) rotate(var(--r))}50%{transform:translateY(-6px) rotate(var(--r))}}
 /* short landscape (phones on their side): smaller nav + chips so they fit beside the floor name instead of over doors (Matt) */
 @media(max-height:520px) and (orientation:landscape){#nav{width:min(215px,26vw);gap:5px;padding:6px 6px calc(6px + env(safe-area-inset-bottom))}#nav button{min-height:30px;font-size:12px}body.player #slides .file{width:44px;padding:4px}body.player #slides .file .win{font-size:8px}body.player #slides{gap:7px}}
+#howmini{display:none}body.player #howmini{display:block;position:fixed;left:200px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:3}
+#howmini .mini{box-sizing:border-box;min-height:0;display:flex;align-items:center;justify-content:center;width:clamp(40px,min(4.2vw,6.4vh),50px);height:clamp(40px,min(4.2vw,6.4vh),50px);aspect-ratio:1;padding:0;border-radius:7px;border:1.5px solid rgba(232,226,212,.55);background:rgba(58,66,74,.88);box-shadow:0 3px 0 rgba(0,0,0,.45);transform:none;animation:none}
+#howmini .mini .win{display:flex;align-items:center;justify-content:center;width:100%;height:100%;text-align:center;background:none;border:0;color:#efe9dc;font:800 clamp(8.5px,.85vw,10px)/1.12 Inter,Arial,sans-serif;letter-spacing:.02em;text-shadow:none;padding:0}
+#howmini .mini[aria-pressed=true]{outline:3px solid #fff3b0;box-shadow:0 0 14px 3px rgba(255,236,150,.7)}
 body.player #slides.col{flex-direction:column} /* narrow screens: chips stack over the taped-off Teachers doors */
 
 /* shelf close-up (Matt): worn, retro leather spines, very readable; links only on spines */
@@ -99,7 +103,7 @@ body.player #slides.col{flex-direction:column} /* narrow screens: chips stack ov
 <div id="wrap"><canvas id="gl"></canvas><canvas id="fx"></canvas>
 <button id="optBtn" type="button" aria-expanded="false" aria-controls="opts">Views</button>
 <div id="opts"></div>
-<div id="proj"><div id="slides" role="group" aria-label="Slides"></div><canvas id="projC" width="600" height="500" aria-hidden="true"></canvas></div>
+<div id="proj"><div id="howmini"></div><div id="slides" role="group" aria-label="Slides"></div><canvas id="projC" width="600" height="500" aria-hidden="true"></canvas></div>
 <div id="enterFx" aria-hidden="true"></div><div id="shelfP" hidden role="dialog" aria-label="Shelf close-up"><button type="button" class="x" aria-label="Close">✕</button><h3></h3><div class="row"></div><div class="plates"></div></div><nav id="nav"></nav><div id="tip" role="tooltip"></div></div>
 <script>/* links leave the page through a real <a> the viewer taps: Safari blocks window.open from inside the Claude viewer */
 (function(){let b=null,a=null;
@@ -218,7 +222,7 @@ const SLIDES=['s','t'];
 // files in the projector's carousel, in tray order. Sample content for now: swap in real files/links later (kind: video or slides)
 const FILES=[
  {label:'WELCOME',kind:'carousel',col:'#7fe6ff',imgs:[1,2,3,4,5,6,7,8,9].map(i=>`slides/w${i}.jpg`),dur:4.6},
- {label:'HOW IT WORKS',kind:'carousel',col:'#ffd27a',imgs:[1,2,3,4].map(i=>`slides/h${i}.jpg`),dur:4.2,caps:['1  Pick a department','2  Open a door','3  Play, take notes, learn','4  Write. Play. Build. Share.']},
+ {label:'HOW IT WORKS',mini:true,kind:'carousel',col:'#ffd27a',imgs:[1,2,3,4].map(i=>`slides/h${i}.jpg`),dur:4.2,caps:['1  Pick a department','2  Open a door','3  Play, take notes, learn','4  Write. Play. Build. Share.']},
 ];
 // doors that open a real page (new tab). Add more here: 'DOOR NAME':'https://...'
 const LINKS={'IMMERSIVE EXPERIENCES':'https://robotz4good.github.io/room.html','CONTENT GAMES':'https://robotz4good.github.io/gameshelf.html'};
@@ -941,7 +945,8 @@ function renderOpts(){optsEl.innerHTML='';for(const key of Object.keys(CHOICES))
  optsEl.append(row)}}
 function buildNav(){const pm=!!PROJ;document.body.classList.toggle('proj',pm);document.body.classList.toggle('player',!pm);
  const nav=document.getElementById('nav');nav.innerHTML=(pm?['k','lift']:ORDER.filter(k=>k!=='lobby')).map(k=>`<button type="button" data-k="${k}" data-tip="${({t:'Go to the Teacher Resource Department',s:'Go to the Student Resource Department',k:"Go to the Tinkerer's Table",lift:'Go to the elevator'})[k]||''}" aria-pressed="${k===cur}">${V[k].lbl}</button>`).join('')+(pm?'':'<button type="button" data-k="reset" data-tip="Back to the start view" aria-pressed="false" aria-label="Reset view">Reset</button>');
- const sl=document.getElementById('slides');sl.innerHTML=pm?SLIDES.map(k=>{const d=DEPTS[k];return `<button type="button" class="slide" data-s="${k}" aria-pressed="false" aria-label="Slide ${d.n}: ${d.lbl}"><span class="win" style="--c:${hx(d.col)}"><b>${d.n}</b>${d.lbl.toUpperCase()}</span></button>`}).join(''):FILES.map((f,i)=>`<button type="button" class="slide file" data-tip="Projector slide: tap to play ${f.label.toLowerCase()} on the screen" data-f="${i}" aria-pressed="false" aria-label="Play ${f.label.toLowerCase()}"><span class="win" style="--c:${f.col}">${f.label}</span></button>`).join('');projUI();filesUI();navH()}
+ const sl=document.getElementById('slides');sl.innerHTML=pm?SLIDES.map(k=>{const d=DEPTS[k];return `<button type="button" class="slide" data-s="${k}" aria-pressed="false" aria-label="Slide ${d.n}: ${d.lbl}"><span class="win" style="--c:${hx(d.col)}"><b>${d.n}</b>${d.lbl.toUpperCase()}</span></button>`}).join(''):FILES.map((f,i)=>f.mini?'':`<button type="button" class="slide file" data-tip="Projector slide: tap to play ${f.label.toLowerCase()} on the screen" data-f="${i}" aria-pressed="false" aria-label="Play ${f.label.toLowerCase()}"><span class="win" style="--c:${f.col}">${f.label}</span></button>`).join('');
+ const hm=document.getElementById('howmini');hm.innerHTML=pm?'':FILES.map((f,i)=>f.mini?`<button type="button" class="slide file mini" data-f="${i}" aria-pressed="false" aria-label="Play ${f.label.toLowerCase()}"><span class="win">${f.label.split(' ').join('<br>')}</span></button>`:'').join('');projUI();filesUI();navH()}
 
 // floatClear (Matt): buttons never cover the floor name/tagline, doors, door labels, the tagline plaque or each other; they slide up/sideways to the nearest clear spot
 window.floatClear=()=>{const nav=document.getElementById('nav'),sl=document.getElementById('slides');if(!nav)return;
@@ -951,13 +956,15 @@ window.floatClear=()=>{const nav=document.getElementById('nav'),sl=document.getE
  const L=window.__LOGO;if(L){const Z=L.position.z;for(const [hw,a,b] of[[2.15,-.6,.34],[1.75,.33,.75]])scr([[-hw,a],[hw,a],[-hw,b],[hw,b]].map(([x,z])=>new THREE.Vector3(x,.012,Z+z)))} // name band, then the narrower tagline band
  for(const o of PICK)if(o.userData.door&&isFinite(o.position.x)&&(o.userData.link||o.userData.view!=='t'))box(o); // taped-off doors on the Teachers wall may sit under buttons (Matt)
  if(window.__PLAQUE)box(window.__PLAQUE);if(PJ&&PJ.g&&PJ.g.visible){cam.updateMatrixWorld();box(PJ.g)}
- const hit=(r,a)=>{let s=0;for(const q of rects){const w=Math.min(r[2],q[2])-Math.max(r[0],q[0]),h=Math.min(r[3],q[3])-Math.max(r[1],q[1]);if(w>0&&h>0)s+=w*h}if(a){const w=Math.min(r[2],a[2])-Math.max(r[0],a[0]),h=Math.min(r[3],a[3])-Math.max(r[1],a[1]);if(w>0&&h>0)s+=w*h*4}return s};
+ const hit=(r,a)=>{let s=0;for(const q of rects){const w=Math.min(r[2],q[2])-Math.max(r[0],q[0]),h=Math.min(r[3],q[3])-Math.max(r[1],q[1]);if(w>0&&h>0)s+=w*h}for(const q of(a&&a.length&&typeof a[0]==='object'?a:a?[a]:[])){if(!q)continue;const w=Math.min(r[2],q[2])-Math.max(r[0],q[0]),h=Math.min(r[3],q[3])-Math.max(r[1],q[1]);if(w>0&&h>0)s+=w*h*4}return s};
  const place=(el,dxs,avoid)=>{const was=el.style.transform;el.style.transform='none';const b=el.getBoundingClientRect();el.style.transform=was;let best=null;
   for(let dy=0;dy<=Hd*.55;dy+=10)for(const dx of dxs){const r=[b.left+dx,b.top-dy,b.right+dx,b.bottom-dy];if(r[1]<4)continue;if(r[0]<Math.min(4,b.left)||r[2]>Math.max(Wd-4,b.right))continue;const c=hit(r,avoid)*1e3+dy+(dx<0?-dx*5:dx*1.5);if(!best||c<best[0])best=[c,dx,dy,r]}
   el.style.transform=best&&(best[1]||best[2])?`translate(${best[1]}px,${-best[2]}px)`:'none';el._cost=best?best[0]:1e12;return best?best[3]:null};
- window.__FCR=rects;const nr=place(nav,[0]);if(sl&&document.body.classList.contains('player')&&sl.offsetWidth){const DX=[-120,-90,-60,-30,0,30,60,90,120,160,200];sl.classList.remove('col');place(sl,DX,nr);if(sl._cost>=1e3||Wd<600){const c1=sl._cost,t1=sl.style.transform;sl.classList.add('col');place(sl,DX,nr);if(sl._cost>=c1){sl.classList.remove('col');sl.style.transform=t1}}}};
+ {const hm=document.getElementById('howmini');if(hm&&PJ&&PJ.g&&PJ.g.visible){const n0=rects.length;box(PJ.g);const q=rects.splice(n0)[0];if(q){const w=hm.offsetWidth,hh=hm.offsetHeight,y1=Hd-(hm.getBoundingClientRect().bottom>0?Hd-hm.getBoundingClientRect().bottom:8),others=rects.filter(r=>!(Math.abs(r[0]-q[0])<1&&Math.abs(r[2]-q[2])<1));let x=Math.max(4,Math.min(Wd-w-4,q[2]-22));const ov=x=>others.some(r=>Math.min(x+w,r[2])>Math.max(x,r[0])&&Math.min(y1,r[3])>Math.max(y1-hh,r[1]));while(ov(x)&&x>Math.max(4,q[2]-110))x-=3;hm.style.left=x+'px'}}}
+ const hb=(()=>{const hm=document.getElementById('howmini');if(!hm||!hm.offsetWidth)return null;const b=hm.getBoundingClientRect();return [b.left-8,b.top-8,b.right+8,b.bottom+8]})();
+ window.__FCR=rects;const nr=place(nav,[0]);if(sl&&document.body.classList.contains('player')&&sl.offsetWidth){const DX=[-120,-90,-60,-30,0,30,60,90,120,160,200];sl.classList.remove('col');place(sl,DX,[nr,hb]);if(sl._cost>=1e3||Wd<600){const c1=sl._cost,t1=sl.style.transform;sl.classList.add('col');place(sl,DX,[nr,hb]);if(sl._cost>=c1){sl.classList.remove('col');sl.style.transform=t1}}}};
 function navH(){const n=document.getElementById('nav');document.body.style.setProperty('--navh',n.offsetHeight+'px')}
-function filesUI(){document.querySelectorAll('#slides .file').forEach(b=>{const on=!!PLAY&&PLAY.cur===+b.dataset.f;b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',(on?'Stop ':'Play ')+FILES[+b.dataset.f].label.toLowerCase())})}
+function filesUI(){document.querySelectorAll('.slide.file').forEach(b=>{const on=!!PLAY&&PLAY.cur===+b.dataset.f;b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',(on?'Stop ':'Play ')+FILES[+b.dataset.f].label.toLowerCase())})}
 function projUI(){document.querySelectorAll('#slides .slide').forEach(b=>b.setAttribute('aria-pressed',!!PROJ&&b.dataset.s===PROJ.cur));drawProj(!!(PROJ&&PROJ.cur))}
 // the slide projector in the bottom-left corner: a generic gray rotary-tray model (no brand), only its front corner in view, lens toward the screen
 function drawProj(on){PJ.g.visible=true;PJ.glass.emissiveIntensity=on?2.4:.25;return;const c=document.getElementById('projC'),g=c.getContext('2d');g.clearRect(0,0,600,500);
@@ -1006,7 +1013,7 @@ else{
  document.querySelector('#shelfP .x').addEventListener('click',()=>{closeShelf();go('k')});addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.getElementById('shelfP').hidden){closeShelf();go('k')}});
  const nav=document.getElementById('nav');
  nav.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.k==='reset'){if(PLAY)PLAY.stop();go('lobby');return}go(b.dataset.k===cur?'lobby':b.dataset.k)});
- document.getElementById('slides').addEventListener('click',e=>{const b=e.target.closest('.slide');if(!b)return;
+ for(const _id of['slides','howmini'])document.getElementById(_id).addEventListener('click',e=>{const b=e.target.closest('.slide');if(!b)return;
   if(b.dataset.f!==undefined){if(!PLAY)return;const i=+b.dataset.f;if(PLAY.cur===i){PLAY.stop();go('lobby');return}if(PLAY.cur!==null)PLAY.stop();
    b.classList.remove('eject');void b.offsetWidth;b.classList.add('eject');PLAY.start(i,clock.getElapsedTime());return}
   go(b.dataset.s===cur?'lobby':b.dataset.s)});

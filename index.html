@@ -710,7 +710,7 @@ if(OPT.layout==='bays'&&!PM){ // brick piers between the departments, with an ar
  for(const c of[-A,0,A]){const [x,z,ry]=wallPt(c,0,1.7);const b=new THREE.Mesh(new THREE.BoxGeometry(N>16?2*RC*Math.sin(A/2):FW,.35,.3),std(0x2c2a26,.6,.4));b.position.set(x,RH-.6,z);b.rotation.y=ry;scene.add(b)}}
 
 // floor logo, reads upright from the start; wide screens pull it forward (logoZ)
-window.logoZ=()=>{const L=window.__LOGO;if(L)L.position.z=innerWidth/innerHeight>1?-2.0:-3.6}; // Matt Dec 20: raised ~0.8 m off the bottom of the screen, a bit smaller
+window.logoZ=()=>{const L=window.__LOGO;if(L)L.position.z=innerWidth/innerHeight>1?-2.0:-1.7}; // Matt Dec 20: raised ~0.8 m off the bottom of the screen, a bit smaller
 {const S=1024,[c,g]=cv(S,S);const C=S/2;
  const hexP=r=>{g.beginPath();for(let i=0;i<6;i++){const a=i*Math.PI/3;i?g.lineTo(C+r*Math.cos(a),C+r*Math.sin(a)):g.moveTo(C+r*Math.cos(a),C+r*Math.sin(a))}g.closePath()}; // flat sides front and back, like the room
  g.fillStyle='#22262b';hexP(510);g.fill();g.strokeStyle='#c9a24a';g.lineWidth=7;hexP(486);g.stroke();

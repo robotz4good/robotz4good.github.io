@@ -61,16 +61,16 @@ void main(){vec2 p=vUv*2.-1.;float r=length(p);if(r>1.)discard;float a=atan(p.y,
 const PORTALS=[];
 DOORS.forEach((d,i)=>{const x=(i-1)*2.15,z=-L+.02;const g=new THREE.Group();g.position.set(x,0,z);sc.add(g);const C=new THREE.Color(d.col);
  const mat=new THREE.ShaderMaterial({vertexShader:PV,fragmentShader:PF,uniforms:{t:{value:i*1.7},boost:{value:0},c:{value:C}},transparent:true,depthWrite:false,toneMapped:false});
- const pw=DW+.15,ph=DH+.05;const disc=new THREE.Mesh(new THREE.CircleGeometry(.5,64),mat);disc.scale.set(pw,ph,1);disc.position.set(0,ph/2+.02,.06);g.add(disc);
+ const pw=1.75,ph=1.75,cy=1.55;/* round portals floating off the floor (Matt) */const disc=new THREE.Mesh(new THREE.CircleGeometry(.5,64),mat);disc.scale.set(pw,ph,1);disc.position.set(0,cy,.06);g.add(disc);
  // stone ring with a glowing inner edge
  const ring=new THREE.Mesh(new THREE.TorusGeometry(.5,.035,12,80),M(0x2a2622,.55,.3,{emissive:C,emissiveIntensity:.35}));ring.scale.set(pw+.08,ph+.08,1.6);ring.position.copy(disc.position);g.add(ring);
- const inner=new THREE.Mesh(new THREE.TorusGeometry(.5,.012,8,80),new THREE.MeshBasicMaterial({color:C.clone().lerp(new THREE.Color(0xffffff),.5),toneMapped:false}));inner.scale.set(pw,ph,1);inner.position.set(0,ph/2+.02,.08);g.add(inner);
+ const inner=new THREE.Mesh(new THREE.TorusGeometry(.5,.012,8,80),new THREE.MeshBasicMaterial({color:C.clone().lerp(new THREE.Color(0xffffff),.5),toneMapped:false}));inner.scale.set(pw,ph,1);inner.position.set(0,cy,.08);g.add(inner);
  // drifting sparks
  const n=60,geo=new THREE.BufferGeometry(),ps=new Float32Array(n*3),sd=[];for(let k=0;k<n;k++){sd.push([R()*6.28,.3+R()*.75,R()]);}geo.setAttribute('position',new THREE.BufferAttribute(ps,3));
  const pts=new THREE.Points(geo,new THREE.PointsMaterial({color:C.clone().lerp(new THREE.Color(0xffffff),.4),size:.035,transparent:true,opacity:.85,blending:THREE.AdditiveBlending,depthWrite:false}));pts.position.copy(disc.position);g.add(pts);
- const floor=new THREE.Mesh(new THREE.CircleGeometry(1,40),new THREE.MeshBasicMaterial({color:C,transparent:true,opacity:.22,blending:THREE.AdditiveBlending,depthWrite:false}));floor.rotation.x=-Math.PI/2;floor.scale.set(1.0,.6,1);floor.position.set(0,.01,.55);g.add(floor);
+ const floor=new THREE.Mesh(new THREE.CircleGeometry(1,40),new THREE.MeshBasicMaterial({color:C,transparent:true,opacity:.22,blending:THREE.AdditiveBlending,depthWrite:false}));floor.rotation.x=-Math.PI/2;floor.scale.set(.8,.45,1);floor.position.set(0,.01,.6);g.add(floor);
  const pl=new THREE.PointLight(C,6,4.5,1.6);pl.position.set(0,1.3,.7);g.add(pl);
- const sg=new THREE.Mesh(new THREE.PlaneGeometry(1.9,.72),sign(d,1.9,.72));sg.position.set(0,DH+.62,.02);g.add(sg);
+ const sg=new THREE.Mesh(new THREE.PlaneGeometry(1.9,.72),sign(d,1.9,.72));sg.position.set(0,cy+ph/2+.5,.02);g.add(sg);
  const pk=new THREE.Mesh(new THREE.BoxGeometry(DW+.4,DH+1.3,.4),new THREE.MeshBasicMaterial({visible:false}));pk.position.set(0,(DH+1.3)/2,.2);g.add(pk);
  const P={d,mat,pts,sd,ps,geo,pl,x,z,disc};pk.userData=P;PICK.push(pk);PORTALS.push(P)});
 // camera: fit all three portals on any screen
@@ -83,8 +83,8 @@ cv.addEventListener('click',e=>{if(opening)return;ptr.set(e.clientX/innerWidth*2
  const go=()=>{if(window.top===window){location.href=d.url;return}let w=null;try{w=window.open(d.url,'_blank')}catch(_){}if(!w){const a=document.getElementById('go');a.href=d.url;a.textContent='Open '+d.name.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase())+' ↗';a.style.display='block'}};
  setTimeout(()=>{document.getElementById('fx').style.opacity=1},500);setTimeout(go,1000);setTimeout(()=>{document.getElementById('fx').style.opacity=0;opening=null;P.mat.uniforms.boost.value=0;fit()},2600)});
 cv.addEventListener('pointermove',e=>{ptr.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);ray.setFromCamera(ptr,cam);cv.style.cursor=ray.intersectObjects(PICK,false).length?'pointer':'default'});
-function tick(t){const ts=t/1000;for(const P of PORTALS){P.mat.uniforms.t.value=ts+P.x;for(let k=0;k<P.sd.length;k++){const [a0,r0,ph]=P.sd[k];const u=(ph+ts*.25)%1,a=a0+ts*1.4+u*3,r=r0*(1-u)*.5;P.ps[k*3]=Math.cos(a)*r*(DW+.15);P.ps[k*3+1]=Math.sin(a)*r*(DH+.05);P.ps[k*3+2]=.1+u*.25}P.geo.attributes.position.needsUpdate=true;P.pl.intensity=5+Math.sin(ts*2.3+P.x)*1.2}
- if(opening){const u=Math.min(1,(t-opening.t0)/1000),e=u*u*(3-2*u),P=opening.P;P.mat.uniforms.boost.value=e;cam.position.lerpVectors(opening.cp,new THREE.Vector3(P.x,1.3,P.z+.6),e);cam.lookAt(P.x,1.3,P.z)}
+function tick(t){const ts=t/1000;for(const P of PORTALS){P.mat.uniforms.t.value=ts+P.x;for(let k=0;k<P.sd.length;k++){const [a0,r0,ph]=P.sd[k];const u=(ph+ts*.25)%1,a=a0+ts*1.4+u*3,r=r0*(1-u)*.5;P.ps[k*3]=Math.cos(a)*r*1.75;P.ps[k*3+1]=Math.sin(a)*r*1.75;P.ps[k*3+2]=.1+u*.25}P.geo.attributes.position.needsUpdate=true;P.pl.intensity=5+Math.sin(ts*2.3+P.x)*1.2}
+ if(opening){const u=Math.min(1,(t-opening.t0)/1000),e=u*u*(3-2*u),P=opening.P;P.mat.uniforms.boost.value=e;cam.position.lerpVectors(opening.cp,new THREE.Vector3(P.x,1.55,P.z+.6),e);cam.lookAt(P.x,1.55,P.z)}
  rd.render(sc,cam);requestAnimationFrame(tick)}requestAnimationFrame(tick);
 document.title='Immersive Experiences';
 </script></body></html>

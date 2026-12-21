@@ -908,5 +908,29 @@ var clock=new T.Clock();
 })();
 })();
 </script>
+<script id="r4g-back">window.R4G_BACK_DEFAULT='immersive.html';window.R4G_BACK_POS='top';
+/* Back one layer (Matt, Dec 21): every page always has a way back to where you came from. */
+(function(){
+ var B='https://robotz4good.github.io/';
+ var PAGES={'room.html':'Room 234','immersive.html':'Immersive Experiences','hallway.html':'Backpack Buddies','gameshelf.html':'the Game Shelf','studentroom.html':'the Student Room Builder','':'the Lobby','index.html':'the Lobby'};
+ var here=(location.pathname.split('/').pop()||'');
+ var DEF=window.R4G_BACK_DEFAULT||'';
+ function pageOf(u){try{var x=new URL(u,location.href);if(x.origin!==location.origin)return null;var p=x.pathname.split('/').pop()||'';return (p in PAGES)?p:null}catch(e){return null}}
+ var key='r4g-back:'+here,par=null;
+ try{var q=new URLSearchParams(location.search).get('from');if(q!==null&&(q in PAGES))par=q}catch(e){}
+ if(par===null){var r=pageOf(document.referrer);if(r!==null&&r!==here)par=r}
+ if(par===null){try{var sv=sessionStorage.getItem(key);if(sv!==null&&(sv in PAGES))par=sv}catch(e){}}
+ if(par===null)par=DEF;
+ try{sessionStorage.setItem(key,par)}catch(e){}
+ var href=B+(par==='index.html'?'':par),label='\u2190 Back to '+PAGES[par];
+ function fix(a){if(!a||a.__r4g)return;a.__r4g=1;a.href=href;a.target='_top';a.removeAttribute('rel');a.textContent=label}
+ function sweep(){var n=document.querySelectorAll('.back234,a#back.go,a#hroom,a[data-r4g-back]');for(var i=0;i<n.length;i++)fix(n[i]);return n.length}
+ function pill(){
+  var st=document.createElement('style');st.textContent='#r4gBack{position:fixed;left:calc(10px + env(safe-area-inset-left));bottom:calc(10px + env(safe-area-inset-bottom));z-index:2147483000;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:rgba(20,18,16,.88);color:#fff;font:800 16px/1 Inter,system-ui,-apple-system,sans-serif;text-decoration:none;border:2px solid #ffd27a;box-shadow:0 4px 14px rgba(0,0,0,.35)}#r4gBack:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}';
+  if(window.R4G_BACK_POS==='top')st.textContent+='#r4gBack{bottom:auto;top:calc(52px + env(safe-area-inset-top))}';document.head.appendChild(st);var a=document.createElement('a');a.id='r4gBack';a.setAttribute('data-r4g-back','');document.body.appendChild(a);fix(a)}
+ function go(){if(!window.R4G_BACK_NO_PILL)pill();sweep();var t=0,iv=setInterval(function(){sweep();if(++t>40)clearInterval(iv)},250)}
+ if(document.body)go();else addEventListener('DOMContentLoaded',go);
+})();
+</script>
 </body>
 </html>

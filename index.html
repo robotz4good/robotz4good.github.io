@@ -242,8 +242,14 @@ function doorTex(name,hex){
 // slides for projector mode, in order: add a department key here (and its entry in DEPTS) to add a slide
 const SLIDES=['s','t'];
 // files in the projector's carousel, in tray order. Sample content for now: swap in real files/links later (kind: video or slides)
+// story captions: placeholders that describe each wall until Matt sends his own origin-story lines
+const TCAPS=['Teacher Resource Department','Image Sorting','Robot Rubric Repair','UI Mods','Built once. Shared widely.'];
+const KCAPS=["Tinkerer's Table",'The code bench','The robot bench','The library','AI codes. Humans build.'];
 const FILES=[
  {label:'WELCOME',kind:'carousel',col:'#7fe6ff',imgs:[1,2,3,4,5,6,7,8,9].map(i=>`slides/w${i}.jpg`),dur:4.6},
+ // department stories (Matt, Dec 21): the Teachers / Tinkerers buttons turn the view to that wall and the projector plays its story there, once
+ {label:'TEACHER STORY',hide:true,view:'t',th:-Math.PI/3,once:true,kind:'carousel',col:'#ffd27a',imgs:[1,2,3,4,5].map(i=>`slides/t${i}.jpg`),dur:4.4,caps:TCAPS},
+ {label:'TINKERER STORY',hide:true,view:'k',th:Math.PI/3,once:true,kind:'carousel',col:'#d9c2ff',imgs:[1,2,3,4,5].map(i=>`slides/k${i}.jpg`),dur:4.4,caps:KCAPS},
  {label:'HOW IT WORKS',mini:true,kind:'carousel',col:'#ffd27a',imgs:[1,2,3,4].map(i=>`slides/h${i}.jpg`),dur:4.2,caps:['1  Pick a department','2  Open a door','3  Play, take notes, learn','4  Write. Play. Build. Share.']},
 ];
 // doors that open a real page (new tab). Add more here: 'DOOR NAME':'https://...'
@@ -679,7 +685,7 @@ function wornCanvas(cw,ch,idle){const [c,g]=cv(cw,ch);g.fillStyle='#ddd6c6';g.fi
 function screenAt(th,w,yTop,h,inset,t,emi){const [x,z,ry]=wallPt(th,0,inset);const g=new THREE.Group();g.position.set(x,yTop,z);g.rotation.y=ry;scene.add(g);
  const m=new THREE.MeshStandardMaterial({map:t,roughness:.9,emissiveMap:emi?t:null,emissive:emi?0xffffff:0,emissiveIntensity:emi?.12:0});const sm=new THREE.Mesh(new THREE.PlaneGeometry(w,h),m);sm.position.y=-h/2;g.add(sm);
  box(w+.06,.07,.07,std(0x2a2a2a,.5,.6),0,-h,0,g);const ring=new THREE.Mesh(new THREE.TorusGeometry(.06,.012,6,16),std(0x2a2a2a,.5,.6));ring.position.set(0,-h-.1,.02);g.add(ring);
- const tube=new THREE.Mesh(new THREE.CylinderGeometry(.09,.09,w+.3,14),std(0x3a3d42,.5,.7));tube.rotation.z=Math.PI/2;const [tx,tz]=[x,z];tube.position.set(tx,yTop+.06,tz);tube.rotation.y=ry;tube.rotation.order='YXZ';scene.add(tube);
+ const tube=new THREE.Mesh(new THREE.CylinderGeometry(.09,.09,w+.3,14),std(0x3a3d42,.5,.7));tube.rotation.z=Math.PI/2;const [tx,tz]=[x,z];tube.position.set(tx,yTop+.06,tz);tube.rotation.y=ry;tube.rotation.order='YXZ';scene.add(tube);g.userData.tube=tube;
  return g}
 function projRoom(){
  const n=Math.max(...SLIDES.map(k=>DEPTS[k].rooms.length)),blank={view:'x',col:0x777777};
@@ -720,6 +726,9 @@ function player(){
  const scr=screenAt(0,fw,yTop,fh,1.6,ct,true);const sm=scr.children[0].material;sm.emissiveIntensity=0;sm.color.set(0xd8d2c4);sm.fog=false;
  scr.userData.tip='Projection screen: pick a slide by the projector to play it';TIPS.push(scr);let target=.015,rv=.015;scr.scale.y=rv;
  const P0=new THREE.Vector3(),C=new THREE.Vector3(0,yTop-fh/2,-AP+1.6);
+ const piv=new THREE.Group();scene.add(piv);piv.attach(scr);if(scr.userData.tube)piv.attach(scr.userData.tube);
+ const rot=(x,z,ph)=>[x*Math.cos(ph)+z*Math.sin(ph),-x*Math.sin(ph)+z*Math.cos(ph)];
+ function aim(th){const ph=-(th||0);piv.rotation.y=ph;const [x,z]=rot(0,-AP+1.6,ph);C.x=x;C.z=z;const [px,pz]=rot(0,AP-1.2,ph),[tx,tz]=rot(0,-AP,ph);V.play.p=[px,2.2,pz];V.play.t=[tx,yTop-fh*.62,tz]}
  const bg=new THREE.ConeGeometry(1,1,4,1,true);bg.rotateY(Math.PI/4);bg.translate(0,-.5,0);bg.rotateX(-Math.PI/2);
  const beamM=new THREE.MeshBasicMaterial({color:0xfff0d0,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide,fog:false});
  const beam=new THREE.Mesh(bg,beamM);beam.visible=false;scene.add(beam);
@@ -747,13 +756,14 @@ function player(){
   ct.needsUpdate=true}
  let st='idle',t0=0,file=null,last=-1,slideI=-1;
  PLAY={cur:null,
-  start(i,now){const f=FILES[i];if(!f)return;this.cur=i;file=f;slideI=-1;if(f.imgs&&!f._im)f._im=f.imgs.map(src=>{const im=new Image();im.src=src;return im});st='eject';t0=now;PJ.eject(i,f.col);target=.015;filesUI()},
+  start(i,now){const f=FILES[i];if(!f)return;aim(f.th);this.cur=i;file=f;slideI=-1;if(f.imgs&&!f._im)f._im=f.imgs.map(src=>{const im=new Image();im.src=src;return im});st='eject';t0=now;PJ.eject(i,f.col);target=.015;filesUI()},
   stop(silent){this.cur=null;file=null;st='idle';target=.015;beam.visible=false;beamM.opacity=0;sm.emissiveIntensity=0;sm.map=null;sm.emissiveMap=null;sm.color.set(0xd8d2c4);sm.toneMapped=true;sm.needsUpdate=true;PJ.glass.emissiveIntensity=.25;PJ.eject(-1);window.__fsPlaying&&window.__fsPlaying(false);if(!silent)filesUI()},
   snap(i){this.start(i,0);st='play';t0=-2;rv=target=1;scr.scale.y=1;this.on();draw(file,3.2)},
   on(){sm.map=ct;sm.emissiveMap=ct;sm.emissiveIntensity=1;sm.color.set(0x000000);sm.toneMapped=false;sm.needsUpdate=true;PJ.glass.emissiveIntensity=2.4;beam.visible=true;beamM.opacity=.05},
   tick(now){rv+=(target-rv)*.06;scr.scale.y=Math.max(.015,rv);PJ.tick(now);
    if(st==='eject'&&now-t0>1.3){st='drop';target=1;this.on();window.__fsPlaying&&window.__fsPlaying(true);draw(file,0);if(cur!=='play')go('play')}
    if(st==='drop'&&rv>.97){st='play';t0=now}
+   if(st==='play'&&file.once&&now-t0>file.imgs.length*file.dur-.3){const v=file.view;this.stop();go(v);return}
    if(st==='play'&&now-last>.07){last=now;draw(file,now-t0);
     if(file.kind==='carousel'){const b=file._b??1;sm.emissiveIntensity=b;beamM.opacity=.05*b;PJ.glass.emissiveIntensity=.4+2*b;
      if(file._i!==slideI){if(slideI>=0)PJ.eject(this.cur,file.col);slideI=file._i}}}
@@ -993,9 +1003,10 @@ addEventListener('pageshow',()=>{for(const o of PICK)if(o.userData.pivot)resetDo
 function doorView(o){const DH=o.geometry.parameters.height;const p=new THREE.Vector3(),n=new THREE.Vector3();o.getWorldPosition(p);o.getWorldDirection(n);n.y=0;n.normalize();const c=p.clone().addScaledVector(n,DH*1.55);
  const nm=o.userData.door.toLowerCase().replace(/\b\w/g,x=>x.toUpperCase());return {p:[c.x,DH*.62,c.z],t:[p.x,DH*.55,p.z],f:58,cap:nm,sub:o.userData.link?'Tap the door again to open it':'Coming soon',lbl:nm,dept:o.userData.view}}
 function focusDoor(o){const k='door:'+o.userData.door;if(!V[k])V[k]=doorView(o);go(k);return k}
+function navKey(k){if(k==='lobby')return 's';if(k==='play'&&PLAY&&PLAY.cur!==null)return FILES[PLAY.cur].view||'s';return (V[k]&&V[k].dept)||k}
 function go(k,instant){if(!V[k])return;if(!String(k).startsWith('shelf:'))closeShelf();if(k!=='play'&&PLAY&&PLAY.cur!==null)PLAY.stop();if(PROJ&&SLIDES.includes(k))PROJ.show(k);focusDept(V[k].dept||k);const v=V[k];
  if(instant){cam.position.set(...v.p);curT.set(...v.t);cam.fov=v.f;tw=1}else{from={p:cam.position.clone(),t:curT.clone(),f:cam.fov};to={p:new THREE.Vector3(...v.p),t:new THREE.Vector3(...v.t),f:v.f};tw=0}
- cur=k;yaw=0;pitch=0;window.__ZM=1;setCap(k);document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===(V[k].dept||k)));
+ cur=k;yaw=0;pitch=0;window.__ZM=1;setCap(k);document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===navKey(k)));
  if(!STILL&&!V[k].dept&&location.hash!=='#'+k)try{history.replaceState(null,'','#'+k)}catch(e){/* blocked in embeds (srcdoc, Google Sites): fine to skip */}}
 
 const clock=new THREE.Clock();
@@ -1012,7 +1023,7 @@ function renderOpts(){optsEl.innerHTML='';for(const key of Object.keys(CHOICES))
  optsEl.append(row)}}
 function buildNav(){const pm=!!PROJ;document.body.classList.toggle('proj',pm);document.body.classList.toggle('player',!pm);
  const nav=document.getElementById('nav');nav.innerHTML=(pm?['k','lift']:ORDER.filter(k=>k!=='lobby')).map(k=>`<button type="button" data-k="${k}" data-tip="${({t:'Go to the Teacher Resource Department',s:'Go to the Student Resource Department',k:"Go to the Tinkerer's Table",lift:'Go to the elevator'})[k]||''}" aria-pressed="${k===cur}">${V[k].lbl}</button>`).join('')+(pm?'':'<button type="button" data-k="reset" data-tip="Back to the start view" aria-pressed="false" aria-label="Reset view">Reset</button>');
- const sl=document.getElementById('slides');sl.innerHTML=pm?SLIDES.map(k=>{const d=DEPTS[k];return `<button type="button" class="slide" data-s="${k}" aria-pressed="false" aria-label="Slide ${d.n}: ${d.lbl}"><span class="win" style="--c:${hx(d.col)}"><b>${d.n}</b>${d.lbl.toUpperCase()}</span></button>`}).join(''):FILES.map((f,i)=>f.mini?'':`<button type="button" class="slide file" data-tip="Projector slide: tap to play ${f.label.toLowerCase()} on the screen" data-f="${i}" aria-pressed="false" aria-label="Play ${f.label.toLowerCase()}"><span class="win" style="--c:${f.col}">${f.label}</span></button>`).join('');
+ const sl=document.getElementById('slides');sl.innerHTML=pm?SLIDES.map(k=>{const d=DEPTS[k];return `<button type="button" class="slide" data-s="${k}" aria-pressed="false" aria-label="Slide ${d.n}: ${d.lbl}"><span class="win" style="--c:${hx(d.col)}"><b>${d.n}</b>${d.lbl.toUpperCase()}</span></button>`}).join(''):FILES.map((f,i)=>f.mini||f.hide?'':`<button type="button" class="slide file" data-tip="Projector slide: tap to play ${f.label.toLowerCase()} on the screen" data-f="${i}" aria-pressed="false" aria-label="Play ${f.label.toLowerCase()}"><span class="win" style="--c:${f.col}">${f.label}</span></button>`).join('');
  const hm=document.getElementById('howmini');hm.innerHTML=pm?'':FILES.map((f,i)=>f.mini?`<button type="button" class="slide file mini" data-f="${i}" aria-pressed="false" aria-label="Play ${f.label.toLowerCase()}"><span class="win">${f.label.split(' ').join('<br>')}</span></button>`:'').join('');projUI();filesUI();navH()}
 
 // floatClear (Matt): buttons never cover the floor name/tagline, doors, door labels, the tagline plaque or each other; they slide up/sideways to the nearest clear spot
@@ -1079,11 +1090,12 @@ if(ADJ&&!STILL){const box2=document.createElement('div');box2.id='adj';box2.styl
  cp.onclick=async()=>{try{await navigator.clipboard.writeText('projector '+out.textContent);cp.textContent='Copied'}catch{cp.textContent='Copy failed: type the numbers'}setTimeout(()=>cp.textContent='Copy numbers',1800)};
  box2.append(out,cp);document.getElementById('wrap').append(box2);show()}
 buildNav();
-if(STILL){navH();logoZ();if(q.get('focus')){const o=PICK.filter(m=>m.userData.door===q.get('focus')&&isFinite(m.position.x)).pop();if(o){V['door:'+o.userData.door]=doorView(o);q.set('view','door:'+o.userData.door)}}if(q.get('rep')&&window.__REP){const [cb,rx]=window.__REP;cb.updateMatrixWorld(true);const P=cb.localToWorld(new THREE.Vector3(rx+.15,1.35,1.75)),T=cb.localToWorld(new THREE.Vector3(rx,1.25,.74));V.rep={p:[P.x,P.y,P.z],t:[T.x,T.y,T.z],f:24,cap:'',sub:''};q.set('view','rep')}if(q.get('shelf')){const o=PICK.find(m=>m.userData.shelf===q.get('shelf'));if(o){V['shelf:'+q.get('shelf')]=shelfView(o);q.set('view','shelf:'+q.get('shelf'))}}if(q.get('slide')&&PROJ)PROJ.show(q.get('slide'));let k=q.get('view')||ORDER[STILL-1]||'lobby';if(q.has('play')&&PLAY){PLAY.snap(+q.get('play'));k=q.get('view')||'play'};cam.aspect=W/H;go(k,true);place(cam.position.clone(),curT,cam.fov);if(PLAY&&PLAY.cur!==null)PLAY.tick(3);if(q.get('shelf'))openShelf(q.get('shelf'));frame(1.3);renderer.render(SCENE,cam);drawFx();floatClear();document.title='done'}
+if(STILL){navH();logoZ();if(q.get('focus')){const o=PICK.filter(m=>m.userData.door===q.get('focus')&&isFinite(m.position.x)).pop();if(o){V['door:'+o.userData.door]=doorView(o);q.set('view','door:'+o.userData.door)}}if(q.get('rep')&&window.__REP){const [cb,rx]=window.__REP;cb.updateMatrixWorld(true);const P=cb.localToWorld(new THREE.Vector3(rx+.15,1.35,1.75)),T=cb.localToWorld(new THREE.Vector3(rx,1.25,.74));V.rep={p:[P.x,P.y,P.z],t:[T.x,T.y,T.z],f:24,cap:'',sub:''};q.set('view','rep')}if(q.get('plaque')&&window.__PLAQUE){const pl=window.__PLAQUE,P=new THREE.Vector3(),n=new THREE.Vector3();pl.getWorldPosition(P);pl.getWorldDirection(n);n.y=0;n.normalize();const c=P.clone().addScaledVector(n,3.2);V.plq={p:[c.x,1.9,c.z],t:[P.x,1.95,P.z],f:50,cap:'',sub:''};q.set('view','plq')}if(q.get('shelf')){const o=PICK.find(m=>m.userData.shelf===q.get('shelf'));if(o){V['shelf:'+q.get('shelf')]=shelfView(o);q.set('view','shelf:'+q.get('shelf'))}}if(q.get('slide')&&PROJ)PROJ.show(q.get('slide'));let k=q.get('view')||ORDER[STILL-1]||'lobby';if(q.has('play')&&PLAY){PLAY.snap(+q.get('play'));k=q.get('view')||'play'};cam.aspect=W/H;go(k,true);place(cam.position.clone(),curT,cam.fov);if(PLAY&&PLAY.cur!==null)PLAY.tick(3);if(q.get('shelf'))openShelf(q.get('shelf'));frame(1.3);renderer.render(SCENE,cam);drawFx();floatClear();document.title='done'}
 else{
  document.querySelector('#shelfP .x').addEventListener('click',()=>{closeShelf();go('k')});addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.getElementById('shelfP').hidden){closeShelf();go('k')}});
  const nav=document.getElementById('nav');
- nav.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.k==='reset'){if(PLAY)PLAY.stop();go('lobby');return}go(b.dataset.k===cur?'lobby':b.dataset.k)});
+ nav.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;if(k==='reset'||k==='s'){if(PLAY)PLAY.stop();go('lobby');return} // the home view faces the Students doors, so it IS Students mode (Matt)
+  if(navKey(cur)===k){if(PLAY)PLAY.stop();go('lobby');return}go(k);const i=FILES.findIndex(f=>f.view===k);if(i>=0&&PLAY){if(PLAY.cur!==null)PLAY.stop();PLAY.start(i,clock.getElapsedTime())}});
  for(const _id of['slides','howmini'])document.getElementById(_id).addEventListener('click',e=>{const b=e.target.closest('.slide');if(!b)return;
   if(b.dataset.f!==undefined){if(!PLAY)return;const i=+b.dataset.f;if(PLAY.cur===i){PLAY.stop();go('lobby');return}if(PLAY.cur!==null)PLAY.stop();
    b.classList.remove('eject');void b.offsetWidth;b.classList.add('eject');PLAY.start(i,clock.getElapsedTime());return}
@@ -1105,14 +1117,14 @@ else{
   window.__fsDraw=src=>{if(!fs.hidden)fc.drawImage(src,0,0)};
   window.__fsOpen=()=>{fs.hidden=false;fb.hidden=true};window.__fsClose=()=>{fs.hidden=true};window.__fsAuto=()=>Math.min(innerWidth,innerHeight)<=600;
   window.__fsPlaying=on=>{if(!on){fs.hidden=true;fb.hidden=true;return}if(window.__fsAuto())window.__fsOpen();else fb.hidden=!fs.hidden};
-  document.getElementById('fsX').addEventListener('click',()=>{fs.hidden=true;if(PLAY&&PLAY.cur!==null){PLAY.stop();go('lobby')}});
+  document.getElementById('fsX').addEventListener('click',()=>{fs.hidden=true;if(PLAY&&PLAY.cur!==null){const v=FILES[PLAY.cur].view||'lobby';PLAY.stop();go(v)}});
   fb.addEventListener('click',()=>window.__fsOpen())}
  {let pd=0;cvs.addEventListener('touchstart',e=>{if(e.touches.length===2){pd=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);drag=null}},{passive:true});
   cvs.addEventListener('touchmove',e=>{if(e.touches.length!==2||!pd)return;const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);zoomBy(pd/d);pd=d;drag=null},{passive:true});
   cvs.addEventListener('touchend',e=>{if(e.touches.length<2)pd=0},{passive:true})}
  const ray=new THREE.Raycaster(),ndc=new THREE.Vector2();
  cvs.addEventListener('pointerup',e=>{const moved=drag&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>6;drag=null;if(moved)return;const r=cvs.getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(ndc,cam);
-  const hit=ray.intersectObjects(PICK,false)[0];if(hit&&hit.object.userData.shelf){const o=hit.object,k='shelf:'+o.userData.shelf;if(!V[k])V[k]=shelfView(o);if(cur!==k)go(k);openShelf(o.userData.shelf);return}if(hit&&hit.object.userData.door){const o=hit.object,k='door:'+o.userData.door;if(cur!==k)focusDoor(o);else if(o.userData.link)enterDoor(o);else go(o.userData.view);return}if(hit&&hit.object.userData.view)go(hit.object.userData.view===cur?'lobby':hit.object.userData.view)});
+  const hit=ray.intersectObjects(PICK,false)[0];if(hit&&hit.object.userData.shelf){const o=hit.object,k='shelf:'+o.userData.shelf;if(!V[k])V[k]=shelfView(o);if(cur!==k)go(k);openShelf(o.userData.shelf);return}if(hit&&hit.object.userData.door){const o=hit.object,k='door:'+o.userData.door;if(o.userData.link){if(PLAY&&PLAY.cur!==null)PLAY.stop(true);enterDoor(o)}else if(cur!==k)focusDoor(o);else go(o.userData.view);return} /* one tap goes straight in (Matt) */if(hit&&hit.object.userData.view)go(hit.object.userData.view===cur?'lobby':hit.object.userData.view)});
  // hover explainers: mouse hover shows them; on touch a tap shows them for a moment
  {const tipEl=document.getElementById('tip');let tt=null,lastXY=null,hovering=null;const tr=new THREE.Raycaster(),tn=new THREE.Vector2();
   const show=(txt,x,y,ms)=>{if(!txt){tipEl.classList.remove('on');return}tipEl.textContent=txt;const r=tipEl.getBoundingClientRect();let L=x+16,T=y+18;if(L+r.width>innerWidth-8)L=x-r.width-16;if(T+r.height>innerHeight-8)T=y-r.height-14;tipEl.style.left=Math.max(8,L)+'px';tipEl.style.top=Math.max(8,T)+'px';tipEl.classList.add('on');clearTimeout(tt);if(ms)tt=setTimeout(()=>tipEl.classList.remove('on'),ms)};

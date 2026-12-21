@@ -101,6 +101,7 @@ h1{font-size:clamp(32px,4.5vw,56px)}
 /* Matt Dec 20: games, not books. Face-out game cartridges with level titles that fit, and a calmer zoom */
 h1{font-size:clamp(24px,2.8vw,36px)!important}
 header .sub{font-size:14px}
+.back234{margin-bottom:10px;display:inline-flex;align-items:center;width:max-content;min-height:48px;padding:0 20px;border-radius:999px;background:#2a7a4b;color:#fff;font-weight:800;font-size:17px;text-decoration:none}.back234:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
 .case{max-width:1100px}
 .shelf{min-height:0!important;padding:16px 18px 18px!important}
 .shelf+.shelf{margin-top:26px!important}
@@ -136,7 +137,7 @@ function render(){
  const shelves=D.shelves.map((name,si)=>{const bs=D.books.map((b,i)=>[b,i]).filter(([b])=>(b.s|0)===si);
   return `<section class="shelf" aria-label="${esc(name)}"><h2>${esc(name)}</h2><div class="row">${bs.length?bs.map(([b,i])=>{const hit=!q||b.t.toLowerCase().includes(q);
    const h=118+((b.t.length*7)%22);return `<button class="book${hit?'':' dim'}${b.play?'':' soon'}" data-i="${i}" style="background:${esc(PAL.includes(b.c)?b.c:'#3b3b3b')};height:${h}px" aria-label="Open ${esc(b.t)}">${esc(b.t)}</button>`}).join(''):'<span class="empty">Nothing on this shelf yet.</span>'}</div></section>`}).join('');
- $('#app').innerHTML=`<header><div><h1>Room 234 Game Shelf</h1><p class="sub">Every box is a collab quiz or game. Tap one to play. Readings live in the file cabinet in Room 234.</p></div>
+ $('#app').innerHTML=`<header><div><a class="back234" href="https://robotz4good.github.io/room.html" target="_top">↩ Back to Room 234</a><h1>Room 234 Game Shelf</h1><p class="sub">Every box is a collab quiz or game. Tap one to play. Readings live in the file cabinet in Room 234.</p></div>
   <label class="search"><span class="sr" style="position:absolute;left:-9999px">Search</span><input id="q" type="search" placeholder="Search games" value="${esc(q)}" autocomplete="off"></label></header>
   <main class="case"><div class="cornice"></div><div class="body"><div class="doors">${shelves}<div class="glass"></div></div>
   <div class="lower"><div class="cup"><span class="label">Collab games</span><span class="muted" style="color:#d9c5a2">${D.books.length} game${D.books.length===1?'':'s'}</span></div></div></div></main>

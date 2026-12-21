@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>User Interface Modification</title><style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#0f0d0b;color:#f3ece0;font-family:Inter,system-ui,-apple-system,sans-serif}
+body{min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#2a2118 0,#0f0d0b 60%)}
+#top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:rgba(15,13,11,.92);backdrop-filter:blur(6px);border-bottom:1px solid #3a2e20}
+#back{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid #ffd27a;background:#1b1612;color:#fff;font:800 16px/1 Inter,system-ui,sans-serif;text-decoration:none;white-space:nowrap}
+#back:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
+header.hero{max-width:1180px;margin:0 auto;padding:28px 20px 6px}
+.eyebrow{font:700 13px/1 Inter,sans-serif;letter-spacing:.32em;color:#d9a537;text-transform:uppercase}
+h1{margin:10px 0 8px;font:900 clamp(30px,5.4vw,58px)/1.02 Inter,system-ui,sans-serif;letter-spacing:-.01em}
+.lede{max-width:780px;margin:0;font:500 clamp(17px,2vw,20px)/1.5 Inter,sans-serif;color:#d8cfc0}
+.rule{height:2px;width:120px;background:#d9a537;margin:18px 0 0}
+main{max-width:1180px;margin:0 auto;padding:18px 20px 60px;display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:26px}
+.item{background:#191511;border:1px solid #3a2e20;border-radius:18px;padding:18px 18px 20px;display:flex;flex-direction:column;gap:12px}
+.step{font:800 13px/1 Inter,sans-serif;letter-spacing:.2em;color:#d9a537}
+.item h2{margin:0;font:800 24px/1.15 Inter,sans-serif}
+.item p{margin:0;font:500 17px/1.45 Inter,sans-serif;color:#d8cfc0}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:4px}
+.links a{display:inline-flex;align-items:center;min-height:42px;padding:0 14px;border-radius:10px;background:#2b231a;border:1px solid #5a4630;color:#ffe7b0;font:700 15px/1.2 Inter,sans-serif;text-decoration:none}
+.links a:hover{background:#3a2e20}
+.links .lbl{width:100%;font:700 12px/1 Inter,sans-serif;letter-spacing:.18em;color:#a8957a;text-transform:uppercase}
+/* the laptop */
+.laptop{position:relative;margin:4px auto 6px;width:100%;max-width:420px}
+.lid{position:relative;background:#1d1f24;border:2px solid #3b3f48;border-radius:14px 14px 4px 4px;padding:12px 12px 14px}
+.cam{position:absolute;left:50%;top:4px;width:5px;height:5px;margin-left:-2px;border-radius:50%;background:#444}
+.screen{position:relative;aspect-ratio:16/10;border-radius:4px;overflow:hidden;background:#0b0d10;perspective:900px;cursor:pointer}
+.face{position:absolute;inset:0;transition:opacity .7s ease,transform .7s ease;backface-visibility:hidden}
+.code{padding:10px 12px;font:500 clamp(9.5px,2.6vw,11px)/1.45 "DejaVu Sans Mono",ui-monospace,Menlo,Consolas,monospace;color:#c9d1d9;white-space:pre-wrap;word-break:break-word;overflow:hidden;background:#0d1117}
+.code .k{color:#ff7b72}.code .s{color:#a5d6ff}.code .c{color:#8b949e;font-style:italic}.code .f{color:#d2a8ff}.code .n{color:#79c0ff}.code .t{color:#7ee787}
+.site{background:#f6f3ec;color:#1d1b18;opacity:0;transform:rotateY(-12deg) scale(.97)}
+.screen.show-site .site{opacity:1;transform:none}.screen.show-site .code{opacity:0;transform:rotateY(12deg) scale(.97)}
+.tag{position:absolute;right:8px;bottom:7px;z-index:2;padding:3px 8px;border-radius:999px;font:800 10px/1.2 Inter,sans-serif;letter-spacing:.12em;background:rgba(0,0,0,.65);color:#ffd27a}
+.base{height:12px;margin:0 -16px;background:linear-gradient(#c9ccd2,#8d9198);border-radius:0 0 12px 12px}
+.base:after{content:"";display:block;width:70px;height:5px;margin:0 auto;background:#7b7f86;border-radius:0 0 6px 6px}
+.fld{height:20px;border:1.5px solid #cfc6b4;border-radius:5px;background:#fff;padding:2px 6px;color:#9a8f7c;font-size:10px}.up{display:flex;gap:5px;align-items:center;font-size:9.5px}.up b{width:58px}.up span{flex:1;border:1.5px dashed #9a8f7c;border-radius:5px;padding:2px 4px;color:#6b6252;text-align:center}table.mini{width:100%;border-collapse:collapse;font:600 9px/1.2 Inter,sans-serif;text-align:center}table.mini td{padding:2px 1px}table.mini tr.hd{background:#1d1b18;color:#fff}table.mini tr.sub{background:#3a3630;color:#ffd27a;font-size:8px}table.mini tr.alt{background:#efe9dc}table.mini td:first-child{text-align:left;padding-left:3px}table.mini td.ok{color:#2f6b2a}table.mini td.gap{color:#b91c1c}
+.sample{display:inline-block;margin-left:6px;padding:2px 7px;border-radius:6px;background:#3a2e20;color:#ffd27a;font:800 11px/1.3 Inter,sans-serif;letter-spacing:.1em;vertical-align:middle}
+footer{max-width:1180px;margin:0 auto;padding:0 20px 50px;color:#a8957a;font:500 15px/1.5 Inter,sans-serif}
+.tv .tvp{position:absolute;overflow:hidden;padding:5px 7px;border-radius:6px;font:600 9.5px/1.35 Inter,sans-serif;box-shadow:0 6px 16px rgba(0,0,0,.45);transition:all .9s cubic-bezier(.3,1.3,.5,1)}
+.tv .tvp b{display:block;font:800 10.5px/1.2 Inter,sans-serif;margin-bottom:2px}
+.tvl{height:4px;margin:4px 0;border-radius:3px;background:#3b3a36;width:92%}.tvz{position:absolute;left:5px;right:5px;bottom:3px;font-size:8.5px;text-align:center;font-weight:800;background:#fbf7ea;padding:0 3px;border-radius:3px}
+.tvg{display:grid;grid-template-columns:1fr 1fr 1fr;gap:3px;height:calc(100% - 30px)}.tvr{display:flex;justify-content:space-between;gap:4px;font:600 7.4px/1.22 Inter,sans-serif}.tvg i{display:block;border:1.5px solid #1d1b18;border-radius:2px;min-height:14px}
+.tvc{margin-top:3px;padding:2px 4px;border-radius:4px;background:#fff}
+.tvs{position:absolute;left:46%;top:42%;z-index:3;font:900 26px/1 "DejaVu Sans",sans-serif;color:#ffd23a;opacity:0;transform:scale(.4);transition:all .5s}
+.tv.happy .tvs{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.face,.tv .tvp{transition:none}}
+.gl .glplay,.gl .glq{position:absolute;inset:0;padding:9px 11px;display:flex;flex-direction:column;gap:6px;transition:opacity .5s}
+.gl .glq{opacity:0}.gl.ask .glq{opacity:1}.gl.ask .glplay{opacity:0}
+.glhud{display:flex;justify-content:space-between;font:900 13px/1.1 Inter,sans-serif;position:relative;z-index:2}
+.glsky{position:absolute;inset:0;background:radial-gradient(circle at 80% 20%,#3b2f7a 0,#141026 60%)}
+.glground{position:absolute;left:0;right:0;bottom:0;height:22%;background:repeating-linear-gradient(90deg,#2d6a3e 0 18px,#24583a 18px 36px);border-top:3px solid #4ade80;animation:glscroll .6s linear infinite}
+.glhero{position:absolute;left:22%;bottom:22%;width:14px;height:20px;border-radius:3px;background:#ffd27a;box-shadow:inset 0 -6px 0 #b45309;animation:gljump 1.3s ease-in-out infinite}
+.glblock{position:absolute;bottom:22%;width:16px;height:16px;background:#ef4444;border-radius:2px;animation:glmove 1.3s linear infinite}
+.glcoins{position:absolute;left:0;right:0;bottom:48%;height:10px;animation:glmove2 2.6s linear infinite}
+.glcoins i{position:absolute;width:9px;height:9px;border-radius:50%;background:#ffd23a;box-shadow:0 0 6px #ffd23a}
+.glcoins i:nth-child(1){left:10%}.glcoins i:nth-child(2){left:30%}.glcoins i:nth-child(3){left:50%}.glcoins i:nth-child(4){left:70%}.glcoins i:nth-child(5){left:90%}
+@keyframes glscroll{to{background-position:-36px 0}}
+@keyframes gljump{0%,55%,100%{transform:translateY(0)}75%{transform:translateY(-34px)}}
+@keyframes glmove{from{left:105%}to{left:-10%}}
+@keyframes glmove2{from{transform:translateX(30%)}to{transform:translateX(-30%)}}
+@media (prefers-reduced-motion:reduce){.glground,.glhero,.glblock,.glcoins{animation:none}}
+/* mini site styles */
+.s-wrap{position:absolute;inset:0;padding:9px 11px;font:600 11px/1.3 Inter,sans-serif;display:flex;flex-direction:column;gap:6px}
+.s-h{font:900 13px/1.1 Inter,sans-serif;display:flex;justify-content:space-between;align-items:center}
+.pill{display:inline-block;padding:2px 7px;border-radius:999px;font:800 9.5px/1.3 Inter,sans-serif}
+</style></head><body>
+<div id="top"><a id="back" data-r4g-back href="https://robotz4good.github.io/" target="_top">← Back to the Lobby</a></div>
+<header class="hero"><div class="eyebrow">Teacher Resource Department</div><h1>USER INTERFACE MODIFICATION</h1><p class="lede">Attractive, customizable screens on top of the forms, sheets and rubrics you already use, with everything you need in one view. Tap a laptop to flip between the code and the site it makes.</p><div class="rule"></div></header>
+<main><section class="item">
+ <div class="step">CUSTOM RUBRICS</div>
+ <div class="laptop"><div class="lid"><span class="cam"></span><div class="screen"><span class="tag">SITE VIEW</span>
+  <div class="face code">
+// the comic, the rubric and the comment bank in one view
+const RUBRIC = [[&#x27;Color&#x27;,1], [&#x27;6-8 cells&#x27;,1], [&#x27;Dialogue&#x27;,1],
+  [&#x27;Accuracy&#x27;,3], [&#x27;Exposition&#x27;,2], [&#x27;Rising action&#x27;,2],
+  [&#x27;Climax&#x27;,2], [&#x27;Resolution&#x27;,1], [&#x27;Moral&#x27;,1], [&#x27;Quality&#x27;,2]];
+function score(row, pts) {
+  grades.set(current, row, pts);  // every click autosaves
+}
+zoom.fit(); turn.ifSideways();     // read small writing
+function savePDF() {               // styled rubric + comic copy
+  makePDF(current, RUBRIC, comment); next();
+}
+</div>
+  <div class="face site"><div class="s-wrap tv" style="background:#151a21;color:#e8edf2;padding:0">
+<div class="tvp" data-k="work" style="background:#fbf7ea;color:#1d1b18"><b>Sample comic: The Osiris myth</b><div class="tvg"><i style="background:#f2c46d"></i><i style="background:#8fc9e8"></i><i style="background:#b9dba0"></i><i style="background:#e8a38f"></i><i style="background:#cbb8e8"></i><i style="background:#f2c46d"></i></div><span class="tvz">− + Fit · ↻ Turn · Skip ⏭</span></div>
+<div class="tvp" data-k="rubric" style="background:#fff3d6;color:#1d1b18"><b>Egypt comic rubric</b><div class="tvr"><span>Color</span><span>1/1</span></div><div class="tvr"><span>6–8 cells</span><span>1/1</span></div><div class="tvr"><span>Dialogue / narration</span><span>1/1</span></div><div class="tvr"><span>Accuracy</span><span>3/3</span></div><div class="tvr"><span>Exposition</span><span>2/2</span></div><div class="tvr"><span>Rising action</span><span>2/2</span></div><div class="tvr"><span>Climax</span><span>1/2</span></div><div class="tvr"><span>Resolution</span><span>1/1</span></div><div class="tvr"><span>Moral / message</span><span>1/1</span></div><div class="tvr"><span>Quality</span><span>2/2</span></div><div class="tvr" style="border-top:1.5px solid #1d1b18;font-weight:900"><span>Total</span><span>15 / 16</span></div></div>
+<div class="tvp" data-k="bank" style="background:#e3f0ff;color:#1d1b18"><b>Comment bank</b><div class="tvc">“Strong climax!”</div><div class="tvc">“Show more rising action.”</div></div>
+<div class="tvp" data-k="out" style="background:#1d1b18;color:#ffd27a"><b>✓ Saved · Save + PDF</b></div>
+<div class="tvs">☺</div></div></div></div></div><div class="base"></div></div>
+ <h2>Your rubric, built for focus<span class="sample">SAMPLE DATA</span></h2>
+ <p>The comic, the 16-point rubric and your comment bank sit together in one view, with zoom and turn, so you never jump between tabs. Every click autosaves to a sheet. Save + PDF makes a rubric styled the way you want and moves to the next comic. Move the panels until the layout makes you smile.</p>
+ <div class="links"><span class="lbl">Outside examples</span><a href="https://support.google.com/edu/classroom/answer/9335069" target="_blank" rel="noopener">Rubrics in Google Classroom ↗</a><a href="https://support.google.com/edu/classroom/answer/9093530" target="_blank" rel="noopener">Comment bank in Google Classroom ↗</a><a href="https://developers.google.com/apps-script/samples/automations/mail-merge" target="_blank" rel="noopener">Mail merge from a sheet (Google sample) ↗</a></div>
+</section><section class="item">
+ <div class="step">GAME LAYERS</div>
+ <div class="laptop"><div class="lid"><span class="cam"></span><div class="screen"><span class="tag">SITE VIEW</span>
+  <div class="face code">
+// same questions as the plain form, read from its sheet
+const qs = sheet(&#x27;Quiz&#x27;).rows();
+let xp = 0, streak = 0;
+function answer(q, pick) {
+  const ok = pick === q.correct;
+  streak = ok ? streak + 1 : 0;
+  xp += ok ? 50 + streak * 25 : 0;  // combo bonus
+  save(q.id, pick);                  // still lands in the sheet
+  showXP(xp, streak);
+}
+</div>
+  <div class="face site"><div class="s-wrap gl" style="background:#141026;color:#fff;padding:0">
+<div class="glplay"><div class="glhud"><span>LEVEL 2</span><span class="pill" style="background:#ffd23a;color:#141026">⚡ <b class="glxp">340</b> XP</span></div>
+<div class="glsky"></div><div class="glground"></div><div class="glcoins"><i></i><i></i><i></i><i></i><i></i></div><div class="glblock"></div><div class="glhero"></div></div>
+<div class="glq"><div class="s-h"><span>QUESTION GATE</span><span class="pill" style="background:#ffd23a;color:#141026">STREAK x3</span></div>
+<div style="background:#221c40;border-radius:8px;padding:7px;font:700 12px/1.3 Inter,sans-serif">Which river flooded every year?</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:5px">
+<div style="background:#16a34a;border-radius:6px;padding:6px">A · Nile ✓</div><div style="background:#2e2752;border-radius:6px;padding:6px">B · Amazon</div>
+<div style="background:#2e2752;border-radius:6px;padding:6px">C · Thames</div><div style="background:#2e2752;border-radius:6px;padding:6px">D · Danube</div></div>
+<div style="text-align:center;color:#ffd23a;font:900 12px Inter,sans-serif">Right answer: +100 XP, back to the run</div></div></div></div></div></div><div class="base"></div></div>
+ <h2>A game layer on top of a form</h2>
+ <p>Students play a real run, then hit a question gate. The questions and the answer sheet stay the same as the plain form; the game sits on top.</p>
+ <div class="links"><span class="lbl">Outside examples</span><a href="https://alicekeeler.com/2025/06/26/why-google-forms-needs-gamification/" target="_blank" rel="noopener">Why forms need gamification (Alice Keeler) ↗</a><a href="https://workspace.google.com/marketplace/app/quiz_helper_by_alice_keeler/581441704194" target="_blank" rel="noopener">Quiz Helper add-on ↗</a></div>
+</section></main>
+<footer>Each one is a layer on top of tools schools already use: forms, sheets and rubrics. More are coming.</footer>
+<script>
+(function(){
+ function hl(src){var e=function(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')};
+  return src.split('\n').map(function(line){
+   var m=line.match(/^(.*?)(\/\/.*)$/);var body=m?m[1]:line,com=m?m[2]:'';
+   var out=e(body).replace(/('[^']*'|"[^"]*")/g,'<span class="s">$1</span>')
+    .replace(/\b(function|const|let|var|return|if|else|for|of|new|true|false)\b/g,'<span class="k">$1</span>')
+    .replace(/\b([A-Za-z_]+)(?=\()/g,'<span class="f">$1</span>')
+    .replace(/\b(\d+)\b/g,'<span class="n">$1</span>');
+   return out+(com?'<span class="c">'+e(com)+'</span>':'')}).join('\n')}
+ var L=[{work:[4,16,42,62,-6],rubric:[55,6,32,40,5],bank:[50,56,34,34,-4],out:[8,80,30,16,3]},
+  {work:[30,8,40,70,0],rubric:[2,10,26,52,-3],bank:[72,12,26,46,4],out:[4,70,24,22,-2]},
+  {work:[3,4,50,92,0],rubric:[55,4,42,70,0],bank:[55,76,42,9,0],out:[55,87,42,10,0]}];
+ [].forEach.call(document.querySelectorAll('.tv'),function(tv){var i=0;function go(){var l=L[i%L.length];tv.classList.toggle('happy',i%L.length===L.length-1);
+   [].forEach.call(tv.querySelectorAll('.tvp'),function(p){var v=l[p.dataset.k];p.style.left=v[0]+'%';p.style.top=v[1]+'%';p.style.width=v[2]+'%';p.style.height=v[3]+'%';p.style.transform='rotate('+v[4]+'deg)'});i++;
+   setTimeout(go,i%L.length===0?3200:1500)}go()});
+ [].forEach.call(document.querySelectorAll('.gl'),function(gl){var x=gl.querySelector('.glxp'),n=340;function cyc(){gl.classList.remove('ask');setTimeout(function(){gl.classList.add('ask');n+=100;x.textContent=n},2800);setTimeout(cyc,5200)}cyc()});
+ var scr=[].slice.call(document.querySelectorAll('.screen'));
+ scr.forEach(function(s,i){var c=s.querySelector('.code');c.innerHTML=hl(c.textContent.replace(/^\n/,''));
+  var tag=s.querySelector('.tag');function set(site){s.classList.toggle('show-site',site);tag.textContent=site?'SITE VIEW':'CODE VIEW'}
+  set(true);var site=true,t0=setTimeout(function(){tick()},2200+i*900),iv;
+  function tick(){site=!site;set(site);iv=setTimeout(tick,site?4200:2600)}
+  s.addEventListener('click',function(){clearTimeout(iv);clearTimeout(t0);site=!site;set(site);iv=setTimeout(tick,7000)});
+  s.setAttribute('role','button');s.setAttribute('tabindex','0');s.setAttribute('aria-label','Flip between the code and the site');
+  s.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();s.click()}})});
+})();
+</script><script id="r4g-back">window.R4G_BACK_DEFAULT='';window.R4G_BACK_NO_PILL=true;
+/* Back one layer (Matt, Dec 21): every page always has a way back to where you came from. */
+(function(){
+ var B='https://robotz4good.github.io/';
+ var PAGES={'room.html':'Room 234','immersive.html':'Immersive Experiences','hallway.html':'Backpack Buddies','gameshelf.html':'the Game Shelf','studentroom.html':'the Student Room Builder','':'the Lobby','index.html':'the Lobby'};
+ var here=(location.pathname.split('/').pop()||'');
+ var DEF=window.R4G_BACK_DEFAULT||'';
+ function pageOf(u){try{var x=new URL(u,location.href);if(x.origin!==location.origin)return null;var p=x.pathname.split('/').pop()||'';return (p in PAGES)?p:null}catch(e){return null}}
+ var key='r4g-back:'+here,par=null;
+ try{var q=new URLSearchParams(location.search).get('from');if(q!==null&&(q in PAGES))par=q}catch(e){}
+ if(par===null){var r=pageOf(document.referrer);if(r!==null&&r!==here)par=r}
+ if(par===null){try{var sv=sessionStorage.getItem(key);if(sv!==null&&(sv in PAGES))par=sv}catch(e){}}
+ if(par===null)par=DEF;
+ try{sessionStorage.setItem(key,par)}catch(e){}
+ var href=B+(par==='index.html'?'':par),label='\u2190 Back to '+PAGES[par];
+ function fix(a){if(!a||a.__r4g)return;a.__r4g=1;a.href=href;a.target='_top';a.removeAttribute('rel');a.textContent=label}
+ function sweep(){var n=document.querySelectorAll('.back234,a#back.go,a#hroom,a[data-r4g-back]');for(var i=0;i<n.length;i++)fix(n[i]);return n.length}
+ function pill(){
+  var st=document.createElement('style');st.textContent='#r4gBack{position:fixed;left:calc(10px + env(safe-area-inset-left));bottom:calc(10px + env(safe-area-inset-bottom));z-index:2147483000;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:rgba(20,18,16,.88);color:#fff;font:800 16px/1 Inter,system-ui,-apple-system,sans-serif;text-decoration:none;border:2px solid #ffd27a;box-shadow:0 4px 14px rgba(0,0,0,.35)}#r4gBack:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}';
+  if(window.R4G_BACK_POS==='top')st.textContent+='#r4gBack{bottom:auto;top:calc(52px + env(safe-area-inset-top))}';document.head.appendChild(st);var a=document.createElement('a');a.id='r4gBack';a.setAttribute('data-r4g-back','');document.body.appendChild(a);fix(a)}
+ function go(){if(!window.R4G_BACK_NO_PILL)pill();sweep();var t=0,iv=setInterval(function(){sweep();if(++t>40)clearInterval(iv)},250)}
+ if(document.body)go();else addEventListener('DOMContentLoaded',go);
+})();
+</script>
+</body></html>

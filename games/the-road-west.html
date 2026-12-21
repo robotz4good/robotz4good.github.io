@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>/* robotz4good public copy: play freely, but nothing is sent to the class Google Form */
+(function(){var F=/docs\.google\.com\/forms|forms\.gle/;
+ function note(){var d=document.getElementById('r4gnote');if(!d){d=document.createElement('div');d.id='r4gnote';d.style.cssText='position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:2147483647;background:rgba(20,18,30,.88);color:#fff;font:700 16px system-ui,sans-serif;padding:10px 16px;border-radius:12px;max-width:90vw;text-align:center';(document.body||document.documentElement).appendChild(d)}
+  d.textContent='Demo copy: scores are not sent anywhere.';d.style.display='block';clearTimeout(note.t);note.t=setTimeout(function(){d.style.display='none'},3500)}
+ var f0=window.fetch;window.fetch=function(u,o){try{if(F.test(String(u&&u.url||u))){note();return Promise.resolve(new Response(null,{status:200}))}}catch(e){}return f0.apply(this,arguments)};
+ var o0=window.open;window.open=function(u){if(u&&F.test(String(u))){note();return null}return o0.apply(this,arguments)};
+ if(navigator.sendBeacon){var b0=navigator.sendBeacon.bind(navigator);navigator.sendBeacon=function(u,d){if(F.test(String(u))){note();return true}return b0(u,d)}}
+ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href]');if(a&&F.test(a.href)){e.preventDefault();e.stopPropagation();note()}},true);
+ document.addEventListener('submit',function(e){var f=e.target;if(f&&F.test(f.action||'')){e.preventDefault();note()}},true);
+})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Road West</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Pixelify+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a 1991 DOS adventure game box come to life; loud, cheesy, a little gross
+   IDEA: VGA sunset sky, Windows 3.1 buttons, neon everything, and a scale that decides your fate
+   PICTURE: big shaded 16-bit sprites acting out each scene; the pixel scale on top
+   COLOUR and TYPE: magenta, cyan, acid yellow, lime on deep purple; Press Start 2P titles + Pixelify Sans
+   LAYOUT: one column; scale, HUD, story window, choices, ending */
+:root{color-scheme:dark;--ink:#ffffff;--soft:#c9b8ff;--pink:#ff2fd0;--cyan:#00f0ff;--yel:#fff200;--lime:#7dff3a;--org:#ff8a00;--red:#ff2a2a;--win:#c3c3c3;--navy:#0b0640}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:26px/1.3 "Pixelify Sans",ui-monospace,monospace;overflow-x:clip;
+ background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 2px,transparent 2px 4px),linear-gradient(180deg,#1a0640 0%,#5a0c8c 35%,#ff2fd0 70%,#ff8a00 100%) fixed}
+.band{padding:clamp(14px,3vw,36px) max(3vw,10px)}
+.wrap{max-width:900px;margin:0 auto}
+h1{font:400 clamp(20px,4.4vw,38px)/1.35 "Press Start 2P",monospace;color:var(--yel);margin:0;text-align:center;text-wrap:balance;text-shadow:3px 3px 0 var(--pink),6px 6px 0 var(--cyan),9px 9px 0 #000}
+.sub{text-align:center;margin:14px 0 0;font-size:28px;font-weight:700;color:var(--cyan);text-shadow:2px 2px 0 #000}
+.win{background:var(--navy);border:6px ridge var(--cyan);box-shadow:6px 6px 0 #000;margin-top:16px}
+.bar{background:linear-gradient(90deg,var(--pink),var(--org),var(--yel));color:#000;font:400 12px/1.6 "Press Start 2P",monospace;padding:8px 12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 12px}
+.bar span{white-space:nowrap}
+#sc{display:block;width:100%;aspect-ratio:160/72;image-rendering:pixelated}
+.hud{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:14px}
+.chip{background:#000;border:4px outset var(--win);padding:6px 12px;font:700 24px/1.2 "Pixelify Sans",monospace;color:var(--lime);text-shadow:0 0 6px var(--lime)}
+.chip b{color:var(--yel);font-weight:700}
+.strikes{display:inline-flex;gap:6px;vertical-align:middle}
+.strikes i{display:inline-block;width:26px;height:26px;border:3px solid var(--soft);font-style:normal;text-align:center;line-height:20px;color:var(--red)}
+.strikes i.x{background:var(--red);color:#000;border-color:var(--red)}
+.body{padding:clamp(14px,3vw,26px)}
+.stage{display:flex;justify-content:center;align-items:flex-end;flex-wrap:wrap;gap:clamp(8px,3vw,36px);padding:14px 8px 0;margin:0 0 16px;
+ background:linear-gradient(180deg,#120a50 0 55%,#3a1080 55% 100%);border:4px inset var(--win);min-height:230px;position:relative}
+.stage::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34px;background:repeating-conic-gradient(#00a0b0 0 25%,#7a1aa0 0 50%) 0 0/28px 28px;opacity:.85;z-index:0}
+.actor{text-align:center;position:relative;z-index:1}
+.actor canvas{display:block;width:clamp(120px,20vw,176px);height:auto;image-rendering:pixelated;margin:0 auto}
+.actor span{display:inline-block;font:700 22px/1.2 "Pixelify Sans",monospace;color:#000;background:var(--yel);padding:2px 10px;margin:6px 0 8px;border:3px solid #000}
+.jump{animation:jump .5s steps(4)}
+@keyframes jump{0%,100%{transform:translateY(0)}50%{transform:translateY(-28px)}}
+.shake{animation:shake .4s steps(4)}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.tag{font:700 22px/1.2 "Pixelify Sans",monospace;color:var(--pink);margin:0 0 12px;text-shadow:2px 2px 0 #000}
+.story{margin:0 0 14px;font-size:28px}
+.quote{color:var(--yel)}
+.prompt{font:700 30px/1.25 "Pixelify Sans",monospace;margin:0 0 16px;color:var(--cyan);text-shadow:2px 2px 0 #000}
+.opts{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+button,.go{font:700 26px/1.2 "Pixelify Sans",monospace;color:#000;background:var(--win);border:5px outset #fff;padding:12px 16px;min-height:56px;text-align:left;cursor:pointer;width:100%;display:flex;align-items:center;gap:12px}
+button:hover:not(:disabled){background:var(--yel)}
+button:active:not(:disabled){border-style:inset}
+button:focus-visible,input:focus-visible{outline:4px dashed var(--cyan);outline-offset:3px}
+button:disabled{cursor:default;opacity:.5}
+button.right{opacity:1;background:var(--lime);border-color:var(--lime)}
+button.wrong{opacity:1;background:var(--red);color:#fff;border-color:var(--red)}
+button .ico{width:64px;height:40px;image-rendering:pixelated;flex:none;background:#000;border:2px solid #000}
+.go{width:auto;background:var(--pink);color:#fff;border-color:#ffb3f0;text-shadow:2px 2px 0 #000}
+.go:hover:not(:disabled){background:var(--org)}
+.fb{display:none;margin:16px 0 0;padding:12px 14px;border:5px double var(--soft);background:#000;font-size:26px}
+.fb.show{display:block}.fb.ok{border-color:var(--lime)}.fb.no{border-color:var(--red)}
+.fb strong{display:block;font:700 26px/1.25 "Pixelify Sans",monospace;margin-bottom:6px}
+.fb.ok strong{color:var(--lime)}.fb.no strong{color:var(--red)}
+.row{display:flex;justify-content:flex-end;margin-top:16px;gap:12px;flex-wrap:wrap}
+.center{text-align:center}.center .row{justify-content:center}
+.big{font:400 clamp(22px,4vw,34px)/1.4 "Press Start 2P",monospace;margin:6px 0 14px;text-shadow:3px 3px 0 #000}
+.form{display:grid;gap:8px;justify-items:center;margin:8px 0 4px}
+.form label,.lbl{font-weight:700;color:var(--cyan);margin-top:6px}
+.secs{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.sec{width:auto;min-width:76px;justify-content:center;font-size:28px}
+.sec.on{background:var(--lime);border-color:var(--lime)}
+.bubble{background:#fff;color:#000;border:4px solid #000;box-shadow:5px 5px 0 var(--lime);padding:10px 14px;margin:0 auto 16px;max-width:640px;text-align:left;font-size:26px;position:relative}
+.bubble b{color:#0a7a00}.bubble .quote{color:#c0006a;font-weight:700}
+.bubble.mad{box-shadow:5px 5px 0 var(--red);animation:shake .4s steps(4)}
+.bubble.mad b{color:#c00000}
+a.go{text-decoration:none;display:inline-flex}
+input{font:700 28px/1.2 "Pixelify Sans",monospace;background:#000;color:var(--lime);border:5px inset var(--win);padding:8px 12px;width:min(100%,420px);text-align:center}
+#dc{display:block;width:100%;aspect-ratio:140/56;image-rendering:pixelated;background:#000;border:4px inset var(--win)}
+.flash{animation:flash .18s steps(1)}
+@keyframes flash{0%{filter:invert(1) hue-rotate(180deg)}}
+[hidden]{display:none!important}
+.blink{animation:blink 1s steps(2) infinite}@keyframes blink{50%{opacity:0}}
+.sent{font-size:22px;color:var(--soft)}
+.note{font-size:20px;color:#fff;margin-top:18px;text-align:center;text-shadow:1px 1px 0 #000}
+@media (max-width:600px){body{font-size:22px}.story{font-size:23px}.prompt{font-size:24px}button,.go{font-size:22px}}
+@media (prefers-reduced-motion:reduce){.jump,.shake,.blink,.flash{animation:none}}
+</style>
+</head>
+<body>
+<main class="band"><div class="wrap">
+  <h1>THE ROAD WEST</h1>
+  <p class="sub">~ The Weighing of the Heart ~</p>
+  <div class="win"><div class="bar"><span>SCALE.EXE</span><span>HEART vs FEATHER</span></div><canvas id="sc" width="160" height="72" aria-label="Pixel balance scale: your heart on the left, the feather of truth on the right"></canvas></div>
+  <div class="hud"><span class="chip">SCORE <b id="nR">0</b>/<b id="nT">16</b></span><span class="chip">STRIKES <span class="strikes"><i id="s1"></i><i id="s2"></i></span></span><span class="chip" id="where">TRIAL 1/4</span></div>
+  <section class="win" aria-live="polite"><div class="bar"><span id="bt">AFTERLIFE.EXE</span><span>2 STRIKES = LUNCH</span></div><div class="body" id="box"></div></section>
+  <p class="note">Built from the corrected reading "Egyptian Mythology, Historical, and Religious Background." · Version 6 (form connected)</p>
+</div></main>
+
+<script>
+{
+/* ===== TEACHER SETUP: paste your Google Form's pre-filled link between the quotes.
+   Pre-fill the five short-answer questions with exactly: LAST, FIRST, SECTION, 999, RESULT ===== */
+const FORM_LINK="https://docs.google.com/forms/d/e/SAMPLE-CLASS-FORM/viewform?usp=pp_url&entry.1000001=LAST&entry.1000002=FIRST&entry.1000003=SECTION&entry.1000004=999&entry.1000005=RESULT";
+
+const PAL={k:"#000000",j:"#30305a",w:"#f4f0e4",s:"#d07a44",d:"#8a5228",g:"#ffd020",G:"#c08010",b:"#3a7cff",B:"#1c3cb0",r:"#ff3a2a",R:"#9a1a10",n:"#3cd060",c:"#5cb02c",l:"#e8b048",h:"#9a7a70",o:"#ff7a20",t:"#20d8f0",e:"#f0c860"};
+const body=(a,t,q,l)=>["....gggggggg....","...11gGggGg11...","...11.2222.11...","...11.2222.11...","...11.2222.11...","....1.gggg.1....","......3333......",".....333333.....",".....333333.....","......4..4......","......4..4......",".....kk..kk....."].map(r=>r.replace(/1/g,a).replace(/2/g,t).replace(/3/g,q).replace(/4/g,l));
+const HEAD={
+ you:["................","................","......kkkk......",".....kkkkkk.....",".....kssssk.....",".....kskssk.....","......ssss......",".......ss......."],
+ anubis:[".....jj.........",".....jjj........","....jjjjjj......","....jjwjjjjjj...","....jjjjjjjjjj..",".....jjjjjk.....",".....bjjjjb.....",".....bbjjbb....."],
+ thoth:["................",".....kkk........","....kkkkk.......","....kkwkkkk.....","....kkkkk.kk....",".....kkk....kk..",".....bbbb.....k.",".....bbbb......."],
+ osiris:[".......ww.......","......wwww......","......wwww......",".....gwwwwg.....","......nnnn......","......nknn......","......nnnn......",".......GG......."],
+ isis:["................","......bbbb......","......b..b......","......bbbb......",".....kkkkkk.....",".....kssssk.....",".....kskssk.....",".....kssssk....."],
+ horus:["......w.........","......ww..r.....",".....rrrrrr.....",".....ddddd......","....ddwkddd.....","....dddddgg.....",".....ddddg......",".....bbbb......."],
+ set:[".....oo..oo.....",".....oo..oo.....","......o..o......",".....oooooo.....",".....ookoooooo..","......oooo..oo..","......oooo......","......bbbb......"],
+ re:[".....rrrrr......","....rrgrrrr.....",".....rrrrr......",".....ddddd......","....ddwkddd.....","....dddddgg.....",".....ddddg......",".....bbbb......."],
+ ammit:["................","................","...cccc.........","..cckcccccccc...","..ccccccccccccc.","..ccwcwcwcwcwc..","...cccccc.......","...lllll........"]
+};
+const AMMIT_OPEN=["................","...cccc.cc......","..cckccccccccc..","..ccc.w.w.w.w...","..cc............","..ccw.w.w.w.w...","...ccccccccccc..","...lllll........"];
+const BOD={you:body("s","w","w","s"),anubis:body("s","s","w","s"),thoth:body("s","s","w","s"),osiris:body("n","w","w","w"),isis:body("s","r","r","s"),horus:body("s","s","w","s"),set:body("s","s","w","s"),re:body("s","s","w","s"),ammit:body("l","l","h","h")};
+const NAME={you:"YOU",anubis:"ANUBIS",thoth:"THOTH",osiris:"OSIRIS",isis:"ISIS",horus:"HORUS",set:"SET",re:"RE",ammit:"AMMIT"};
+const rows=(n,f)=>(f&&n==="ammit"?AMMIT_OPEN:HEAD[n]).concat(BOD[n]);
+const WAVE=["................","..bb......bb....",".b..b....b..b...","b....bbbb....bb.","tttttttttttttttt","BBBBBBBBBBBBBBBB","tttttttttttttttt","BBBBBBBBBBBBBBBB","tttttttttttttttt","tttttttttttttttt"];
+const SCORP=["..........RR....","...........R....","..........R.....",".....RRRRR......","R...RRRRRRR...R.",".RRRRRRRRRRRRR..","..R.R.R.R.R.....","................","eeeeeeeeeeeeeeee","eeeeeeeeeeeeeeee"];
+const ICON={nile:[WAVE,WAVE.map((r,i)=>i>0&&i<4?r.slice(2)+r.slice(0,2):r)],desert:[SCORP,SCORP.map((r,i)=>i<3?r.slice(1)+r[0]:r)]};
+const JAR=["...rr...","..rrrr..","...rr...",".rrrrrr.","rrrrrrrr","rrrrrrrr",".rrrrrr.","..rrrr.."];
+const FEATHER=["..b..",".bbb.",".bbb.","bbbb.","bbbb.","bbbb.",".bbb.",".bb..","..b..","..w.."];
+
+/* ----- 16-bit upscaler: doubles each pixel, adds highlights, shadows, dithering and a black outline ----- */
+const hex2=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const mix=(h,f)=>{const c=hex2(h).map(v=>Math.max(0,Math.min(255,Math.round(f>0?v+(255-v)*f:v*(1+f)))));return`rgb(${c})`};
+const cache=new Map();
+function big(r,mode){
+  const key=r.join("")+mode;if(cache.has(key))return cache.get(key);
+  const H=r.length,W=r[0].length,cv=document.createElement("canvas");cv.width=W*2+2;cv.height=H*2+2;
+  const x=cv.getContext("2d"),at=(yy,xx)=>(yy<0||xx<0||yy>=H||xx>=W)?".":r[yy][xx];
+  const fill=[...Array(H*2+2)].map(()=>Array(W*2+2).fill(null));
+  for(let y=0;y<H;y++)for(let X=0;X<W;X++){const ch=r[y][X];if(ch==="."||!PAL[ch])continue;
+    const base=mode==="shadow"?"#4a2a8a":PAL[ch];
+    for(let dy=0;dy<2;dy++)for(let dx=0;dx<2;dx++){
+      let f=0;
+      if(dy===0&&at(y-1,X)!==ch)f=.35;
+      if(dx===0&&dy===0&&at(y,X-1)!==ch)f=Math.max(f,.2);
+      if(dy===1&&at(y+1,X)!==ch)f=-.35;
+      if(dx===1&&at(y,X+1)!==ch&&(dy+X)%2===0)f=Math.min(f,-.25);
+      fill[y*2+dy+1][X*2+dx+1]=mode==="shadow"?mix(base,f*.6):(f?mix(base,f):base);
+    }}
+  for(let y=0;y<fill.length;y++)for(let X=0;X<fill[0].length;X++){
+    if(fill[y][X]){x.fillStyle=fill[y][X];x.fillRect(X,y,1,1);continue}
+    const n=[[1,0],[-1,0],[0,1],[0,-1]].some(([a,b])=>fill[y+a]?.[X+b]&&!String(fill[y+a][X+b]).startsWith("#0"));
+    if(n){x.fillStyle=mode==="shadow"?"#ff2fd0":"#000";x.fillRect(X,y,1,1)}
+  }
+  cache.set(key,cv);return cv;
+}
+
+const live=new Set();let tick=0;
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function actor(n,opt={}){
+  const c=document.createElement("canvas");c.width=34;c.height=44;
+  c._n=n;c._shadow=!!opt.shadow;live.add(c);redraw(c);
+  const d=document.createElement("div");d.className="actor";d.append(c);
+  const s=document.createElement("span");s.textContent=opt.shadow?"???":NAME[n];d.append(s);d._c=c;d._s=s;return d;
+}
+function redraw(c){
+  const x=c.getContext("2d");x.clearRect(0,0,c.width,c.height);
+  if(c._icon){x.drawImage(big(ICON[c._icon][tick%2],"n"),-1,-1);return}
+  const bob=(c._n!=="ammit"&&tick%2)?0:2;
+  x.drawImage(big(rows(c._n,tick%2),c._shadow?"shadow":"n"),0,bob);
+}
+if(!still)setInterval(()=>{tick++;live.forEach(c=>c.isConnected?redraw(c):live.delete(c))},380);
+
+/* ---------- scale ---------- */
+const sc=document.getElementById("sc"),sx=sc.getContext("2d");
+let cur=10,goal=10,heartGone=false,R=0,W=0;
+const tilt=()=>Math.max(-16,Math.min(18,10-R*1.6+W*7));
+function paint(ctx,rr,x0,y0){rr.forEach((r,y)=>{[...r].forEach((ch,x)=>{if(ch==="."||!PAL[ch])return;ctx.fillStyle=PAL[ch];ctx.fillRect(x0+x,y0+y,1,1)})})}
+function line(x0,y0,x1,y1,col){x0=Math.round(x0);y0=Math.round(y0);x1=Math.round(x1);y1=Math.round(y1);const dx=Math.abs(x1-x0),dy=-Math.abs(y1-y0),stx=x0<x1?1:-1,sty=y0<y1?1:-1;let e=dx+dy;sx.fillStyle=col;for(;;){sx.fillRect(x0,y0,1,1);if(x0===x1&&y0===y1)break;const e2=2*e;if(e2>=dy){e+=dy;x0+=stx}if(e2<=dx){e+=dx;y0+=sty}}}
+const SKY=["#1a0640","#2e0a60","#4a0c80","#7a0c96","#b0109c","#e0208c","#ff4a6a","#ff7a3a","#ffa020"];
+function drawScale(a){
+  SKY.forEach((c,k)=>{sx.fillStyle=c;sx.fillRect(0,k*8,160,8)});
+  for(let k=0;k<SKY.length-1;k++)for(let X=k%2;X<160;X+=2){sx.fillStyle=SKY[k+1];sx.fillRect(X,k*8+7,1,1)}
+  sx.fillStyle="#fff200";sx.fillRect(126,10,14,14);sx.fillStyle="#ff2fd0";for(let y=13;y<24;y+=3)sx.fillRect(126,y,14,1);
+  sx.fillStyle="#2a0a4a";sx.beginPath();sx.moveTo(0,72);sx.lineTo(20,52);sx.lineTo(40,72);sx.moveTo(108,72);sx.lineTo(136,46);sx.lineTo(164,72);sx.fill();
+  sx.fillStyle=PAL.G;sx.fillRect(58,66,44,6);sx.fillStyle=PAL.g;sx.fillRect(60,64,40,3);
+  sx.fillStyle=PAL.g;sx.fillRect(78,14,4,51);sx.fillStyle="#fff7a0";sx.fillRect(78,14,1,51);sx.fillStyle=PAL.G;sx.fillRect(81,14,1,51);
+  const L=52,r=a*Math.PI/180,cx=80,cy=14;
+  const lx=cx-L*Math.cos(r),ly=cy+L*Math.sin(r),rx=cx+L*Math.cos(r),ry=cy-L*Math.sin(r);
+  line(lx,ly-1,rx,ry-1,"#9ad0ff");line(lx,ly,rx,ry,PAL.b);line(lx,ly+1,rx,ry+1,PAL.B);
+  sx.fillStyle=PAL.b;sx.fillRect(77,11,6,5);sx.fillStyle="#fff";sx.fillRect(78,12,1,1);
+  [[lx,ly,"jar"],[rx,ry,"feather"]].forEach(([x,y,w])=>{
+    const py=y+22;line(x,y,x-9,py,"#fff");line(x,y,x+9,py,"#fff");
+    const X=Math.round(x),P=Math.round(py);
+    sx.fillStyle="#fff7a0";sx.fillRect(X-10,P,21,1);sx.fillStyle=PAL.g;sx.fillRect(X-10,P+1,21,1);sx.fillStyle=PAL.G;sx.fillRect(X-8,P+2,17,1);
+    if(w==="jar"){if(!heartGone)paint(sx,JAR,X-4,P-8)}else paint(sx,FEATHER,X-2,P-10);
+  });
+}
+function moveScale(){
+  goal=tilt();
+  if(still){cur=goal;drawScale(cur);return}
+  const step=()=>{cur+=(goal-cur)*.12;drawScale(cur);if(Math.abs(goal-cur)>.05)requestAnimationFrame(step);else{cur=goal;drawScale(cur)}};
+  requestAnimationFrame(step);
+}
+
+/* ---------- story ---------- */
+const GODS=["osiris","isis","horus","set","re","thoth"];
+const J=["anubis","thoth","ammit","horus","osiris","set"];
+const BASE=[
+ {t:1,name:"TRIAL 1: SHADOWS ON THE ROAD",story:"You wake in darkness. Your tomb is open, and a road leads west. A shadow blocks your path and booms:",quote:"Like the Nile, I died and rose again. I am the god of grain, and I nourish all life.",p:"WHO STANDS BEFORE YOU?",a:"osiris",o:GODS,why:"Osiris lives, dies and is reborn, just like the river that floods, dries up and floods again."},
+ {t:1,name:"TRIAL 1: SHADOWS ON THE ROAD",story:"The road bends through papyrus swamps. A second shadow kneels by the water:",quote:"I searched the whole land for my husband's body, and I raised my son here in these swamps.",p:"WHO STANDS BEFORE YOU?",a:"isis",o:GODS,why:"Isis, the Great Goddess, never gave up searching for Osiris. Egyptians loved her for it."},
+ {t:1,name:"TRIAL 1: SHADOWS ON THE ROAD",story:"A shadow with a crown lands in front of you:",quote:"I avenged my father. I defeated my uncle. Now I rule on earth.",p:"WHO STANDS BEFORE YOU?",a:"horus",o:GODS,why:"Horus is the avenger of Osiris. Every living pharaoh was believed to be Horus on earth."},
+ {t:1,name:"TRIAL 1: SHADOWS ON THE ROAD",story:"The sky goes dark. Sand stings your face. A shadow laughs from the dunes:",quote:"The desert is mine. Storms, darkness and destruction are mine.",p:"WHO STANDS BEFORE YOU?",a:"set",o:GODS,why:"Set, Osiris's brother and enemy, stands for the evil in the universe. The gods never destroyed him."},
+ {t:2,name:"TRIAL 2: RIVER OR WASTELAND",story:"You picture:",quote:"Lush, fertile farmland",p:"DOES IT BELONG TO THE NILE OR THE DESERT?",a:"nile",why:"The river's water turned the land green."},
+ {t:2,name:"TRIAL 2: RIVER OR WASTELAND",story:"Something whispers from the dark beyond the hall:",quote:"Evil spirits",p:"DOES IT BELONG TO THE NILE OR THE DESERT?",a:"desert",why:"Egyptians believed the desert sheltered evil spirits."},
+ {t:2,name:"TRIAL 2: RIVER OR WASTELAND",story:"You remember drums, dancing and full bellies:",quote:"Relief and celebration",p:"DOES IT BELONG TO THE NILE OR THE DESERT?",a:"nile",why:"Egyptians celebrated when the yearly flood arrived."},
+ {t:2,name:"TRIAL 2: RIVER OR WASTELAND",story:"You remember the year the river ran low:",quote:"The fear of famine",p:"DOES IT BELONG TO THE NILE OR THE DESERT?",a:"desert",why:"The desert reminded Egyptians that their existence was fragile. No flood meant starvation."},
+ {t:3,name:"TRIAL 3: DECLARE YOUR DEEDS",story:"",quote:"\"While my neighbor was away, I stole grain from his storehouse.\"",p:"WILL THIS MAKE YOUR HEART LIGHTER OR HEAVIER?",a:"Heavier",o:["Lighter","Heavier"],why:"Stealing is the opposite of a good life on earth."},
+ {t:3,name:"TRIAL 3: DECLARE YOUR DEEDS",story:"",quote:"\"During the famine, I shared my grain with a hungry family.\"",p:"WILL THIS MAKE YOUR HEART LIGHTER OR HEAVIER?",a:"Lighter",o:["Lighter","Heavier"],why:"A good life on earth is the key to new life. Feeding the hungry counts."},
+ {t:3,name:"TRIAL 3: DECLARE YOUR DEEDS",story:"",quote:"\"I blocked the canal so my neighbor's field stayed dry.\"",p:"WILL THIS MAKE YOUR HEART LIGHTER OR HEAVIER?",a:"Heavier",o:["Lighter","Heavier"],why:"Water was life in Egypt. Keeping it from a neighbor is a serious wrong."},
+ {t:3,name:"TRIAL 3: DECLARE YOUR DEEDS",story:"",quote:"\"I told the scribe the truth about my harvest, even though it raised my taxes.\"",p:"WILL THIS MAKE YOUR HEART LIGHTER OR HEAVIER?",a:"Lighter",o:["Lighter","Heavier"],why:"The feather on the scale stands for truth."},
+ {t:4,name:"TRIAL 4: THE HALL OF JUDGMENT",story:"Torches flicker. A tall figure takes your hand, leads you to the great scale and lifts out your heart.",p:"WHO IS IT?",a:"anubis",o:J,why:"Anubis, the jackal-headed god who watched over mummies, does the weighing."},
+ {t:4,name:"TRIAL 4: THE HALL OF JUDGMENT",story:"Beside the scale, a god dips his reed pen in ink, ready to write.",p:"WHO WRITES DOWN THE RESULT?",a:"thoth",o:J,why:"Thoth, the god of writing and wisdom, records the verdict."},
+ {t:4,name:"TRIAL 4: THE HALL OF JUDGMENT",story:"In the corner, something with a crocodile's jaws licks its lips and stares at your heart.",p:"WHO EATS A HEART HEAVIER THAN THE FEATHER?",a:"ammit",o:J,why:"Ammit, the Devourer of the Dead, is part crocodile, part lion and part hippo."},
+ {t:4,name:"TRIAL 4: THE HALL OF JUDGMENT",story:"The scale wobbles... and balances! You are led to a throne at the end of the hall. The figure on it raises a hand.",p:"WHO JUDGES THE DEAD AND GRANTS NEW LIFE?",a:"osiris",o:J,why:"Osiris died and returned, so he can give others new life."}
+];
+
+
+const T3S=["The doors open. Before Osiris and a jury of gods, you must declare what you did in life. You hear yourself say:","The jury leans in. You go on:","Your voice shakes a little:","Your last declaration:"];
+function mixed(list){ /* random order, never more than 2 same answers in a row */
+  for(let tries=0;tries<500;tries++){const a=shuffle(list);let ok=true;for(let k=2;k<a.length;k++)if(a[k].a===a[k-1].a&&a[k].a===a[k-2].a){ok=false;break}if(ok)return a}
+  return shuffle(list);
+}
+function build(){
+  const t2=mixed(BASE.filter(q=>q.t===2)).map((q,k)=>k===0?{...q,story:"Before the doors open, you must remember the world you left. "+q.story}:q);
+  const t3=mixed(BASE.filter(q=>q.t===3)).map((q,k)=>({...q,story:T3S[k]}));
+  Q=[...BASE.filter(q=>q.t===1),...t2,...t3,...BASE.filter(q=>q.t===4)];
+}
+
+const $=id=>document.getElementById(id);
+let answered=false;
+let i=0,Q=[],who={last:"",first:"",sec:""};
+const SECTIONS=["A","B","C","D","E"];
+const shuffle=a=>{a=a.slice();for(let k=a.length-1;k>0;k--){const m=Math.floor(Math.random()*(k+1));[a[k],a[m]]=[a[m],a[k]]}return a};
+/* Right answer's spot is scrambled: 6-choice questions cycle through every spot and never repeat back to back;
+   2-choice questions are random but never the same spot 3 times in a row */
+const bags={},hist={};
+function arrange(opts,ans){
+  const n=opts.length,rest=shuffle(opts.filter(o=>o!==ans)),h=hist[n]=hist[n]||[];
+  let pos;
+  if(n===2){pos=Math.random()<.5?0:1;if(h.length>=2&&h[h.length-1]===h[h.length-2]&&h[h.length-1]===pos)pos=1-pos}
+  else{let bag=bags[n];if(!bag||!bag.length)bag=bags[n]=shuffle([...Array(n).keys()]);
+    let k=bag.findIndex(x=>x!==h[h.length-1]);if(k<0)k=0;pos=bag.splice(k,1)[0]}
+  h.push(pos);rest.splice(pos,0,ans);return rest;
+}
+const label=o=>NAME[o]||(o==="nile"?"THE NILE":o==="desert"?"THE DESERT":o.toUpperCase());
+const esc=t=>t.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function hud(){
+  $("nR").textContent=R;$("nT").textContent=Q.length;
+  $("s1").className=W>=1?"x":"";$("s1").textContent=W>=1?"X":"";
+  $("s2").className=W>=2?"x":"";$("s2").textContent=W>=2?"X":"";
+  $("where").textContent=i<Q.length?`TRIAL ${Q[i].t}/4`:"THE END";
+}
+function reset(){for(const k in bags)delete bags[k];for(const k in hist)delete hist[k];build();i=0;R=0;W=0;heartGone=false;hud();moveScale();show()}
+
+function formURL(result){
+  if(!FORM_LINK)return "";
+  try{
+    const u=new URL(FORM_LINK);const out=new URL(u.origin+u.pathname);out.searchParams.set("usp","pp_url");
+    const map={LAST:who.last,FIRST:who.first,SECTION:who.sec,"999":String(R),RESULT:result};
+    u.searchParams.forEach((v,k)=>{if(k.startsWith("entry."))out.searchParams.set(k,map[v]??v)});
+    return out.toString();
+  }catch(e){return ""}
+}
+/* end screens: students must submit before they can play again */
+function submitBlock(result,again){
+  const url=formURL(result);
+  return url
+   ?`<p class="story">Ammit says: <span class="quote">Submit your score, or I eat you again.</span></p><div class="row"><a class="go" id="sub" href="${esc(url)}" target="_blank" rel="noopener">SUBMIT YOUR SCORE &#9658;</a><button class="go" id="again" disabled>${again}</button></div><p class="sent">The form opens in a new tab. Click Submit there, then come back.</p>`
+   :`<p class="sent">Tell your teacher your score: ${R} right.</p><div class="row"><button class="go" id="again">${again}</button></div>`;
+}
+function wireEnd(){
+  const sub=$("sub");if(sub)sub.addEventListener("click",()=>{$("again").disabled=false});
+  $("again").addEventListener("click",reset);
+}
+
+function title(msg){
+  $("bt").textContent="AFTERLIFE.EXE";
+  const b=$("box");b.className="body center";b.innerHTML="";
+  const st=document.createElement("div");st.className="stage";["anubis","you"].forEach(n=>st.append(actor(n)));
+  const am=actor("ammit");st.append(am);b.append(st);
+  if(msg)am.classList.add("shake");
+  b.insertAdjacentHTML("beforeend",`<p class="bubble ${msg?"mad":""}"><b>AMMIT:</b> ${msg||"Tell me who you are. LAST name first, then FIRST name. Then pick your section. Get it wrong and I eat you."}</p>
+   <p class="story">YOU have died. Answer right to make your heart lighter. <span class="quote">Two wrong answers, and Ammit eats you.</span></p>
+   <div class="form">
+    <label for="last">LAST NAME</label><input id="last" maxlength="30" autocomplete="family-name" value="${esc(who.last)}">
+    <label for="first">FIRST NAME</label><input id="first" maxlength="30" autocomplete="given-name" value="${esc(who.first)}">
+    <span class="lbl">SECTION</span><div class="secs" role="radiogroup" aria-label="Section">${SECTIONS.map(x=>`<button type="button" role="radio" aria-checked="${who.sec===x}" class="sec${who.sec===x?" on":""}" data-s="${x}">${x}</button>`).join("")}</div>
+   </div>
+   <div class="row"><button class="go" id="start">PRESS START <span class="blink">_</span></button></div>`);
+  b.querySelectorAll(".sec").forEach(btn=>btn.addEventListener("click",()=>{
+    who.sec=btn.dataset.s;b.querySelectorAll(".sec").forEach(o=>{const on=o===btn;o.classList.toggle("on",on);o.setAttribute("aria-checked",on)})}));
+  const ok=v=>/^[A-Za-z\u00C0-\u024F][A-Za-z\u00C0-\u024F' .-]*$/.test(v);
+  $("start").addEventListener("click",()=>{
+    who.last=$("last").value.trim();who.first=$("first").value.trim();
+    if(!who.last||!who.first)return title("WRONG! I need BOTH names. Last name first. I'm getting hungry...");
+    if(!ok(who.last)||!ok(who.first))return title("Names are letters, not numbers or symbols. Try again before I take a bite.");
+    if(who.last.toLowerCase()===who.first.toLowerCase())return title("Your first and last name are the SAME? Nice try. Fix it.");
+    if(!who.sec)return title("Pick your SECTION number. 04, 06, 11, 13 or 15. Chop chop. Or should I say CHOMP CHOMP.");
+    confirmWho();
+  });
+}
+function confirmWho(){
+  const b=$("box");b.className="body center";b.innerHTML="";
+  const st=document.createElement("div");st.className="stage";st.append(actor("you"));st.append(actor("ammit"));b.append(st);
+  b.insertAdjacentHTML("beforeend",`<p class="bubble"><b>AMMIT:</b> Let me get this straight. Your LAST name is <span class="quote">${esc(who.last.toUpperCase())}</span>. Your FIRST name is <span class="quote">${esc(who.first.toUpperCase())}</span>. You are in section <span class="quote">${who.sec}</span>. If that's backwards, I eat you. Is it right?</p>
+   <div class="row"><button class="go" id="fix">NO, FIX IT</button><button class="go" id="yes">YES, THAT'S ME</button></div>`);
+  $("fix").addEventListener("click",()=>title());
+  $("yes").addEventListener("click",reset);
+  $("yes").focus();
+}
+
+function show(){
+  if(i>=Q.length)return win();
+  hud();
+  answered=false;
+  const q=Q[i],b=$("box");b.className="body";b.innerHTML="";
+  $("bt").textContent=q.name;
+  b.insertAdjacentHTML("beforeend",`<p class="tag">PAGE ${12+i*4}</p>`);
+  const st=document.createElement("div");st.className="stage";
+  const you=actor("you");st.append(you);
+  let other=null;
+  if(q.t===1){other=actor(q.a,{shadow:true});st.append(other)}
+  else if(q.t===3){st.append(actor("osiris"))}
+  else if(q.t===4){other=actor(q.a,{shadow:true});st.append(other)}
+  b.append(st);
+  b.insertAdjacentHTML("beforeend",`<p class="story">${q.story}${q.quote?` <span class="quote">${q.t===1?"“"+q.quote+"”":q.quote}</span>`:""}</p><p class="prompt">${q.p}</p><div class="opts" id="opts"></div><div class="fb" id="fb"></div><div class="row"><button class="go" id="next" hidden>TURN THE PAGE &#9658;</button></div>`);
+  arrange(q.t===2?["nile","desert"]:q.o,q.a).forEach(o=>{
+    const btn=document.createElement("button");btn.dataset.o=o;btn.append(label(o));
+    if(q.t===2){const c=document.createElement("canvas");c.width=32;c.height=20;c.className="ico";c._icon=o;live.add(c);redraw(c);btn.prepend(c)}
+    btn.addEventListener("click",()=>answer(btn,q,you,other,st));
+    $("opts").append(btn);
+  });
+  $("next").addEventListener("click",()=>{if(!answered)return;if(W>=2)return death();i++;show()});
+}
+
+function answer(btn,q,you,other,st){
+  if(answered)return;answered=true;
+  const ok=btn.dataset.o===q.a;ok?R++:W++;
+  document.querySelectorAll("#opts button").forEach(x=>{x.disabled=true;if(x.dataset.o===q.a)x.classList.add("right")});
+  if(!ok)btn.classList.add("wrong");
+  if(other){other._c._shadow=false;redraw(other._c);other._s.textContent=NAME[q.a]}
+  if(ok){you._c.classList.remove("jump");void you._c.offsetWidth;you._c.classList.add("jump")}
+  else{const am=actor("ammit");am.classList.add("shake");st.append(am)}
+  const fb=$("fb");fb.className="fb show "+(ok?"ok":"no");
+  const head=ok?"YOUR HEART GROWS LIGHTER!":W===1?`STRIKE ONE! The answer is ${label(q.a)}. Ammit is watching. One more and you're lunch.`:`STRIKE TWO! The answer is ${label(q.a)}.`;
+  fb.innerHTML=`<strong>${head}</strong>${q.why}`;
+  hud();moveScale();
+  const n=$("next");n.hidden=false;n.innerHTML=W>=2?"UH OH... &#9658;":"TURN THE PAGE &#9658;";n.focus();
+}
+
+/* ---------- the horrible part ---------- */
+function death(){
+  $("bt").textContent="FATAL ERROR";$("where").textContent="EATEN";
+  const b=$("box");b.className="body center";b.innerHTML=`<canvas id="dc" width="140" height="56" aria-label="Ammit eats you"></canvas><div id="after"></div>`;
+  const cv=$("dc"),x=cv.getContext("2d"),FLOOR=50,PX=88;
+  const parts=[];let ax=-36,bites=0,step=0,feetY=0,burp=-1,sandal=null,flashOn=0;
+  const youImg=big(rows("you",0),"n");
+  function spray(n,from){for(let k=0;k<n;k++){const c=["#ff0000","#c00000","#ff2a6a","#ff0000","#f4f0e4","#ffd020","#ff0000"][k%7];
+    parts.push({x:from,y:10+Math.random()*28,vx:.6+Math.random()*2.6,vy:-2.4+Math.random()*2.6,c})}}
+  function frame(){
+    x.fillStyle="#120a50";x.fillRect(0,0,140,56);
+    for(let X=0;X<140;X+=4){x.fillStyle=(X/4)%2?"#00a0b0":"#7a1aa0";x.fillRect(X,FLOOR,4,6)}
+    if(bites<3){const cut=bites*12;x.drawImage(youImg,cut,0,34-cut,42,PX+cut,FLOOR-40,34-cut,42)}
+    else{x.drawImage(youImg,0,36,34,6,PX+(feetY>6?3:0),FLOOR-4+Math.min(feetY,3),34,6)}
+    parts.forEach(p=>{x.fillStyle=p.c;x.fillRect(Math.round(p.x),Math.round(p.y),1,1)});
+    const open=step%4<2&&ax>40&&bites<3;
+    const am=big(rows("ammit",open?1:0),"n");
+    if(burp>=0){x.save();x.translate(ax+17,FLOOR-20);const sw=1+Math.min(.25,burp*.03);x.scale(sw,1);x.drawImage(am,-17,-20);x.restore();
+      x.fillStyle="#e8b048";x.beginPath();x.ellipse(ax+18,FLOOR-14,8+Math.min(4,burp*.5),6,0,0,7);x.fill()}
+    else x.drawImage(am,ax,FLOOR-40);
+    if(sandal){x.fillStyle="#8a5228";x.fillRect(Math.round(sandal.x),Math.round(sandal.y),5,2)}
+    if(burp>3){x.fillStyle="#fff200";x.font="10px 'Press Start 2P',monospace";x.fillText("BURP!",ax+2,Math.max(8,FLOOR-48-burp))}
+    if(flashOn){x.fillStyle="rgba(255,0,0,.55)";x.fillRect(0,0,140,56);flashOn--}
+  }
+  function physics(){parts.forEach(p=>{if(p.y<FLOOR-1){p.vy+=.22;p.x+=p.vx;p.y+=p.vy;if(p.y>=FLOOR-1){p.y=FLOOR-1;p.vx=0}}});
+    if(sandal&&sandal.y<FLOOR-2){sandal.vy+=.25;sandal.x+=sandal.vx;sandal.y+=sandal.vy;if(sandal.y>=FLOOR-2)sandal.y=FLOOR-2}}
+  function finish(){
+    heartGone=true;drawScale(cur);
+    $("after").innerHTML=`<p class="big" style="color:var(--red)">GAME OVER</p><p class="story">Ammit, the Devourer of the Dead, ate your heart. And the rest of you. You got <span class="quote">${R}</span> right before the end.</p>${submitBlock(`Eaten on question ${i+1}`,"INSERT COIN TO TRY AGAIN")}`;
+    wireEnd();
+  }
+  if(still){bites=3;feetY=8;burp=10;spray(60,PX);parts.forEach(p=>{p.y=FLOOR-1;p.x=Math.min(139,p.x+p.vx*20)});frame();return finish()}
+  const timer=setInterval(()=>{
+    step++;
+    if(ax<52&&bites===0)ax+=4;
+    else if(bites<3){if(step%4===2){bites++;spray(bites===3?50:28,PX+bites*12-12);flashOn=1;b.classList.remove("flash");void b.offsetWidth;b.classList.add("flash")}}
+    else if(feetY<10)feetY++;
+    else if(burp<0){burp=0}
+    else if(burp<18){burp++;if(burp===6)sandal={x:ax+30,y:FLOOR-30,vx:1.6,vy:-3}}
+    else{clearInterval(timer);finish()}
+    physics();frame();
+  },90);
+  frame();
+}
+
+function win(){
+  hud();$("bt").textContent="YOU WIN!";
+  const b=$("box");b.className="body center";b.innerHTML="";
+  const st=document.createElement("div");st.className="stage";["horus","you","osiris"].forEach(n=>st.append(actor(n)));b.append(st);
+  b.insertAdjacentHTML("beforeend",`<p class="big" style="color:var(--lime)">THE FIELD OF REEDS</p><p class="story">Your heart balances with the feather of truth. Thoth writes down the verdict, and you begin a new life that lasts forever.</p><p class="prompt">SCORE: ${R} / ${Q.length}</p>${submitBlock("Reached the Field of Reeds","PLAY AGAIN")}`);
+  wireEnd();
+}
+
+build();drawScale(cur);hud();title();
+/* ---- auto-save: resume after getting kicked out ---- */
+const ASK="gamesave_v1_afterlife";
+const asv=()=>{try{if(who.last&&!heartGone&&i<Q.length)localStorage.setItem(ASK,JSON.stringify({who,Q,i,R,W}));else localStorage.removeItem(ASK)}catch(e){}};
+{const o=show;show=function(){asv();return o()}}
+{const o=win;win=function(){try{localStorage.removeItem(ASK)}catch(e){}return o()}}
+setInterval(()=>{if(heartGone){try{localStorage.removeItem(ASK)}catch(e){}}},1000);
+{let sv=null;try{sv=JSON.parse(localStorage.getItem(ASK)||"null")}catch(e){}
+ if(sv&&sv.Q&&sv.i<sv.Q.length){const d=document.createElement("div");d.style.cssText="position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.75)";
+  d.innerHTML=`<div style="background:#111;border:3px solid #7dff7d;color:#e8ffe8;font:18px monospace;padding:24px;max-width:480px;text-align:center"><p style="font-size:24px;margin:0 0 10px">WELCOME BACK, ${esc(sv.who.first)}!</p><p>Your trial was saved: trial ${sv.Q[sv.i].t} of 4, ${sv.R} right so far.</p><p><button id="asgo" style="font:bold 18px monospace;padding:10px 18px;margin:6px">KEEP GOING &#9658;</button><button id="asno" style="font:16px monospace;padding:10px 14px;margin:6px">START OVER</button></p></div>`;
+  document.body.appendChild(d);d.querySelector("#asgo").onclick=()=>{d.remove();Object.assign(who,sv.who);Q=sv.Q;i=sv.i;R=sv.R;W=sv.W;hud();moveScale();show()};
+  d.querySelector("#asno").onclick=()=>{try{localStorage.removeItem(ASK)}catch(e){}d.remove()}}}
+}
+</script>
+<script>
+/* ===== AUTO-SEND: posts results straight to the Google Form, adds a check code ===== */
+(function(){
+  let FL;try{FL=FORM_LINK}catch(e){const m=[...document.scripts].map(x=>x.textContent).join("\n").match(/FORM_LINK\s*=\s*"([^"]+)"/);FL=m&&m[1]}if(!FL)return;
+  let base;try{base=new URL(FL)}catch(e){return}
+  const map={};base.searchParams.forEach((v,k)=>{if(k.startsWith("entry."))map[v]=k});
+  const VIEW=base.origin+base.pathname,POST=VIEW.replace(/\/viewform$/,"/formResponse");
+  const hash=s=>{let a=7;for(const ch of s)a=(a*31+ch.codePointAt(0))%99991;return a};
+  function prep(href){const u=new URL(href,location.href);const g=k=>(u.searchParams.get(map[k])||"").trim();
+    if(map.RESULT){const r=u.searchParams.get(map.RESULT)||"";if(!/· check \d+$/.test(r))u.searchParams.set(map.RESULT,r+" · check "+hash([g("LAST"),g("FIRST"),g("999"),"osiris"].join("|")))}return u}
+  async function send(u){const body=new URLSearchParams();u.searchParams.forEach((v,k)=>{if(k.startsWith("entry."))body.append(k,v)});
+    /* only stops an accidental double-tap; resubmitting later always sends */
+    const key=hash(body.toString());if(send.last&&send.last.k===key&&Date.now()-send.last.t<15000)return"already";send.last={k:key,t:Date.now()};
+    await fetch(POST,{method:"POST",mode:"no-cors",body});return"sent"}
+  const css=document.createElement("style");css.textContent=`.as-box{flex:1 1 100%;margin:12px 0 4px;padding:14px 18px;border-radius:14px;font:700 20px/1.35 'Atkinson Hyperlegible',sans-serif;background:#eef6ff;color:#1e3a6a;border:3px solid #9ec0ee;text-align:center}
+   .as-box.ok{background:#e6f7df;color:#1e5a1e;border-color:#7ac46a}.as-box.bad{background:#fff0e8;color:#8a2a10;border-color:#f0a080}.as-box small{display:block;font-weight:400;font-size:15px;margin-top:6px}.as-box a{color:inherit}`;document.head.appendChild(css);
+  function ui(anchor,u){const box=document.createElement("div");box.className="as-box";box.textContent="Sending your results to your teacher…";
+    anchor.style.display="none";anchor.insertAdjacentElement("afterend",box);
+    /* hide the old "press SUBMIT on the form" instructions */
+    const card=anchor.closest(".card,section,#rcard,.rcard,#box")||(anchor.parentElement&&anchor.parentElement.parentElement);if(card)card.querySelectorAll("p,div").forEach(p=>{if(p!==box&&!p.contains(anchor)&&/submit/i.test(p.textContent)&&/form/i.test(p.textContent)&&p.textContent.length<400)p.style.display="none"});
+    const backup=`<small>Didn't show up for your teacher? <a data-noauto="1" href="${u.toString().replace(/"/g,"&quot;")}" target="_blank" rel="noopener">Open the form instead</a> and press SUBMIT.</small>`;
+    send(u).then(r=>{/* let the game know it was "clicked" (unlocks Play Again buttons) without opening the form */if(!anchor.dataset.noauto){const stop=e=>e.preventDefault();anchor.addEventListener("click",stop,{once:true});try{anchor.dispatchEvent(new MouseEvent("click",{bubbles:true,cancelable:true}))}catch(e){}}box.className="as-box ok";box.innerHTML=(r==="already"?"✓ Sent a moment ago.":"✓ Sent to your teacher!")+backup})
+      .catch(()=>{box.className="as-box bad";box.innerHTML="Couldn't send automatically. Press the button and then SUBMIT the form.";anchor.style.display="";anchor.href=u.toString()})}
+  function handle(a){if(a.dataset.noauto||a.dataset.auto)return;const h=a.getAttribute("href")||"";if(!h.startsWith(VIEW)||/=(LAST|FIRST|SECTION|RESULT)(&|$)/.test(h))return;a.dataset.auto="1";const u=prep(h);a.href=u.toString();ui(a,u)}
+  const scan=()=>document.querySelectorAll("a[href]").forEach(handle);
+  new MutationObserver(scan).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:["href"]});scan();
+  /* games that open the form with window.open */
+  const wo=window.open;window.open=function(url,...rest){try{if(typeof url==="string"&&url.startsWith(VIEW)){const u=prep(url);toast(u);return null}}catch(e){}return wo.call(window,url,...rest)};
+  function toast(u){const d=document.createElement("div");d.style.cssText="position:fixed;left:50%;top:18px;transform:translateX(-50%);z-index:99999;max-width:90vw";document.body.appendChild(d);const a=document.createElement("a");a.href=u.toString();a.dataset.noauto="1";d.appendChild(a);ui(a,u)}
+  window.AUTOSEND={prep,send,ui};
+})();
+</script>
+<a href="https://robotz4good.github.io/gameshelf.html" style="position:fixed;left:10px;bottom:10px;z-index:2147483646;background:#1f3a52;color:#fff;font:700 14px system-ui,sans-serif;padding:7px 12px;border-radius:10px;text-decoration:none">&larr; Game Shelf</a></body>
+</html>

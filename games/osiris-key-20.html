@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<script>/* robotz4good public copy: play freely, but nothing is sent to the class Google Form */
+(function(){var F=/docs\.google\.com\/forms|forms\.gle/;
+ function note(){var d=document.getElementById('r4gnote');if(!d){d=document.createElement('div');d.id='r4gnote';d.style.cssText='position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:2147483647;background:rgba(20,18,30,.88);color:#fff;font:700 16px system-ui,sans-serif;padding:10px 16px;border-radius:12px;max-width:90vw;text-align:center';(document.body||document.documentElement).appendChild(d)}
+  d.textContent='Demo copy: scores are not sent anywhere.';d.style.display='block';clearTimeout(note.t);note.t=setTimeout(function(){d.style.display='none'},3500)}
+ var f0=window.fetch;window.fetch=function(u,o){try{if(F.test(String(u&&u.url||u))){note();return Promise.resolve(new Response(null,{status:200}))}}catch(e){}return f0.apply(this,arguments)};
+ var o0=window.open;window.open=function(u){if(u&&F.test(String(u))){note();return null}return o0.apply(this,arguments)};
+ if(navigator.sendBeacon){var b0=navigator.sendBeacon.bind(navigator);navigator.sendBeacon=function(u,d){if(F.test(String(u))){note();return true}return b0(u,d)}}
+ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href]');if(a&&F.test(a.href)){e.preventDefault();e.stopPropagation();note()}},true);
+ document.addEventListener('submit',function(e){var f=e.target;if(f&&F.test(f.action||'')){e.preventDefault();note()}},true);
+})();
+</script><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Osiris Myth: Key 20</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Cinzel:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2a1a0e;--gold:#c8962a;--deep:#1e3a6a;--red:#a8321e;--pap:#f6ecd2}
+*{box-sizing:border-box}
+html,body{margin:0;background:#2a1e14;font-family:'Atkinson Hyperlegible',sans-serif;color:var(--ink)}
+body{background:radial-gradient(ellipse at top,#5a3a1e,#1e140c 70%)}
+.wrap{max-width:920px;margin:0 auto;padding:22px 16px 60px}
+header{text-align:center;color:#f8e6b0;margin-bottom:16px}
+header h1{font:900 40px/1.1 Cinzel,Georgia,serif;margin:0;letter-spacing:.04em;color:#ffd86a;text-shadow:0 3px 0 #5a3a10}
+header p{margin:6px 0 0;font-size:17px;color:#e8d4a0}
+.band{height:10px;margin:10px auto;max-width:520px;background:repeating-linear-gradient(90deg,#1e3a6a 0 18px,#c8962a 18px 30px,#a8321e 30px 48px,#c8962a 48px 60px);border-radius:4px}
+.card{background:var(--pap);border-radius:18px;padding:20px 22px;margin:16px 0;box-shadow:0 10px 30px rgba(0,0,0,.4),inset 0 0 0 3px #e2cf9e}
+.card h2{font:900 24px Cinzel,Georgia,serif;margin:0 0 6px;color:var(--deep)}
+.card h2 small{font:700 15px 'Atkinson Hyperlegible';color:var(--red);letter-spacing:.06em;margin-left:8px}
+.sub{margin:0 0 12px;color:#5a4630}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
+label{font-weight:700;font-size:14px;letter-spacing:.06em;color:#6a5030}
+input[type=text]{width:100%;font:inherit;font-size:18px;padding:9px 11px;border:2px solid #c8b080;border-radius:10px;background:#fffaf0}
+.secs{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.sec{font:700 18px 'Atkinson Hyperlegible';padding:8px 16px;border-radius:10px;border:2px solid #c8b080;background:#fffaf0;cursor:pointer}
+.sec.on{background:var(--deep);color:#fff;border-color:var(--deep)}
+/* word bank */
+.bank{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:12px;margin:0 -8px 14px;background:#ead9ae;border-radius:14px;box-shadow:0 4px 10px rgba(0,0,0,.15)}
+.chip{font:700 18px 'Atkinson Hyperlegible';padding:7px 14px;border-radius:999px;background:var(--deep);color:#fff;cursor:grab;user-select:none;touch-action:none;border:2px solid #0e2448;box-shadow:0 3px 0 #0e2448}
+.chip.sel{background:var(--gold);border-color:#7a5a10;box-shadow:0 3px 0 #7a5a10;color:#1a1000}
+.chip.ghost{position:fixed;pointer-events:none;z-index:99;opacity:.9;transform:translate(-50%,-50%) rotate(-3deg)}
+ol.fill{margin:0;padding-left:28px}
+ol.fill li{margin:0 0 14px;font-size:19px;line-height:1.65}
+.blank{display:inline-block;min-width:118px;padding:1px 10px;margin:0 3px;border-bottom:3px dashed #8a6a3a;border-radius:6px;text-align:center;font-weight:700;color:var(--deep);background:rgba(255,255,255,.55);cursor:pointer;vertical-align:baseline}
+.blank.hot{background:#fff1b8;border-bottom-color:var(--gold)}
+.blank.full{border-bottom-style:solid}
+.blank.wrong{background:#ffd6cc;border-bottom-color:var(--red)}
+.blank.right{background:#d6f2c8;border-bottom-color:#3a8a3a}
+.src{font-size:13px;color:#8a7050;margin-left:4px}
+.btn{font:700 19px 'Atkinson Hyperlegible';padding:11px 22px;border-radius:12px;border:none;cursor:pointer;background:var(--red);color:#fff;box-shadow:0 4px 0 #6a1a0a}
+.btn.alt{background:#fffaf0;color:var(--deep);border:2px solid var(--deep);box-shadow:none}
+.btn:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.msg{font-weight:700}
+.q{margin:0 0 18px}
+.q .qt{font-size:19px;font-weight:700;margin:0 0 6px;line-height:1.4}
+.q .qt b{color:var(--red)}
+.q .hint{font-size:14px;color:#7a6040;margin:0 0 6px}
+textarea{width:100%;min-height:96px;font:inherit;font-size:17px;padding:10px 12px;border:2px solid #c8b080;border-radius:10px;background:#fffaf0;resize:vertical}
+.cnt{font-size:13px;color:#8a7050;text-align:right}
+.cnt.short{color:var(--red)}
+.big{display:inline-block;text-decoration:none}
+.note{font-size:15px;color:#6a5030}
+@media (max-width:640px){.grid2{grid-template-columns:1fr}header h1{font-size:30px}ol.fill li{font-size:17px}}
+</style></head><body><div class="wrap">
+<header><h1>THE OSIRIS MYTH · KEY 20</h1><div class="band"></div>
+<p>From Thoth's counsel to the Final Judgment · 10 name sentences + 10 group questions</p></header>
+
+<section class="card"><h2>1 · Who's in your group?</h2>
+<p class="sub">Every person in the group submits the form under their own name. Answers save on this computer as you type.</p>
+<div class="grid2"><div><label for="last">YOUR LAST NAME</label><input type="text" id="last" autocomplete="off"></div><div><label for="first">YOUR FIRST NAME</label><input type="text" id="first" autocomplete="off"></div></div>
+<div style="margin-top:10px"><label>SECTION</label><div class="secs" id="secs"></div></div>
+<div style="margin-top:10px"><label for="group">YOUR GROUP MEMBERS (first names)</label><input type="text" id="group" autocomplete="off" placeholder="e.g. first names of everyone you worked with"></div>
+</section>
+
+<section class="card" id="partA"><h2>2 · Name the god <small>PART A · 10 SENTENCES</small></h2>
+<p class="sub">Each sentence retells a moment from the myth. <b>Drag</b> a name into each blank, or <b>tap a name, then tap a blank</b>. Names can be used more than once. Tap a filled blank to clear it.</p>
+<div class="bank" id="bank"></div>
+<ol class="fill" id="fill"></ol>
+<div class="row"><button class="btn" id="check">CHECK MY NAMES</button><span class="msg" id="amsg"></span></div>
+</section>
+
+<section class="card" id="partB"><h2>3 · Think it through together <small>PART B · 10 QUESTIONS</small></h2>
+<p class="sub">Talk it over as a group, then write your answer in <b>your own words</b>. Use at least one detail from the text. Two or three sentences each.</p>
+<div id="qs"></div>
+</section>
+
+<section class="card"><h2>4 · Submit</h2>
+<p class="sub" id="ready"></p>
+<div class="row"><a class="btn big" id="send" href="#" data-noauto="1" target="_blank" rel="noopener">SEND TO MY TEACHER ▶</a><button class="btn alt" id="copy">COPY MY ANSWERS</button></div>
+<p class="note">Your work goes straight to your teacher. Send only when your group is finished: you can only send once.</p>
+</section>
+</div>
+<script>
+const FORM_LINK="https://docs.google.com/forms/d/e/SAMPLE-CLASS-FORM/viewform?usp=pp_url&entry.1000001=LAST&entry.1000002=FIRST&entry.1000003=SECTION&entry.1000004=999&entry.1000005=RESULT";
+const SECTIONS=["A","B","C","D","E"];
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+/* ---------- PART A: sentences from the text (___ marks the blank) ---------- */
+const FILL=[
+ {s:"Soon after Horus was born, ___, the lord of magic words, came to see his daughter.",a:"Thoth",src:"The Protection and Rearing of Horus"},
+ {s:"Following three scorpions, ___ carried Horus to a hidden island in the delta's papyrus marshes.",a:"Isis",src:"The Protection and Rearing of Horus"},
+ {s:"Looking down at his rival's body, ___ was filled with a hatred that would not cool.",a:"Set",src:"Set's Fury"},
+ {s:"___ was Set's wife, but she always stood by her sister Isis.",a:"Nephthys",src:"Set's Fury"},
+ {s:"After ___ had a proper burial, Horus got ready to help bring his father back to life.",a:"Osiris",src:"The Resurrection of Osiris"},
+ {s:"With help from ___, Horus raised a ladder tall enough to reach from the Other World to the home of the gods.",a:"Re",src:"Horus's Ascension"},
+ {s:"Osiris climbed slowly toward the gods, with ___ in front and Nephthys behind.",a:"Isis",src:"Horus's Ascension"},
+ {s:"Horus and ___ fought as two men, then changed into two bears and kept fighting.",a:"Set",src:"The Battle Between Horus and Set"},
+ {s:"When the gods met to decide, ___ proved to them that Horus really was the son of Isis and Osiris.",a:"Thoth",src:"The Final Judgment"},
+ {s:"In the end the gods named ___ ruler of the whole earth, just as his father had been.",a:"Horus",src:"The Final Judgment"}];
+const BANK=["Anubis","Geb","Horus","Isis","Nephthys","Nut","Osiris","Re","Set","Thoth"];
+/* ---------- PART B: open questions ---------- */
+const OPEN=[
+ {q:"Thoth tells Isis that people who take good advice do well in life. How does Isis follow his advice, and how does it pay off for her and Horus?",h:"Think about where she hides Horus and what she does when he is bitten."},
+ {q:"Why does Isis raise Horus on a hidden island in the papyrus swamps instead of in a city?",h:"What was Thoth's warning about Set?"},
+ {q:"When Isis finds Horus with a scorpion bite, she knows right away that Set is behind it. Why would she be so sure it was Set?",h:"Use what you know about Set from earlier in the myth."},
+ {q:"Why does Isis bury a small figurine of Osiris and build a tomb at every place she finds a piece of his body? Explain her plan.",h:"What did she hope Set would think?"},
+ {q:"Nephthys is married to Set, but she helps Isis search for Osiris. What does this choice tell you about Nephthys?",h:"Use the word \"loyal\" from the text in your answer."},
+ {q:"Explain, in order, how Osiris is brought back to life and made strong again. Who does what?",h:"Think about the words of power and Horus's gift."},
+ {q:"Horus says a horse is more useful to a warrior than a lion. Explain his reasoning. How does it connect to what happens with Set later?",h:"Set keeps getting away."},
+ {q:"After Horus wins, Isis feels pity for Set and lets him go free. Was that the right choice? Explain both Isis's side and Horus's side.",h:"There is no single right answer, but you must use the text."},
+ {q:"How does Thoth's great balance scale settle the argument between Set and Horus? Why do you think the Egyptians imagined truth as something that could be <b>weighed</b>?",h:"Look at what goes on each side of the scale."},
+ {q:"At the end, Osiris rules the Other World and Horus rules the living. Why do you think the myth splits the kingdoms this way? What does the ending say about order and justice?",h:"Think about what Horus brings back to Egypt."}];
+const MAX=350,MIN=60;
+/* ---------- state (kept in this browser) ---------- */
+let S={last:"",first:"",sec:"",group:"",fill:Array(10).fill(""),open:Array(10).fill("")};
+const KEY="osiris_key20_v1";
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s)S=Object.assign(S,s)}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}refresh()}
+/* the score students get on their FIRST check is the one that counts */
+let firstScore=S.firstScore??null;
+/* ---------- sign in ---------- */
+$("last").value=S.last||"";$("first").value=typeof S.first==="string"?S.first:"";$("group").value=S.group||"";
+for(const k of ["last","first","group"])$(k).addEventListener("input",e=>{S[k]=e.target.value;save()});
+$("secs").innerHTML=SECTIONS.map(s=>`<button class="sec${S.sec===s?" on":""}" data-s="${s}">${s}</button>`).join("");
+$("secs").addEventListener("click",e=>{const b=e.target.closest(".sec");if(!b)return;S.sec=b.dataset.s;document.querySelectorAll(".sec").forEach(x=>x.classList.toggle("on",x===b));save()});
+/* ---------- Part A UI ---------- */
+$("bank").innerHTML=BANK.map(n=>`<span class="chip" data-n="${n}">${n}</span>`).join("");
+$("fill").innerHTML=FILL.map((f,i)=>`<li>${esc(f.s).replace("___",`<span class="blank" data-i="${i}" tabindex="0" role="button" aria-label="blank ${i+1}"></span>`)} <span class="src">(${f.src})</span></li>`).join("");
+const blanks=[...document.querySelectorAll(".blank")];
+function paint(){blanks.forEach((b,i)=>{b.textContent=S.fill[i]||" ";b.classList.toggle("full",!!S.fill[i])})}
+function setBlank(i,n){S.fill[i]=n;blanks[i].classList.remove("wrong","right");paint();save()}
+let picked=null;
+document.querySelectorAll(".chip").forEach(c=>{
+  c.addEventListener("pointerdown",e=>{e.preventDefault();const n=c.dataset.n;const sx=e.clientX,sy=e.clientY;let ghost=null,moved=false;
+    const mv=ev=>{if(!moved&&Math.hypot(ev.clientX-sx,ev.clientY-sy)>6){moved=true;ghost=c.cloneNode(true);ghost.classList.add("ghost");document.body.appendChild(ghost)}
+      if(ghost){ghost.style.left=ev.clientX+"px";ghost.style.top=ev.clientY+"px";const t=document.elementFromPoint(ev.clientX,ev.clientY);blanks.forEach(b=>b.classList.toggle("hot",b===t))}};
+    const upf=ev=>{window.removeEventListener("pointermove",mv);window.removeEventListener("pointerup",upf);window.removeEventListener("pointercancel",upf);
+      if(ghost){ghost.remove();blanks.forEach(b=>b.classList.remove("hot"));const t=document.elementFromPoint(ev.clientX,ev.clientY);const b=t&&t.closest&&t.closest(".blank");if(b)setBlank(+b.dataset.i,n)}
+      else{picked=picked===n?null:n;document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("sel",x.dataset.n===picked))}};
+    window.addEventListener("pointermove",mv);window.addEventListener("pointerup",upf);window.addEventListener("pointercancel",upf)})});
+blanks.forEach((b,i)=>{const act=()=>{if(picked){setBlank(i,picked)}else if(S.fill[i]){setBlank(i,"")}};b.addEventListener("click",act);b.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();act()}})});
+$("check").addEventListener("click",()=>{if(S.fill.some(f=>!f)){$("amsg").textContent="Fill every blank first.";$("amsg").style.color="#a8321e";return}
+  let n=0;blanks.forEach((b,i)=>{const ok=S.fill[i]===FILL[i].a;n+=ok;b.classList.toggle("right",ok);b.classList.toggle("wrong",!ok)});
+  if(firstScore==null){firstScore=n;S.firstScore=n;save()}
+  $("amsg").textContent=n===10?`All 10 correct! (First check: ${firstScore}/10)`:`${n} of 10 correct. Fix the red ones and check again. (First check: ${firstScore}/10)`;$("amsg").style.color=n===10?"#2a7a2a":"#a8321e"});
+/* ---------- Part B UI ---------- */
+$("qs").innerHTML=OPEN.map((o,i)=>`<div class="q"><p class="qt">${i+1}. ${o.q}</p><p class="hint">Hint: ${esc(o.h)}</p><textarea id="t${i}" maxlength="${MAX}" aria-label="Answer ${i+1}"></textarea><div class="cnt" id="c${i}"></div></div>`).join("");
+OPEN.forEach((o,i)=>{const t=$("t"+i);t.value=S.open[i]||"";t.addEventListener("input",()=>{S.open[i]=t.value;save()})});
+/* ---------- submit ---------- */
+function resultText(){const fillLine=FILL.map((f,i)=>`${i+1}${S.fill[i]===f.a?"✓":"✗"}`).join(" ");
+  return `Osiris Myth Key 20 (Thoth's counsel to Final Judgment). Part A first check: ${firstScore==null?"not checked":firstScore+"/10"} [${fillLine}]. Group: ${S.group.trim()||"(none listed)"}. PART B: `+S.open.map((a,i)=>`Q${i+1}: ${a.trim().replace(/\s+/g," ")||"(blank)"}`).join(" | ")}
+function refresh(){const lacks=[];if(!S.last.trim()||!(typeof S.first==="string"&&S.first.trim()))lacks.push("your name");if(!S.sec)lacks.push("your section");if(firstScore==null)lacks.push("check Part A");
+  const short=S.open.map((a,i)=>a.trim().length<MIN?i+1:0).filter(Boolean);if(short.length)lacks.push(`finish Part B question${short.length>1?"s":""} ${short.join(", ")}`);
+  OPEN.forEach((o,i)=>{const c=$("c"+i);if(!c)return;const L=(S.open[i]||"").trim().length;c.textContent=`${L}/${MAX}`+(L<MIN?` · write at least ${MIN} characters`:"");c.classList.toggle("short",L<MIN)});
+  const ok=!lacks.length;$("ready").innerHTML=ok?"<b style='color:#2a7a2a'>Ready to send!</b>":"Before you send: "+lacks.join(" · ");
+  const u=new URL(FORM_LINK),out=new URL(u.origin+u.pathname);out.searchParams.set("usp","pp_url");const m={LAST:S.last.trim(),FIRST:(S.first||"").trim(),SECTION:S.sec,"999":String(firstScore??0),RESULT:resultText()};
+  u.searchParams.forEach((v,k)=>{if(k.startsWith("entry."))out.searchParams.set(k,m[v]??v)});const a=$("send");a.href=ok?out.toString():"#";a.style.opacity=ok?1:.5;a.onclick=ok?(e=>{e.preventDefault();S.sent=1;save();document.querySelectorAll(".as-box").forEach(b=>b.remove());window.AUTOSEND.ui(a,window.AUTOSEND.prep(a.href));setTimeout(()=>{a.style.display=""},3000)}):(e=>{e.preventDefault();$("ready").scrollIntoView({behavior:"smooth",block:"center"})})}
+$("copy").addEventListener("click",async()=>{const t=`${S.last}, ${S.first} (${S.sec})\n`+resultText();try{await navigator.clipboard.writeText(t);$("copy").textContent="COPIED ✓"}catch(e){const ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");$("copy").textContent="COPIED ✓"}catch(_){}ta.remove()}setTimeout(()=>$("copy").textContent="COPY MY ANSWERS",2000)});
+paint();refresh();if(firstScore!=null)$("amsg").textContent=`First check: ${firstScore}/10`;
+</script><script>
+/* ===== AUTO-SEND: posts results straight to the Google Form, adds a check code ===== */
+(function(){
+  let FL;try{FL=FORM_LINK}catch(e){const m=[...document.scripts].map(x=>x.textContent).join("\n").match(/FORM_LINK\s*=\s*"([^"]+)"/);FL=m&&m[1]}if(!FL)return;
+  let base;try{base=new URL(FL)}catch(e){return}
+  const map={};base.searchParams.forEach((v,k)=>{if(k.startsWith("entry."))map[v]=k});
+  const VIEW=base.origin+base.pathname,POST=VIEW.replace(/\/viewform$/,"/formResponse");
+  const hash=s=>{let a=7;for(const ch of s)a=(a*31+ch.codePointAt(0))%99991;return a};
+  function prep(href){const u=new URL(href,location.href);const g=k=>(u.searchParams.get(map[k])||"").trim();
+    if(map.RESULT){const r=u.searchParams.get(map.RESULT)||"";if(!/· check \d+$/.test(r))u.searchParams.set(map.RESULT,r+" · check "+hash([g("LAST"),g("FIRST"),g("999"),"osiris"].join("|")))}return u}
+  async function send(u){const body=new URLSearchParams();u.searchParams.forEach((v,k)=>{if(k.startsWith("entry."))body.append(k,v)});
+    /* only stops an accidental double-tap; resubmitting later always sends */
+    const key=hash(body.toString());if(send.last&&send.last.k===key&&Date.now()-send.last.t<15000)return"already";send.last={k:key,t:Date.now()};
+    await fetch(POST,{method:"POST",mode:"no-cors",body});return"sent"}
+  const css=document.createElement("style");css.textContent=`.as-box{flex:1 1 100%;margin:12px 0 4px;padding:14px 18px;border-radius:14px;font:700 20px/1.35 'Atkinson Hyperlegible',sans-serif;background:#eef6ff;color:#1e3a6a;border:3px solid #9ec0ee;text-align:center}
+   .as-box.ok{background:#e6f7df;color:#1e5a1e;border-color:#7ac46a}.as-box.bad{background:#fff0e8;color:#8a2a10;border-color:#f0a080}.as-box small{display:block;font-weight:400;font-size:15px;margin-top:6px}.as-box a{color:inherit}`;document.head.appendChild(css);
+  function ui(anchor,u){const box=document.createElement("div");box.className="as-box";box.textContent="Sending your results to your teacher…";
+    anchor.style.display="none";anchor.insertAdjacentElement("afterend",box);
+    /* hide the old "press SUBMIT on the form" instructions */
+    const card=anchor.closest(".card,section,#rcard,.rcard,#box")||(anchor.parentElement&&anchor.parentElement.parentElement);if(card)card.querySelectorAll("p,div").forEach(p=>{if(p!==box&&!p.contains(anchor)&&/submit/i.test(p.textContent)&&/form/i.test(p.textContent)&&p.textContent.length<400)p.style.display="none"});
+    const backup=`<small>Didn't show up for your teacher? <a data-noauto="1" href="${u.toString().replace(/"/g,"&quot;")}" target="_blank" rel="noopener">Open the form instead</a> and press SUBMIT.</small>`;
+    send(u).then(r=>{/* let the game know it was "clicked" (unlocks Play Again buttons) without opening the form */if(!anchor.dataset.noauto){const stop=e=>e.preventDefault();anchor.addEventListener("click",stop,{once:true});try{anchor.dispatchEvent(new MouseEvent("click",{bubbles:true,cancelable:true}))}catch(e){}}box.className="as-box ok";box.innerHTML=(r==="already"?"✓ Sent a moment ago.":"✓ Sent to your teacher!")+backup})
+      .catch(()=>{box.className="as-box bad";box.innerHTML="Couldn't send automatically. Press the button and then SUBMIT the form.";anchor.style.display="";anchor.href=u.toString()})}
+  function handle(a){if(a.dataset.noauto||a.dataset.auto)return;const h=a.getAttribute("href")||"";if(!h.startsWith(VIEW)||/=(LAST|FIRST|SECTION|RESULT)(&|$)/.test(h))return;a.dataset.auto="1";const u=prep(h);a.href=u.toString();ui(a,u)}
+  const scan=()=>document.querySelectorAll("a[href]").forEach(handle);
+  new MutationObserver(scan).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:["href"]});scan();
+  /* games that open the form with window.open */
+  const wo=window.open;window.open=function(url,...rest){try{if(typeof url==="string"&&url.startsWith(VIEW)){const u=prep(url);toast(u);return null}}catch(e){}return wo.call(window,url,...rest)};
+  function toast(u){const d=document.createElement("div");d.style.cssText="position:fixed;left:50%;top:18px;transform:translateX(-50%);z-index:99999;max-width:90vw";document.body.appendChild(d);const a=document.createElement("a");a.href=u.toString();a.dataset.noauto="1";d.appendChild(a);ui(a,u)}
+  window.AUTOSEND={prep,send,ui};
+})();
+</script>
+<style>body{padding-bottom:64px}</style><a href="https://robotz4good.github.io/gameshelf.html" style="position:fixed;left:10px;bottom:10px;z-index:2147483646;background:#1f3a52;color:#fff;font:700 14px system-ui,sans-serif;padding:7px 12px;border-radius:10px;text-decoration:none">&larr; Game Shelf</a></body></html>

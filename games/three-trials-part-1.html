@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>/* robotz4good public copy: play freely, but nothing is sent to the class Google Form */
+(function(){var F=/docs\.google\.com\/forms|forms\.gle/;
+ function note(){var d=document.getElementById('r4gnote');if(!d){d=document.createElement('div');d.id='r4gnote';d.style.cssText='position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:2147483647;background:rgba(20,18,30,.88);color:#fff;font:700 16px system-ui,sans-serif;padding:10px 16px;border-radius:12px;max-width:90vw;text-align:center';(document.body||document.documentElement).appendChild(d)}
+  d.textContent='Demo copy: scores are not sent anywhere.';d.style.display='block';clearTimeout(note.t);note.t=setTimeout(function(){d.style.display='none'},3500)}
+ var f0=window.fetch;window.fetch=function(u,o){try{if(F.test(String(u&&u.url||u))){note();return Promise.resolve(new Response(null,{status:200}))}}catch(e){}return f0.apply(this,arguments)};
+ var o0=window.open;window.open=function(u){if(u&&F.test(String(u))){note();return null}return o0.apply(this,arguments)};
+ if(navigator.sendBeacon){var b0=navigator.sendBeacon.bind(navigator);navigator.sendBeacon=function(u,d){if(F.test(String(u))){note();return true}return b0(u,d)}}
+ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href]');if(a&&F.test(a.href)){e.preventDefault();e.stopPropagation();note()}},true);
+ document.addEventListener('submit',function(e){var f=e.target;if(f&&F.test(f.action||'')){e.preventDefault();note()}},true);
+})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Egypt 5.3 Part 1: Three Trials</title>
+<meta name="claude:search" content="A classroom game for a reading on Egypt's Middle Kingdom and New Kingdom. A team signs in, takes roles, and chooses one of three games: escape a sealed tomb, rebuild a broken temple wall, or play hard chess against a rated computer. All three share the same 20 reading questions and send results to a Google Form.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: suspenseful, playful, readable for 7th graders
+   IDEA: a torch-lit tomb wall: sandstone, lapis, gold, obsidian
+   PICTURE: each game is the picture: dark tomb, temple mural, gold-and-obsidian board
+   COLOUR and TYPE: obsidian ground, sandstone panels, gold accent, lapis secondary; Cinzel titles, Atkinson body
+   LAYOUT: one fixed 960x540 stage scaled to fit; phone landscape first */
+:root{--ob:#14110d;--ob2:#221c15;--sand:#e8d3a3;--sand2:#c9a96a;--gold:#f2c14e;--lapis:#2b5fae;--lap2:#173a73;--red:#d9472b;--ok:#3fae5a;--ink:#f6ecd6;--dim:#b9a98a}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#000;color:var(--ink);font:16px/1.45 'Atkinson Hyperlegible',system-ui,sans-serif;overflow:hidden;-webkit-text-size-adjust:100%;touch-action:manipulation}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+h1,h2,.cz{font-family:Cinzel,Georgia,serif;letter-spacing:.02em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#fit{position:fixed;overflow:hidden}
+.stage{position:absolute;left:0;top:0;width:960px;height:540px;transform-origin:0 0;background:radial-gradient(120% 90% at 50% 0%,#2a2118,#0e0b08);overflow:hidden}
+.scr{position:absolute;inset:0;display:none}
+.scr.on{display:block}
+.btn{min-height:44px;padding:8px 18px;border-radius:10px;border:2px solid #000;background:var(--gold);color:#1b1206;font-weight:700;box-shadow:0 3px 0 #000}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 #000}
+.btn.alt{background:var(--sand)}.btn.lap{background:var(--lapis);color:#fff}
+.btn[disabled]{opacity:.45;cursor:default}
+.top{position:absolute;left:0;right:0;top:0;height:46px;display:flex;align-items:center;gap:12px;padding:0 12px;background:linear-gradient(#000c,#0000);z-index:30;font-size:15px}
+.top .t{font-family:Cinzel,serif;color:var(--gold);font-size:18px;white-space:nowrap}
+.top .role{flex:1;color:var(--sand);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pill{background:#000a;border:1px solid #fff3;border-radius:999px;padding:3px 10px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.fsb{position:absolute;right:8px;bottom:8px;z-index:60;min-height:36px;padding:4px 10px;font-size:13px;border-radius:8px;background:#000a;border:1px solid #fff4}
+.toast{position:absolute;left:50%;top:56px;transform:translateX(-50%);background:#000d;border:2px solid var(--gold);padding:8px 16px;border-radius:10px;z-index:80;max-width:720px;text-align:center;font-size:16px;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.on{opacity:1}
+#rotate{position:fixed;inset:0;background:#0e0b08;color:var(--ink);display:none;place-items:center;text-align:center;padding:24px;z-index:999;font-size:20px}
+@media (orientation:portrait) and (max-width:700px){#rotate{display:grid}}
+</style>
+<div id="fit"><div class="stage" id="stage">
+
+<!-- ========== SIGN IN ========== -->
+<style>
+#signin{padding:22px 40px}
+#signin h1{margin:0;font-size:38px;color:var(--gold);line-height:1.05}
+#signin .sub{color:var(--dim);margin:4px 0 12px;max-width:560px}
+.team{display:grid;grid-template-columns:28px 1fr 1fr;gap:6px 10px;align-items:center;max-width:640px}
+.team label{font-weight:700;color:var(--sand2);font-size:14px}
+.team input{min-height:40px;font-size:16px;border-radius:8px;border:2px solid #000;background:var(--sand);color:#1b1206;padding:4px 10px;width:100%}
+.secs{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 10px}
+.sec{min-width:62px;min-height:44px;border-radius:10px;border:2px solid #000;background:var(--ob2);color:var(--sand);font-weight:700}
+.sec.on{background:var(--gold);color:#1b1206}
+.err{color:#ff8b72;min-height:22px;font-weight:700}
+.signpic{position:absolute;right:30px;top:40px;width:230px;opacity:.9}
+</style>
+<section class="scr on" id="signin">
+ <h1>Egypt 5.3 Part 1:<br>Three Trials</h1>
+ <p class="sub">Section 1: The Golden Age and the Empire. Play as a team of 1 to 4. LAST name first, then FIRST name.</p>
+ <div class="team" id="team"></div>
+ <div style="margin-top:10px;font-weight:700;color:var(--sand2);font-size:14px">SECTION</div>
+ <div class="secs" id="secs"></div>
+ <div class="err" id="err"></div>
+ <button class="btn" id="go1">CONTINUE &#9658;</button>
+ <svg class="signpic" viewBox="0 0 230 300" aria-hidden="true">
+  <defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2c14e"/><stop offset="1" stop-color="#a8761f"/></linearGradient></defs>
+  <circle cx="115" cy="70" r="46" fill="url(#sg)"/>
+  <g stroke="#f2c14e" stroke-width="4" stroke-linecap="round">
+   <line x1="115" y1="120" x2="115" y2="190"/><line x1="80" y1="112" x2="52" y2="178"/><line x1="150" y1="112" x2="178" y2="178"/><line x1="64" y1="94" x2="18" y2="140"/><line x1="166" y1="94" x2="212" y2="140"/></g>
+  <g fill="#f2c14e"><circle cx="115" cy="196" r="7"/><circle cx="50" cy="184" r="7"/><circle cx="180" cy="184" r="7"/><circle cx="14" cy="144" r="7"/><circle cx="216" cy="144" r="7"/></g>
+  <path d="M30 300 L80 220 L150 220 L200 300Z" fill="#c9a96a" stroke="#000" stroke-width="3"/>
+  <path d="M95 220 V300 M135 220 V300" stroke="#8a6a35" stroke-width="3"/>
+ </svg>
+</section>
+
+<!-- ========== CONFIRM + ROLES ========== -->
+<section class="scr" id="confirm" style="padding:26px 40px">
+ <h2 style="margin:0 0 8px;color:var(--gold);font-size:30px">Is this right?</h2>
+ <div id="cbody" style="font-size:18px"></div>
+ <div style="display:flex;gap:12px;margin-top:16px"><button class="btn alt" id="fix">NO, FIX IT</button><button class="btn" id="yes">YES &#9658;</button></div>
+</section>
+
+<!-- ========== PICK A GAME ========== -->
+<style>
+#pick{padding:20px 28px}
+#pick h2{margin:0;color:var(--gold);font-size:30px}
+#pick p{margin:4px 0 14px;color:var(--dim)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{position:relative;border:3px solid #000;border-radius:14px;background:var(--ob2);padding:0;text-align:left;overflow:hidden;box-shadow:0 5px 0 #000;min-height:380px;display:flex;flex-direction:column}
+.card:hover{border-color:var(--gold)}
+.card svg{width:100%;height:200px;display:block;background:#0b0907}
+.card .cb{padding:12px 14px}
+.card h3{margin:0 0 4px;font-family:Cinzel,serif;color:var(--gold);font-size:20px}
+.card p{margin:0;color:var(--sand);font-size:15px}
+.card .lvl{margin-top:8px;font-size:13px;color:var(--dim)}
+</style>
+<section class="scr" id="pick">
+ <h2>Choose your trial</h2>
+ <p>All three ask the same 20 questions from the reading. Pick the one your team wants to play.</p>
+ <div class="cards">
+  <button class="card" data-g="escape" type="button">
+   <svg viewBox="0 0 300 200" aria-hidden="true"><rect width="300" height="200" fill="#120d08"/><radialGradient id="tg" cx=".5" cy=".55" r=".5"><stop offset="0" stop-color="#ffb347" stop-opacity=".7"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient><rect x="95" y="40" width="110" height="150" fill="#3a2a18" stroke="#000" stroke-width="4"/><g fill="#f2c14e"><circle cx="150" cy="70" r="9"/><circle cx="125" cy="105" r="9"/><circle cx="175" cy="105" r="9"/><circle cx="135" cy="145" r="9"/><circle cx="165" cy="145" r="9"/></g><circle cx="150" cy="110" r="120" fill="url(#tg)"/><rect x="30" y="150" width="50" height="40" fill="#6b4a25" stroke="#000" stroke-width="3"/><path d="M230 190 q10 -50 25 -60 q15 10 15 60z" fill="#8a5a2b" stroke="#000" stroke-width="3"/></svg>
+   <div class="cb"><h3>The Sealed Tomb</h3><p>Trapped in the Valley of the Kings. Move objects, find the amulets, and break five seals before the torch runs out.</p><p class="lvl">Escape room · timer · lights</p></div>
+  </button>
+  <button class="card" data-g="puzzle" type="button">
+   <svg viewBox="0 0 300 200" aria-hidden="true"><rect width="300" height="200" fill="#2b5fae"/><circle cx="150" cy="55" r="28" fill="#f2c14e"/><rect y="120" width="300" height="80" fill="#c9a96a"/><g fill="#e8d3a3" stroke="#000" stroke-width="3"><rect x="40" y="70" width="22" height="80"/><rect x="80" y="70" width="22" height="80"/><rect x="198" y="70" width="22" height="80"/><rect x="238" y="70" width="22" height="80"/></g><g stroke="#000" stroke-width="3" fill="none"><path d="M100 0V200M200 0V200M0 100H300"/></g><rect x="200" y="100" width="100" height="100" fill="#14110d"/><rect x="214" y="114" width="72" height="72" fill="#c9a96a" stroke="#f2c14e" stroke-width="3" transform="rotate(12 250 150)"/></svg>
+   <div class="cb"><h3>The Broken Wall</h3><p>Hatshepsut's temple wall lies in pieces. Win back all 20 pieces and fit them together.</p><p class="lvl">Puzzle · drag and turn pieces</p></div>
+  </button>
+  <button class="card" data-g="chess" type="button">
+   <svg viewBox="0 0 300 200" aria-hidden="true"><rect width="300" height="200" fill="#0b0907"/><g transform="translate(70 20)"><rect width="160" height="160" fill="#c9a96a"/><g fill="#3a2a18"><rect x="20" width="20" height="20"/><rect x="60" width="20" height="20"/><rect x="100" width="20" height="20"/><rect x="140" width="20" height="20"/><rect y="20" width="20" height="20"/><rect x="40" y="20" width="20" height="20"/><rect x="80" y="20" width="20" height="20"/><rect x="120" y="20" width="20" height="20"/><rect x="20" y="40" width="20" height="20"/><rect x="60" y="40" width="20" height="20"/><rect x="100" y="40" width="20" height="20"/><rect x="140" y="40" width="20" height="20"/><rect y="60" width="20" height="20"/><rect x="40" y="60" width="20" height="20"/><rect x="80" y="60" width="20" height="20"/><rect x="120" y="60" width="20" height="20"/><rect x="20" y="80" width="20" height="20"/><rect x="60" y="80" width="20" height="20"/><rect x="100" y="80" width="20" height="20"/><rect x="140" y="80" width="20" height="20"/><rect y="100" width="20" height="20"/><rect x="40" y="100" width="20" height="20"/><rect x="80" y="100" width="20" height="20"/><rect x="120" y="100" width="20" height="20"/><rect x="20" y="120" width="20" height="20"/><rect x="60" y="120" width="20" height="20"/><rect x="100" y="120" width="20" height="20"/><rect x="140" y="120" width="20" height="20"/><rect y="140" width="20" height="20"/><rect x="40" y="140" width="20" height="20"/><rect x="80" y="140" width="20" height="20"/><rect x="120" y="140" width="20" height="20"/></g></g><text x="150" y="128" text-anchor="middle" font-size="110" fill="#f2c14e" stroke="#000" stroke-width="3">&#9819;&#xFE0E;</text></svg>
+   <div class="cb"><h3>The Pharaoh's Board</h3><p>Hard chess against a computer pharaoh rated from 1200 up to master level. Questions win hints and takebacks.</p><p class="lvl">Chess · rating chosen at random</p></div>
+  </button>
+ </div>
+</section>
+
+<!-- ========== QUESTION BOX (shared) ========== -->
+<style>
+#qwrap{position:absolute;inset:0;background:#000b;z-index:70;display:none;place-items:center}
+#qwrap.on{display:grid}
+.qbox{width:820px;max-height:500px;overflow:auto;background:linear-gradient(#efdcae,#dcc28a);color:#1b1206;border:4px solid #000;border-radius:14px;padding:16px 22px;box-shadow:0 8px 0 #000}
+.qbox .qh{font-family:Cinzel,serif;font-size:15px;color:#6b4316;margin:0;display:flex;justify-content:space-between;gap:10px}
+.qbox .qr{font-size:14px;color:#4a3212;margin:4px 0 8px;background:#0001;border-radius:8px;padding:4px 10px}
+.qbox .qq{font-size:22px;font-weight:700;margin:4px 0 12px;line-height:1.3}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{min-height:64px;text-align:left;padding:8px 12px;border-radius:10px;border:3px solid #000;background:#fff8e6;color:#1b1206;font-size:17px;display:flex;gap:10px;align-items:center}
+.opt b{flex:none;width:28px;height:28px;border-radius:50%;background:#1b1206;color:#f2c14e;display:grid;place-items:center;font-size:14px}
+.opt.no{background:#f3b3a6;opacity:.7}.opt.yes{background:#a6e3b4}
+.why{margin-top:10px;background:#1b1206;color:var(--sand);border-radius:10px;padding:8px 12px;font-size:15px}
+.why b{color:var(--gold)}
+</style>
+<div id="qwrap" role="dialog" aria-modal="true"><div class="qbox" id="qbox"></div></div>
+
+<!-- ========== ESCAPE ROOM ========== -->
+<style>
+#escape{background:#0b0805}
+#room{position:absolute;inset:0;overflow:hidden;touch-action:none}
+#roomArt{position:absolute;inset:0;width:100%;height:100%}
+.obj{position:absolute;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;z-index:5;filter:drop-shadow(0 6px 4px #000a)}
+.obj.drag{cursor:grabbing;z-index:20}
+.obj svg{display:block;width:100%;height:100%}
+.amu{position:absolute;width:46px;height:46px;z-index:4;touch-action:none;cursor:grab;filter:drop-shadow(0 0 8px #f2c14e)}
+.amu.drag{z-index:21}
+.seal{position:absolute;width:54px;height:54px;border-radius:50%;border:4px solid #000;background:#6b1d12;display:grid;place-items:center;z-index:3;box-shadow:inset 0 0 0 4px #a8361f}
+.seal svg{width:32px;height:32px}
+.seal.broken{background:#2a1a0e;box-shadow:inset 0 0 0 4px #3a2a18;opacity:.6}
+.seal.hot{outline:4px solid var(--gold)}
+#dark{position:absolute;inset:0;z-index:25;pointer-events:none;background:radial-gradient(circle at var(--x,480px) var(--y,300px),rgba(0,0,0,0) 0,rgba(0,0,0,0) var(--r,150px),rgba(0,0,0,.94) calc(var(--r,150px) + 90px))}
+#dark.out{background:#000}
+#brace{position:absolute;left:12px;bottom:10px;z-index:40;min-height:52px}
+#brace.on{background:var(--ok);color:#fff}
+.esc-note{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);z-index:40;background:#000c;border:1px solid #fff3;border-radius:10px;padding:6px 14px;font-size:15px;max-width:600px;text-align:center}
+</style>
+<section class="scr" id="escape">
+ <div class="top"><span class="t">The Sealed Tomb</span><span class="role" id="eRole"></span><span class="pill" id="eSeals">Seals 0/5</span><span class="pill" id="eTime">20:00</span></div>
+ <div id="room">
+  <svg id="roomArt" viewBox="0 0 960 540" aria-hidden="true">
+   <defs>
+    <pattern id="blocks" width="80" height="40" patternUnits="userSpaceOnUse"><rect width="80" height="40" fill="#8a6a3d"/><path d="M0 39.5H80M0 19.5H80M40 0V20M0 20V40M80 20V40" stroke="#5a4222" stroke-width="2"/></pattern>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a4222"/><stop offset="1" stop-color="#2a1d0f"/></linearGradient>
+   </defs>
+   <rect width="960" height="380" fill="url(#blocks)"/>
+   <rect y="380" width="960" height="160" fill="url(#floor)"/>
+   <rect y="374" width="960" height="8" fill="#3a2a18"/>
+   <!-- frieze -->
+   <rect y="56" width="960" height="44" fill="#2b5fae"/><rect y="56" width="960" height="44" fill="none" stroke="#f2c14e" stroke-width="3"/>
+   <g fill="#f2c14e" opacity=".9" id="glyphs"></g>
+   <!-- painted scenes -->
+   <g opacity=".75"><rect x="40" y="130" width="250" height="160" fill="#c9a96a" stroke="#3a2a18" stroke-width="4"/>
+    <path d="M60 260 q40 -30 80 0 t80 0 t50 0" stroke="#2b5fae" stroke-width="10" fill="none"/>
+    <path d="M90 240 h60 l-10 14 h-40z" fill="#6b4316"/><line x1="120" y1="240" x2="120" y2="196" stroke="#6b4316" stroke-width="3"/><path d="M121 198 l26 30 h-26z" fill="#e8d3a3"/>
+    <circle cx="240" cy="170" r="18" fill="#d9472b"/></g>
+   <g opacity=".75"><rect x="670" y="130" width="250" height="160" fill="#c9a96a" stroke="#3a2a18" stroke-width="4"/>
+    <g fill="#14110d"><rect x="700" y="190" width="14" height="70"/><circle cx="707" cy="182" r="10"/><rect x="740" y="200" width="14" height="60"/><circle cx="747" cy="192" r="9"/></g>
+    <path d="M790 260 l20 -60 l20 60z M840 260 l16 -44 l16 44z" fill="#6b4316"/><circle cx="880" cy="165" r="16" fill="#f2c14e"/></g>
+   <!-- door -->
+   <rect x="380" y="120" width="200" height="262" fill="#2a1d0f" stroke="#000" stroke-width="6"/>
+   <rect x="392" y="132" width="176" height="250" fill="#3a2a18"/>
+   <path d="M380 120 L480 96 L580 120" fill="#5a4222" stroke="#000" stroke-width="5"/>
+   <text x="480" y="116" text-anchor="middle" font-family="Cinzel,serif" font-size="13" fill="#f2c14e">SEALED</text>
+   <!-- torches -->
+   <g id="torchL"><rect x="330" y="180" width="10" height="50" fill="#3a2a18"/><ellipse cx="335" cy="172" rx="12" ry="18" fill="#ff9a2e"/><ellipse cx="335" cy="176" rx="6" ry="10" fill="#ffe27a"/></g>
+   <g id="torchR"><rect x="620" y="180" width="10" height="50" fill="#3a2a18"/><ellipse cx="625" cy="172" rx="12" ry="18" fill="#ff9a2e"/><ellipse cx="625" cy="176" rx="6" ry="10" fill="#ffe27a"/></g>
+   <g id="sand" opacity="0"><rect x="476" y="100" width="3" height="280" fill="#c9a96a"/><ellipse cx="478" cy="384" rx="30" ry="6" fill="#c9a96a"/></g>
+  </svg>
+  <div id="seals"></div>
+  <div id="objs"></div>
+  <div id="dark"></div>
+ </div>
+ <button class="btn alt" id="brace" type="button">HOLD TO BRACE</button>
+ <div class="esc-note" id="eNote">Drag objects to search under them. Drag an amulet onto the seal with the same symbol.</div>
+</section>
+
+<!-- ========== PUZZLE ========== -->
+<style>
+#puzzle{background:linear-gradient(#1a140e,#0e0b08)}
+#pboard{position:absolute;left:24px;top:62px;width:500px;height:400px;background:#2a1d0f;border:4px solid #000;box-shadow:0 6px 0 #000}
+.slot{position:absolute;width:100px;height:100px;border:1px dashed #c9a96a55}
+.tile{position:absolute;width:100px;height:100px;touch-action:none;cursor:grab;border:2px solid #000;box-shadow:0 4px 6px #000a;transition:transform .15s;user-select:none;-webkit-user-select:none}
+.tile svg{width:100%;height:100%;display:block;pointer-events:none}
+.tile.drag{z-index:30;cursor:grabbing;transition:none}
+.tile.set{border-color:transparent;box-shadow:none;cursor:default}
+.tile.new{animation:pop .5s}
+@keyframes pop{0%{transform:scale(.3)}70%{transform:scale(1.1)}}
+#tray{position:absolute;left:548px;top:62px;width:390px;height:300px;border:3px dashed #c9a96a88;border-radius:12px}
+#tray .lbl{position:absolute;left:10px;top:6px;color:var(--dim);font-size:13px}
+.pctrl{position:absolute;left:548px;top:376px;width:390px;display:grid;gap:8px}
+.pctrl p{margin:0;color:var(--sand);font-size:15px}
+.rot{position:absolute;right:-12px;top:-12px;width:30px;height:30px;border-radius:50%;background:var(--gold);border:2px solid #000;color:#000;font-weight:900;display:grid;place-items:center;font-size:16px;pointer-events:auto}
+</style>
+<section class="scr" id="puzzle">
+ <div class="top"><span class="t">The Broken Wall</span><span class="role" id="pRole"></span><span class="pill" id="pCount">Pieces 0/20</span><span class="pill" id="pTime">0:00</span></div>
+ <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="mural" viewBox="0 0 500 400">
+  <linearGradient id="msky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#173a73"/><stop offset="1" stop-color="#5b8fd6"/></linearGradient>
+  <rect width="500" height="400" fill="url(#msky)"/>
+  <g stroke="#f2c14e" stroke-width="3" stroke-linecap="round"><line x1="250" y1="60" x2="250" y2="140"/><line x1="220" y1="56" x2="180" y2="130"/><line x1="280" y1="56" x2="320" y2="130"/><line x1="205" y1="40" x2="140" y2="100"/><line x1="295" y1="40" x2="360" y2="100"/></g>
+  <g fill="#f2c14e"><circle cx="250" cy="30" r="34"/><circle cx="250" cy="144" r="6"/><circle cx="178" cy="134" r="6"/><circle cx="322" cy="134" r="6"/><circle cx="137" cy="103" r="6"/><circle cx="363" cy="103" r="6"/></g>
+  <path d="M0 210 L40 120 L80 150 L120 100 L140 210Z" fill="#c98a4a"/><path d="M40 120 L60 210 M120 100 L110 210" stroke="#8a5a2b" stroke-width="3"/>
+  <rect x="66" y="170" width="18" height="40" rx="9" fill="#2a1d0f"/>
+  <g fill="#e8d3a3" stroke="#3a2a18" stroke-width="3"><rect x="330" y="110" width="160" height="16"/>
+   <rect x="340" y="126" width="18" height="84"/><rect x="372" y="126" width="18" height="84"/><rect x="404" y="126" width="18" height="84"/><rect x="436" y="126" width="18" height="84"/><rect x="468" y="126" width="18" height="84"/></g>
+  <g fill="#d9472b"><rect x="340" y="140" width="18" height="6"/><rect x="404" y="140" width="18" height="6"/><rect x="468" y="140" width="18" height="6"/></g>
+  <rect y="210" width="500" height="70" fill="#d8b878"/>
+  <g fill="#2f7a3a"><path d="M180 210 q4 -40 2 -60" stroke="#6b4316" stroke-width="5" fill="none"/><ellipse cx="170" cy="150" rx="22" ry="8"/><ellipse cx="196" cy="150" rx="22" ry="8"/><ellipse cx="183" cy="142" rx="10" ry="16"/>
+   <path d="M300 210 q-3 -34 0 -50" stroke="#6b4316" stroke-width="5" fill="none"/><ellipse cx="290" cy="160" rx="20" ry="7"/><ellipse cx="312" cy="160" rx="20" ry="7"/></g>
+  <path d="M0 280 Q125 255 250 285 T500 280 V340 H0Z" fill="#2b5fae"/>
+  <path d="M20 300 q40 -10 80 0 M160 312 q40 -10 80 0 M330 300 q40 -10 80 0" stroke="#9cc3ff" stroke-width="3" fill="none"/>
+  <path d="M110 300 h110 l-18 22 h-74z" fill="#8a5a2b" stroke="#000" stroke-width="3"/><line x1="165" y1="300" x2="165" y2="236" stroke="#3a2a18" stroke-width="4"/><path d="M167 240 l44 52 h-44z" fill="#fff4dc" stroke="#000" stroke-width="2"/>
+  <g fill="#14110d"><circle cx="140" cy="292" r="6"/><rect x="136" y="292" width="8" height="10"/><circle cx="196" cy="292" r="6"/><rect x="192" y="292" width="8" height="10"/></g>
+  <path d="M420 300 q-6 -16 -24 -14 q-14 2 -22 14z" fill="#3a7a2a"/><circle cx="430" cy="296" r="5" fill="#3a7a2a"/>
+  <rect y="340" width="500" height="60" fill="#c9a96a"/><rect y="340" width="500" height="60" fill="none" stroke="#6b4316" stroke-width="4"/>
+  <g fill="#6b4316"><path d="M30 352 v36 M24 360 h12"/><circle cx="30" cy="356" r="6" fill="none" stroke="#6b4316" stroke-width="3"/>
+   <path d="M70 370 q14 -14 28 0 q-14 14 -28 0z"/><circle cx="84" cy="370" r="4" fill="#c9a96a"/>
+   <path d="M130 386 l16 -30 l16 30z"/><rect x="190" y="356" width="10" height="30"/><rect x="186" y="352" width="18" height="6"/>
+   <ellipse cx="250" cy="370" rx="18" ry="12"/><path d="M232 370 h-10 M268 370 h10 M240 358 l-6 -6 M260 358 l6 -6" stroke="#6b4316" stroke-width="3"/>
+   <path d="M300 388 q10 -40 30 -40" fill="none" stroke="#6b4316" stroke-width="4"/><path d="M360 352 l12 18 l-12 18 l-12 -18z"/>
+   <circle cx="420" cy="370" r="14" fill="none" stroke="#6b4316" stroke-width="4"/><circle cx="420" cy="370" r="4"/><path d="M460 352 v36 h18" fill="none" stroke="#6b4316" stroke-width="4"/></g>
+ </symbol></defs></svg>
+ <div id="pboard"></div>
+ <div id="tray"><span class="lbl">Pieces you've won land here. Tap a piece's &#8635; to turn it.</span></div>
+ <div class="pctrl"><p id="pMsg">Answer a question to win the first piece.</p><button class="btn" id="pAsk" type="button">WIN A PIECE: NEXT QUESTION &#9658;</button></div>
+</section>
+
+<!-- ========== CHESS ========== -->
+<style>
+#chess{background:radial-gradient(90% 90% at 30% 50%,#2a2118,#0b0907)}
+#board{position:absolute;left:26px;top:58px;width:464px;height:464px;display:grid;grid-template-columns:repeat(8,1fr);border:6px solid #000;box-shadow:0 6px 0 #000,0 0 0 9px #f2c14e33}
+.sq{position:relative;display:grid;place-items:center;font-size:44px;line-height:1;border:0;padding:0;user-select:none;-webkit-user-select:none}
+.sq.l{background:#d8c8a4}.sq.d{background:#7a5530}
+.sq.last{box-shadow:inset 0 0 0 100px #f2c14e55}
+.sq.sel{box-shadow:inset 0 0 0 4px #2b5fae,inset 0 0 0 100px #2b5fae44}
+.sq.chk{box-shadow:inset 0 0 0 100px #d9472b88}
+.sq.hint{box-shadow:inset 0 0 0 5px #3fae5a,inset 0 0 0 100px #3fae5a44}
+.sq .dot{position:absolute;width:16px;height:16px;border-radius:50%;background:#1b1206aa}
+.sq .ring{position:absolute;inset:3px;border-radius:50%;border:4px solid #1b1206aa}
+.sq .co{position:absolute;left:3px;bottom:1px;font-size:10px;font-weight:700;opacity:.6;color:#1b1206}
+.pw{color:#ffcf3a;-webkit-text-stroke:2px #1b1206;text-shadow:0 2px 0 #000}
+.pb{color:#1b1206;-webkit-text-stroke:1.2px #e8d3a3;text-shadow:0 2px 0 #0008}
+.cside{position:absolute;left:516px;top:58px;width:420px;display:grid;gap:10px}
+.opp{display:flex;gap:12px;align-items:center;background:#000a;border:2px solid #f2c14e55;border-radius:12px;padding:8px 12px}
+.opp .nm{font-family:Cinzel,serif;color:var(--gold);font-size:19px;line-height:1.1}
+.opp .elo{font-size:28px;font-weight:700;font-variant-numeric:tabular-nums}
+.cstat{background:#000a;border-radius:12px;padding:8px 12px;min-height:66px;font-size:16px}
+.cbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tok{display:flex;gap:6px;align-items:center;font-size:15px;color:var(--sand)}
+.tok i{display:inline-block;width:20px;height:20px;border-radius:50%;background:var(--gold);border:2px solid #000}
+.moves{background:#0008;border-radius:10px;padding:6px 10px;font-size:13px;color:var(--dim);height:64px;overflow:auto;font-variant-numeric:tabular-nums}
+</style>
+<section class="scr" id="chess">
+ <div class="top"><span class="t">The Pharaoh's Board</span><span class="role" id="cRole"></span><span class="pill" id="cQ">Questions 0/20</span><span class="pill" id="cTime">0:00</span></div>
+ <div id="board" role="grid" aria-label="Chess board"></div>
+ <div class="cside">
+  <div class="opp"><svg width="54" height="54" viewBox="0 0 54 54" aria-hidden="true"><path d="M8 50 L12 18 L27 6 L42 18 L46 50Z" fill="#2b5fae" stroke="#000" stroke-width="3"/><path d="M12 18 L27 26 L42 18" stroke="#f2c14e" stroke-width="4" fill="none"/><circle cx="27" cy="34" r="7" fill="#f2c14e"/></svg>
+   <div><div class="nm" id="oppName">Pharaoh</div><div class="elo"><span id="oppElo">1200</span> <span style="font-size:14px;color:var(--dim)">rating</span></div><div style="font-size:12px;color:var(--dim)" id="engLbl">engine loading…</div></div></div>
+  <div class="cstat" id="cStat">You play the gold pieces. Tap a piece, then tap where it goes.</div>
+  <div class="tok" id="tokens"></div>
+  <div class="cbtns">
+   <button class="btn" id="cAsk" type="button">NEXT QUESTION</button>
+   <button class="btn lap" id="cHint" type="button">HINT (1 token)</button>
+   <button class="btn alt" id="cUndo" type="button">TAKE BACK (1 token)</button>
+   <button class="btn alt" id="cNew" type="button">NEW OPPONENT</button>
+  </div>
+  <div class="moves" id="moves"></div>
+ </div>
+</section>
+
+<!-- ========== END ========== -->
+<style>
+#end{padding:22px 40px;overflow:auto}
+#end h2{margin:0;color:var(--gold);font-size:34px}
+.res{font-size:20px;margin:8px 0}
+.sendrow{display:flex;gap:10px;align-items:center;font-size:16px;margin:4px 0;flex-wrap:wrap}
+.sendrow a{color:#9cc3ff}
+.code{font-family:ui-monospace,Menlo,monospace;background:#000;border:1px solid var(--gold);border-radius:6px;padding:1px 8px;color:var(--gold)}
+</style>
+<section class="scr" id="end"></section>
+
+<!-- ========== GARY ========== -->
+<svg id="gary" viewBox="0 0 120 300" aria-hidden="true" style="position:absolute;width:120px;height:300px;z-index:26;pointer-events:none;opacity:0;left:0;top:0">
+ <path d="M60 4 l8 22 l14 -10 l-4 26 a24 24 0 1 1 -36 0 l-4 -26 l14 10z" fill="#000"/>
+ <path d="M30 78 q30 -14 60 0 l14 90 q-6 8 -14 4 l-6 -50 l-2 170 h-18 l-4 -110 l-4 110 h-18 l-2 -170 l-6 50 q-8 4 -14 -4z" fill="#000"/>
+</svg>
+
+<div class="toast" id="toast"></div>
+<button class="fsb" id="fsb" type="button">FULL SCREEN</button>
+</div></div>
+<div id="rotate"><div><div style="font-size:60px">&#8635;</div>Turn your phone sideways to play.</div></div>
+
+<script>
+{
+/* ================= SETTINGS ================= */
+const FORM_ID="SAMPLE-CLASS-FORM";
+const F={last:"entry.1000001",first:"entry.1000002",sec:"entry.1000003",score:"entry.1000004",result:"entry.1000005"};
+const SECTIONS=["A","B","C","D","E"];
+const GAME_NAME="Egypt 5.3 Part 1";
+const ROLES={escape:["Torchbearer","Searcher","Scribe","Seal Keeper"],puzzle:["Reader","Builder","Checker","Scribe"],chess:["Strategist","Scout","Scribe","Token Keeper"]};
+
+/* ================= 20 QUESTIONS (answer first; positions are scrambled in play) ================= */
+const QS=[
+{q:"After about 2200 B.C., why did disorder and violence sweep through Egypt?",o:["The pharaohs weakened and nobles fought for control", "The Hyksos crossed the desert and seized the land", "Floods destroyed the farms along the Nile River", "The priests closed the temples and took the land"],why:"About 2200 B.C. the pharaohs in Memphis lost power, and nobles fought to rule Egypt."},
+{q:"To which city did the new Middle Kingdom pharaohs move the capital?",o:["Thebes", "Memphis", "Akhetaton", "Karnak"],why:"A new line of pharaohs took over and moved the capital south to Thebes."},
+{q:"In the Middle Kingdom, what was tribute?",o:["Forced payments from the peoples Egypt conquered", "Gifts that Egypt traded to the Phoenicians for wood", "Taxes the priests paid to the pharaoh each year", "Rewards the pharaoh gave soldiers after a battle"],why:"Pharaohs made conquered peoples pay tribute, a forced payment."},
+{q:"What did Middle Kingdom pharaohs do to grow more crops?",o:["Added thousands of acres to the farmland", "Made the Nubians send grain as tribute", "Moved farmers from the delta to Thebes", "Planted new crops brought from Arabia"],why:"They farmed thousands more acres to grow more food."},
+{q:"What did the canal between the Nile River and the Red Sea allow Egyptians to do?",o:["Ship goods to ports in Arabia and East Africa", "Water the thousands of acres of new farmland", "Move their armies north into present-day Syria", "Carry stone from Thebes to the Valley of the Kings"],why:"The canal let traders ship goods south through the Red Sea to Arabia and East Africa."},
+{q:"What did Middle Kingdom tomb paintings show?",o:["Stories of the deities and scenes of daily life", "Maps of trade routes to Arabia and East Africa", "Lists of every pharaoh and how long each ruled", "Battles between the Egyptians and the Hyksos"],why:"Tomb paintings showed stories of the gods and scenes of daily life."},
+{q:"How did Middle Kingdom sculptors show the pharaohs in their statues?",o:["As ordinary humans rather than as gods", "As gods with the heads of sacred animals", "As giant warriors riding in their chariots", "As young boys guided by priests and nobles"],why:"Statues showed pharaohs as regular people, not gods."},
+{q:"Instead of building pyramids, where did Middle Kingdom pharaohs have their tombs made?",o:["Cut into limestone cliffs west of the Nile", "Dug beneath the great temple at Karnak", "Built on islands in the marshy Nile delta", "Carved into the hills around Memphis"],why:"Pharaohs had tombs carved into cliffs west of the Nile, in what became the Valley of the Kings."},
+{q:"What gave the Hyksos an advantage over Egyptian soldiers?",o:["Horse-drawn chariots and bronze and iron weapons", "Huge armies trained by generals from Nubia", "Warships that sailed up the Nile from the sea", "Secret help from nobles inside Egypt's cities"],why:"The Hyksos fought from horse-drawn chariots with strong bronze and iron weapons."},
+{q:"While the Hyksos ruled Egypt, how did they treat Egyptian ways of life?",o:["They borrowed some customs but stayed separate", "They banned the customs and the old Egyptian gods", "They married into Egyptian families right away", "They took on every custom and became Egyptian"],why:"The Hyksos picked up some Egyptian ways but kept apart from Egyptians."},
+{q:"How were the Egyptians finally able to defeat the Hyksos?",o:["They learned to use Hyksos chariots and weapons", "They paid the Hyksos kings gold to leave Egypt", "They built a long wall to block the desert route", "They joined with the Hittites to attack together"],why:"Egyptians learned to drive chariots and use Hyksos weapons. Then Ahmose built an army and pushed the Hyksos out."},
+{q:"Who drove the Hyksos out of Egypt around 1550 B.C. and founded a new dynasty?",o:["Ahmose", "Ramses", "Thutmose", "Akhenaton"],why:"About 1550 B.C. Prince Ahmose raised an army, drove out the Hyksos and started a new dynasty."},
+{q:"After her husband died, for whom did Hatshepsut rule as pharaoh?",o:["Her young nephew", "Her elderly father", "Her infant daughter", "Her older brother"],why:"When her husband died, Hatshepsut made herself pharaoh, ruling for her young nephew."},
+{q:"Why did Hatshepsut dress in a male pharaoh's clothes and wear a false beard?",o:["So the people would accept her as pharaoh", "So enemies would think her husband still lived", "So the priests would let her into the temples", "So her nephew could never claim the throne"],why:"Pharaohs were usually sons of pharaohs, so Hatshepsut had to prove herself. She dressed as a male pharaoh so people would accept her."},
+{q:"Under Hatshepsut, what did Egyptian traders get in Arabia and East Africa?",o:["Gold, ivory, ebony wood, and incense", "Wheat, paper, copper, and tin tools", "Purple dye, wood, and fine furniture", "Horses, chariots, and bronze weapons"],why:"Traders swapped beads, metal tools and weapons for gold, ivory, ebony and incense."},
+{q:"Why did Egyptian traders travel to the Phoenicians on the Mediterranean coast?",o:["The Nile valley had few trees and Egypt needed wood", "Egypt needed iron to make weapons like the Hyksos", "The Phoenicians had the only gold mines in the region", "Egypt wanted to learn the Phoenicians' new alphabet"],why:"Egypt had few trees and needed wood for boats and furniture, so traders went to the Phoenicians."},
+{q:"How did Egyptian and Phoenician traders pay for goods?",o:["They swapped goods instead of using money", "They paid with gold and silver coins", "They used paper notes from the temples", "They paid with tribute from Nubia"],why:"Traders swapped goods for goods instead of using money."},
+{q:"In the New Kingdom, what were envoys?",o:["Representatives that rulers sent to one another", "Soldiers who guarded Egypt's borders and forts", "Traders who sailed to Lebanon to buy wood", "Priests who ran the temple workshops"],why:"Pharaohs and other rulers sent envoys, or representatives, to stay close."},
+{q:"Why does the reading call the New Kingdom's ties with other kingdoms a first in history?",o:["Nations tried working together toward common goals", "A woman ruled a large empire without any help", "Rulers traded goods without ever using money", "An empire stretched all the way to the Euphrates"],why:"It was the first time a group of nations tried to work together toward shared goals."},
+{q:"Which of these happened during the reign of Thutmose III?",o:["Egyptian armies captured nearly 350 cities", "Egypt signed a peace treaty with the Hittites", "Egypt began worshipping a single sun god", "Egypt's capital moved north to Akhetaton"],why:"Thutmose pushed Egypt's rule to the Euphrates River and took Nubia, capturing about 350 cities."}
+];
+
+/* ================= BASICS ================= */
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuffle=a=>{a=a.slice();for(let k=a.length-1;k>0;k--){const m=Math.floor(Math.random()*(k+1));[a[k],a[m]]=[a[m],a[k]]}return a};
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const PAGE_SRC="<!DOCTYPE html>\n"+document.documentElement.outerHTML;
+function toast(t,ms=2600){const e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove("on"),ms)}
+function show(id){document.querySelectorAll(".scr").forEach(s=>s.classList.toggle("on",s.id===id))}
+const mmss=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,"0")}`;
+
+/* answer positions: every spot used about equally, never the same spot twice in a row, no runs like 0,1,2 */
+function makeSeq(n){for(let t=0;t<5000;t++){const s=[];for(let b=0;b<Math.ceil(n/4);b++)s.push(...shuffle([0,1,2,3]));
+  let ok=true;for(let i=1;i<n&&ok;i++){if(s[i]===s[i-1])ok=false;else if(i>1&&s[i]-s[i-1]===s[i-1]-s[i-2]&&Math.abs(s[i]-s[i-1])===1)ok=false}
+  if(ok)return s.slice(0,n)}return [...Array(n)].map((_,i)=>[1,3,0,2][i%4])}
+
+/* ================= STATE ================= */
+const S={team:[],sec:"",game:"",order:shuffle(QS.map((_,i)=>i)),seq:makeSeq(20),qi:0,first:0,tries:0,start:0,end:0,extra:{},sent:false};
+
+/* ================= SIGN IN ================= */
+$("team").innerHTML=[0,1,2,3].map(i=>`<span style="color:var(--dim);font-weight:700">${i+1}</span><input id="l${i}" maxlength="30" autocomplete="off" aria-label="Player ${i+1} last name" placeholder="${i?"LAST name (optional)":"LAST name"}"><input id="f${i}" maxlength="30" autocomplete="off" aria-label="Player ${i+1} first name" placeholder="${i?"FIRST name (optional)":"FIRST name"}">`).join("");
+$("secs").innerHTML=SECTIONS.map(s=>`<button type="button" class="sec" data-s="${s}" aria-pressed="false">${s}</button>`).join("");
+$("secs").addEventListener("click",e=>{const b=e.target.closest(".sec");if(!b)return;S.sec=b.dataset.s;document.querySelectorAll(".sec").forEach(o=>{o.classList.toggle("on",o===b);o.setAttribute("aria-pressed",o===b)})});
+const okName=v=>/^[A-Za-zÀ-ɏ][A-Za-zÀ-ɏ' .-]*$/.test(v);
+$("go1").addEventListener("click",()=>{
+  const err=m=>{$("err").textContent=m};const team=[];
+  for(let i=0;i<4;i++){const l=$("l"+i).value.trim(),f=$("f"+i).value.trim();
+    if(!l&&!f)continue;
+    if(!l||!f)return err(`Player ${i+1}: you need BOTH names, last name first.`);
+    if(!okName(l)||!okName(f))return err(`Player ${i+1}: names can only use letters.`);
+    if(l.toLowerCase()===f.toLowerCase())return err(`Player ${i+1}: first and last name can't be the same.`);
+    team.push({last:l,first:f})}
+  if(!team.length)return err("Type at least one player: LAST name, then FIRST name.");
+  if(!S.sec)return err("Choose your section number.");
+  err("");S.team=team;
+  $("cbody").innerHTML=team.map((p,i)=>`<div>Player ${i+1}: LAST <b style="color:var(--gold)">${esc(p.last.toUpperCase())}</b>, FIRST <b style="color:var(--gold)">${esc(p.first.toUpperCase())}</b></div>`).join("")+`<div style="margin-top:6px">Section <b style="color:var(--gold)">${S.sec}</b></div><p style="color:var(--dim);font-size:16px">If a name is backwards, fix it now. Each player gets their own result.</p>`;
+  show("confirm");
+});
+$("fix").addEventListener("click",()=>show("signin"));
+$("yes").addEventListener("click",()=>show("pick"));
+document.querySelectorAll(".card").forEach(c=>c.addEventListener("click",()=>startGame(c.dataset.g)));
+
+/* roles: shuffled once, then rotate each question so everyone gets every job */
+let roleShift=0;
+function roleLine(game){
+  const names=S.team.map(p=>p.first),R=ROLES[game];
+  if(names.length===1)return `${names[0]}: you hold every role.`;
+  return R.map((r,i)=>`${r}: ${esc(names[(i+roleShift)%names.length])}`).join(" · ");
+}
+function who(role){const R=ROLES[S.game],i=R.indexOf(role),n=S.team.length;return S.team[(i+roleShift)%n].first}
+function refreshRoles(){const el={escape:"eRole",puzzle:"pRole",chess:"cRole"}[S.game];if(el)$(el).innerHTML=roleLine(S.game)}
+
+function startGame(g,R){
+  S.game=g;S.start=Date.now();
+  roleShift=Math.floor(Math.random()*4);
+  if(R){S.order=R.order;S.seq=R.seq;S.qi=R.qi;S.first=R.first;S.start=Date.now()-R.el;roleShift=R.rs||0}
+  show(g);refreshRoles();
+  ({escape:escStart,puzzle:puzStart,chess:chessStart})[g](R&&R.g);save();
+  garyMaybe();
+  clockTick();
+}
+function clockTick(){if(S.end)return;const s=(Date.now()-S.start)/1000;
+  if(S.game==="puzzle")$("pTime").textContent=mmss(s);if(S.game==="chess")$("cTime").textContent=mmss(s);
+  if(S.game==="escape")escTick();
+  if(++clockTick.n%20===0)save();
+  setTimeout(clockTick,250)}clockTick.n=0;
+
+/* ================= QUESTION BOX ================= */
+let qOpen=false;
+function ask(done){
+  if(qOpen||S.qi>=20)return;qOpen=true;
+  const n=S.qi,q=QS[S.order[n]],ans=q.o[0],rest=shuffle(q.o.slice(1));rest.splice(S.seq[n],0,ans);
+  const R=ROLES[S.game];let wrong=0;
+  const reader=S.team.length>1?`${esc(who(R[2]))} reads it aloud. Everyone talks it over. ${esc(who(R[3]))} taps the answer.`:"Read it carefully, then tap your answer.";
+  const draw=(msg)=>{$("qbox").innerHTML=`<p class="qh"><span>QUESTION ${n+1} OF 20</span><span>${S.first} right on the first try</span></p><p class="qr">${reader}</p><p class="qq">${esc(q.q)}</p>
+   <div class="opts">${rest.map((o,i)=>`<button class="opt" type="button" data-i="${i}"><b>${i+1}</b><span>${esc(o)}</span></button>`).join("")}</div>${msg||""}`;
+   $("qbox").querySelectorAll(".opt").forEach(b=>b.addEventListener("click",()=>pick(+b.dataset.i)))};
+  const tried=new Set();
+  function pick(i){
+    if(tried.has(i))return;
+    const b=$("qbox").querySelector(`.opt[data-i="${i}"]`);
+    if(rest[i]===ans){b.classList.add("yes");if(!wrong)S.first++;S.qi++;setTimeout(save,700);
+      document.removeEventListener("keydown",key);
+      setTimeout(()=>{$("qwrap").classList.remove("on");qOpen=false;roleShift++;refreshRoles();done&&done(!wrong);if(S.qi===20)allAnswered()},wrong?400:650);
+    }else{wrong++;tried.add(i);b.classList.add("no");b.disabled=true;
+      if(wrong===1){const box=document.createElement("div");box.className="why";box.innerHTML=`<b>Not quite. The reading says:</b> ${esc(q.why)} <br><b>Try again.</b>`;$("qbox").appendChild(box)}}
+  }
+  function key(e){if(e.key>="1"&&e.key<="4")pick(+e.key-1)}
+  document.addEventListener("keydown",key);
+  draw();$("qwrap").classList.add("on");$("qbox").scrollTop=0;
+}
+
+/* ================= RESULTS: sent in the background, one row per player ================= */
+/* check code: 5 digits from LAST|FIRST|score|game. Recompute with the same formula to spot edited scores. */
+function check(p){const s=`${p.last.trim()}|${p.first.trim()}|${S.first}|osiris`;let h=7;for(const ch of s)h=(h*31+ch.codePointAt(0))%99991;return String(h)}
+function resultText(p){return `${GAME_NAME} ${({escape:"Sealed Tomb",puzzle:"Broken Wall",chess:"Pharaoh's Board"})[S.game]}: ${S.first}/20 first try, time ${mmss((S.end-S.start)/1000)}${S.extra.txt?", "+S.extra.txt:""}${S.team.length>1?", team of "+S.team.length:""} · check ${check(p)}`}
+function params(p){const u=new URLSearchParams();u.set(F.last,p.last);u.set(F.first,p.first);u.set(F.sec,S.sec);u.set(F.score,String(S.first));u.set(F.result,resultText(p));return u}
+function sendOne(p){
+  const body=params(p),url=`https://docs.google.com/forms/d/e/${FORM_ID}/formResponse`;
+  return fetch(url,{method:"POST",mode:"no-cors",body}).then(()=>true).catch(()=>{
+    try{const fr=document.createElement("iframe");fr.name="gf"+Math.random().toString(36).slice(2);fr.style.display="none";document.body.appendChild(fr);
+      const f=document.createElement("form");f.method="POST";f.action=url;f.target=fr.name;
+      body.forEach((v,k)=>{const i=document.createElement("input");i.type="hidden";i.name=k;i.value=v;f.appendChild(i)});document.body.appendChild(f);f.submit();return true}catch(e){return false}});
+}
+function backupLink(p){const u=params(p);u.set("usp","pp_url");return `https://docs.google.com/forms/d/e/${FORM_ID}/viewform?${u.toString()}`}
+function allAnswered(){
+  if(S.game!=="chess"||S.sent)return;S.sent=true;S.end=Date.now();
+  toast("All 20 answered! Your results are on their way. Keep playing if you like.",4200);chessExtra();sendAllChess();
+}
+S.stat=[];S.links=[];
+const statTxt=i=>S.stat[i]==="practice"?"practice round: not sent (your first score already counts)":S.stat[i]===undefined?"sending…":S.stat[i]?"✓ sent":"didn't send. Use the backup link.";
+function rowsHTML(){return S.team.map((p,i)=>`<div class="sendrow"><b>${esc(p.first)} ${esc(p.last)}</b> <span id="ss${i}">${statTxt(i)}</span> <span class="code">check ${check(p)}</span> <a href="${esc(S.links[i])}" target="_blank" rel="noopener">backup: open the form</a></div>`).join("")}
+function sendAll(showEnd){
+  clearSave();S.links=S.team.map(backupLink);
+  if(S.practice){S.team.forEach((p,i)=>S.stat[i]="practice");if(showEnd)renderEnd();return}
+  if(showEnd)renderEnd();
+  S.team.forEach((p,i)=>sendOne(p).then(ok=>{S.stat[i]=ok;const e=$("ss"+i);if(e)e.textContent=statTxt(i)}));
+}
+function renderEnd(){
+  show("end");const t=(S.end-S.start)/1000;
+  const title={escape:S.extra.escaped?"You escaped the tomb!":"The tomb is open",puzzle:"The wall stands again!",chess:"The Pharaoh's Board"}[S.game];
+  $("end").innerHTML=`<h2>${title}</h2><p class="res">Right on the first try: <b style="color:var(--gold)">${S.first} of 20</b> · Time: ${mmss(t)}${S.extra.txt?" · "+esc(S.extra.txt):""}</p>
+   <p style="color:var(--dim);margin:4px 0 10px">Your results are sent automatically, one for each player. If one says it didn't send, use that player's backup link and press Submit.</p>${rowsHTML()}
+   <div style="display:flex;gap:10px;margin-top:14px"><button class="btn alt" id="again" type="button">PLAY ANOTHER TRIAL (no new score)</button></div>`;
+  $("again").addEventListener("click",()=>{try{sessionStorage.setItem("g53p1_practice",JSON.stringify({team:S.team,sec:S.sec}));localStorage.removeItem(SAVEKEY)}catch(e){}location.reload()});
+}
+
+/* ================= GARY ================= */
+/* Some loads: one glimpse of a shadow, somewhere, sometime. Other loads: nothing. */
+function garyMaybe(){
+  if(Math.random()>0.38)return;
+  const delay=rnd(12,540)*1000;
+  setTimeout(()=>{
+    if(S.end&&S.game!=="chess")return;
+    const gEl=$("gary"),mode=Math.floor(Math.random()*3),h=rnd(170,320),w=h*.4,y=rnd(40,540-h-10),x=rnd(20,940-w);
+    gEl.style.width=w+"px";gEl.style.height=h+"px";gEl.style.top=y+"px";gEl.style.transition="none";
+    const op=rnd(.16,.32),dur=rnd(1200,3200);
+    if(mode===0||still){gEl.style.left=x+"px";gEl.style.opacity=0;requestAnimationFrame(()=>{gEl.style.transition=`opacity ${dur/3}ms`;gEl.style.opacity=op;setTimeout(()=>{gEl.style.opacity=0},dur)})}
+    else{const fromL=Math.random()<.5,a=fromL?-w:960,b=fromL?960:-w;gEl.style.left=a+"px";gEl.style.opacity=op;gEl.style.transform=fromL?"":"scaleX(-1)";
+      requestAnimationFrame(()=>requestAnimationFrame(()=>{gEl.style.transition=`left ${dur}ms linear`;gEl.style.left=(mode===1?b:x)+"px";setTimeout(()=>{gEl.style.transition="opacity .4s";gEl.style.opacity=0},dur)}))}
+  },delay);
+}
+
+/* ================= DRAG HELPER (mouse + touch, stage-scaled) ================= */
+let SCALE=1;
+function stageXY(e){const r=$("stage").getBoundingClientRect();return {x:(e.clientX-r.left)/SCALE,y:(e.clientY-r.top)/SCALE}}
+function draggable(el,{down,move,up}){
+  el.addEventListener("pointerdown",e=>{if(e.button>0)return;if(down&&down(e)===false)return;e.preventDefault();
+    const p0=stageXY(e),ox=el.offsetLeft,oy=el.offsetTop;el.classList.add("drag");try{el.setPointerCapture(e.pointerId)}catch(_){}
+    const mv=ev=>{const p=stageXY(ev);move(ox+p.x-p0.x,oy+p.y-p0.y,p,ev)};
+    const fin=ev=>{el.classList.remove("drag");el.removeEventListener("pointermove",mv);el.removeEventListener("pointerup",fin);el.removeEventListener("pointercancel",fin);up&&up(stageXY(ev),ev)};
+    el.addEventListener("pointermove",mv);el.addEventListener("pointerup",fin);el.addEventListener("pointercancel",fin)})}
+
+/* ================= ESCAPE ROOM ================= */
+const SYMS={
+ ankh:`<path d="M16 30V14M8 18h16" stroke="#1b1206" stroke-width="4"/><ellipse cx="16" cy="8" rx="5" ry="6" fill="none" stroke="#1b1206" stroke-width="4"/>`,
+ eye:`<path d="M2 16q14 -14 28 0q-14 14 -28 0z" fill="none" stroke="#1b1206" stroke-width="3"/><circle cx="16" cy="16" r="4" fill="#1b1206"/><path d="M14 20l-4 9" stroke="#1b1206" stroke-width="3"/>`,
+ scarab:`<ellipse cx="16" cy="18" rx="8" ry="10" fill="#1b1206"/><circle cx="16" cy="6" r="4" fill="#1b1206"/><path d="M8 14l-6-4M24 14l6-4M8 22l-6 4M24 22l6 4" stroke="#1b1206" stroke-width="3"/>`,
+ sun:`<circle cx="16" cy="16" r="7" fill="#1b1206"/><path d="M16 1v6M16 25v6M1 16h6M25 16h6M5 5l4 4M23 23l4 4M27 5l-4 4M9 23l-4 4" stroke="#1b1206" stroke-width="3"/>`,
+ feather:`<path d="M10 30q2-20 12-28q4 14-8 24z" fill="#1b1206"/><path d="M12 28l8-20" stroke="#e8d3a3" stroke-width="1.5"/>`};
+const SYMK=Object.keys(SYMS);
+const OBJ=[
+ {k:"lid",w:200,h:62,heavy:true,svg:`<svg viewBox="0 0 200 62"><path d="M6 56 Q100 -10 194 56Z" fill="#7a6a55" stroke="#000" stroke-width="4"/><path d="M60 40h80M80 28h40" stroke="#5a4a35" stroke-width="4"/><circle cx="100" cy="30" r="8" fill="#f2c14e"/></svg>`},
+ {k:"block",w:120,h:80,heavy:true,svg:`<svg viewBox="0 0 120 80"><rect x="3" y="3" width="114" height="74" fill="#9a7a4a" stroke="#000" stroke-width="4"/><path d="M20 20h30M70 50h30" stroke="#6b5230" stroke-width="4"/></svg>`},
+ {k:"jar",w:62,h:92,svg:`<svg viewBox="0 0 62 92"><path d="M18 4h26v10q16 8 14 34q-2 30 -27 40q-25 -10 -27 -40q-2 -26 14 -34z" fill="#c0703a" stroke="#000" stroke-width="4"/><path d="M8 40h46" stroke="#2b5fae" stroke-width="6"/></svg>`},
+ {k:"chest",w:110,h:76,svg:`<svg viewBox="0 0 110 76"><rect x="4" y="22" width="102" height="50" fill="#8a5a2b" stroke="#000" stroke-width="4"/><path d="M4 22q51 -30 102 0" fill="#a8703a" stroke="#000" stroke-width="4"/><rect x="47" y="34" width="16" height="16" fill="#f2c14e" stroke="#000" stroke-width="3"/></svg>`},
+ {k:"basket",w:84,h:60,svg:`<svg viewBox="0 0 84 60"><path d="M4 14h76l-8 42h-60z" fill="#c9a96a" stroke="#000" stroke-width="4"/><path d="M10 26h64M12 38h60M24 14v42M42 14v42M60 14v42" stroke="#8a6a35" stroke-width="3"/></svg>`},
+ {k:"statue",w:58,h:120,svg:`<svg viewBox="0 0 58 120"><rect x="6" y="100" width="46" height="16" fill="#5a4a35" stroke="#000" stroke-width="4"/><path d="M14 100v-56h30v56z" fill="#2b2620" stroke="#000" stroke-width="4"/><path d="M12 44l17-30l17 30z" fill="#2b5fae" stroke="#000" stroke-width="4"/><circle cx="29" cy="30" r="8" fill="#2b2620"/></svg>`},
+ {k:"mat",w:150,h:34,svg:`<svg viewBox="0 0 150 34"><rect x="3" y="3" width="144" height="28" rx="4" fill="#b2482b" stroke="#000" stroke-width="4"/><path d="M20 17h110" stroke="#f2c14e" stroke-width="4" stroke-dasharray="10 8"/></svg>`},
+ {k:"table",w:120,h:66,svg:`<svg viewBox="0 0 120 66"><rect x="4" y="10" width="112" height="12" fill="#6b4316" stroke="#000" stroke-width="4"/><path d="M16 22v40M104 22v40" stroke="#000" stroke-width="8"/><circle cx="40" cy="6" r="7" fill="#d9472b"/><circle cx="58" cy="6" r="7" fill="#3a7a2a"/><circle cx="76" cy="6" r="7" fill="#f2c14e"/></svg>`},
+ {k:"shield",w:66,h:86,svg:`<svg viewBox="0 0 66 86"><path d="M6 6h54v44q0 24 -27 32q-27 -8 -27 -32z" fill="#e8d3a3" stroke="#000" stroke-width="4"/><path d="M20 24h26M20 40h26" stroke="#8a5a2b" stroke-width="5"/></svg>`},
+ {k:"scrolls",w:96,h:56,svg:`<svg viewBox="0 0 96 56"><g fill="#efdcae" stroke="#000" stroke-width="3"><rect x="6" y="30" width="80" height="20" rx="10"/><rect x="10" y="10" width="76" height="20" rx="10"/></g><circle cx="86" cy="40" r="6" fill="#8a5a2b"/><circle cx="84" cy="20" r="6" fill="#8a5a2b"/></svg>`}];
+const SLOTS=[[60,400],[230,430],[400,440],[560,420],[720,440],[840,400],[150,320],[780,320],[640,330],[300,330]];
+const SEALPOS=[[453,150],[410,215],[496,215],[425,285],[482,285]];
+const E={};
+function escStart(G){
+  E.left=20*60;E.over=0;E.broken=0;E.brace=false;E.last=Date.now();E.nextDark=Date.now()+rnd(45,110)*1000;E.done=false;E.sl={};E.done5=[];E.oiled=false;
+  if(G){E.left=G.left;E.over=G.over;E.oiled=G.oiled;E.sl=G.sl||{};E.done5=G.done5||[]}
+  /* glyph frieze */
+  $("glyphs").innerHTML=Array.from({length:22},(_,i)=>`<g transform="translate(${14+i*43} 62) scale(1)">${SYMS[SYMK[i%5]].replace(/#1b1206/g,"#f2c14e")}</g>`).join("");
+  /* seals in a shuffled symbol order */
+  const sym=shuffle(SYMK);E.seals=sym;
+  $("seals").innerHTML=SEALPOS.map(([x,y],i)=>`<div class="seal" id="seal${i}" style="left:${x}px;top:${y}px" data-s="${sym[i]}"><svg viewBox="0 0 32 32">${SYMS[sym[i]].replace(/#1b1206/g,"#f2c14e")}</svg></div>`).join("");
+  /* objects at shuffled spots; 5 random objects hide the amulets (the two heavy ones always hide something) */
+  const spots=shuffle(SLOTS),light=shuffle([2,3,4,5,6,7,8,9]),hide=new Set([0,1,light[0],light[1],light[2]]);
+  const amuSyms=shuffle(SYMK);let a=0;
+  $("objs").innerHTML="";
+  OBJ.forEach((o,i)=>{const [cx,by]=spots[i],x=cx-o.w/2,y=by-o.h;
+    if(hide.has(i)){const s=amuSyms[a++],am=document.createElement("div");am.className="amu";am.dataset.s=s;am.style.left=(cx-23)+"px";am.style.top=(by-o.h/2-23)+"px";
+      am.innerHTML=`<svg viewBox="0 0 46 46"><circle cx="23" cy="23" r="21" fill="#f2c14e" stroke="#000" stroke-width="3"/><g transform="translate(7 7)">${SYMS[s]}</g></svg>`;am.style.visibility="hidden";
+      $("objs").appendChild(am);amuDrag(am);o.amu=am}else o.amu=null;
+    const el=document.createElement("div");el.className="obj";el.style.cssText=`left:${x}px;top:${y}px;width:${o.w}px;height:${o.h}px`;el.innerHTML=o.svg;el.dataset.heavy=o.heavy?1:"";
+    $("objs").appendChild(el);o.el=el;o.x0=x;o.y0=y;
+    draggable(el,{down:()=>{if(o.heavy&&!E.brace){toast(`Too heavy for one person! ${S.team.length>1?"Someone press and HOLD the BRACE button":"Hold the BRACE button (or the Space key)"} while you drag.`);return false}},
+      move:(nx,ny)=>{if(o.heavy&&!E.brace)return;el.style.left=Math.max(-20,Math.min(960-o.w+20,nx))+"px";el.style.top=Math.max(110,Math.min(540-o.h,ny))+"px";
+        if(o.amu&&Math.hypot(nx-o.x0,ny-o.y0)>40&&o.amu.style.visibility==="hidden"){o.amu.style.visibility="visible";toast("Something glints underneath!")}}});
+  });
+  const bb=$("brace"),on=v=>{E.brace=v;bb.classList.toggle("on",v)};
+  bb.addEventListener("pointerdown",e=>{e.preventDefault();on(true)});["pointerup","pointercancel","pointerleave"].forEach(t=>bb.addEventListener(t,()=>on(false)));
+  addEventListener("keydown",e=>{if(e.code==="Space"&&S.game==="escape"&&!qOpen){e.preventDefault();on(true)}});addEventListener("keyup",e=>{if(e.code==="Space")on(false)});
+  /* torch follows the pointer */
+  $("room").addEventListener("pointermove",e=>{const p=stageXY(e);E.tx=p.x;E.ty=p.y});
+  E.tx=480;E.ty=300;
+  $("eNote").textContent=S.team.length>1?`${who("Torchbearer")} moves the light. ${who("Searcher")} drags objects. Heavy stones need someone holding BRACE.`:"Move the light around. Drag objects to search under them. Heavy stones need BRACE held down.";
+  toast("The door slams shut behind you. Five seals hold it closed.",3600);
+  E.done5.forEach(sy=>{const se=[...document.querySelectorAll(".seal")].find(x=>x.dataset.s===sy);if(se)se.classList.add("broken");const am=[...document.querySelectorAll(".amu")].find(x=>x.dataset.s===sy);if(am)am.remove()});
+  E.broken=E.done5.length;$("eSeals").textContent=`Seals ${E.broken}/5`;
+  if(G)toast(`Welcome back! ${E.broken} seal${E.broken===1?"":"s"} already broken.`,3000);
+  escLight();
+}
+function escLight(){
+  if(S.game!=="escape"||E.done)return;
+  const d=$("dark"),fl=still?0:Math.sin(Date.now()/90)*6+Math.random()*8;
+  const r=(E.left<300?115:150)+fl;
+  d.style.setProperty("--x",E.tx+"px");d.style.setProperty("--y",E.ty+"px");d.style.setProperty("--r",r+"px");
+  ["torchL","torchR"].forEach(id=>{$(id).style.opacity=.75+Math.random()*.25});
+  requestAnimationFrame(escLight);
+}
+function escTick(){
+  if(E.done||S.game!=="escape")return;const now=Date.now(),dt=(now-E.last)/1000;E.last=now;
+  if(!qOpen){if(E.left>0)E.left-=dt;else E.over+=dt}
+  if(E.left<=0&&!E.oiled){E.oiled=true;E.left=180;toast(`The torch is dying… ${S.team.length>1?who("Torchbearer"):"You"} found a jar of oil. +3 minutes!`,4000)}
+  const t=Math.max(0,E.left);$("eTime").textContent=mmss(t);$("eTime").style.color=t<300?"#ff8b72":"";$("eTime").style.borderColor=t<120?"#ff8b72":"";
+  if(!qOpen&&now>E.nextDark){E.nextDark=now+rnd(50,130)*1000;$("dark").classList.add("out");toast("The torch gutters out…",1800);setTimeout(()=>$("dark").classList.remove("out"),rnd(1600,3000))}
+  $("sand").style.opacity=E.left<420?.8:0;
+}
+function amuDrag(am){
+  let hot=null;
+  draggable(am,{move:(nx,ny,p)=>{am.style.left=nx+"px";am.style.top=ny+"px";
+      hot=null;document.querySelectorAll(".seal").forEach(s=>{const r=Math.hypot(s.offsetLeft+27-(nx+23),s.offsetTop+27-(ny+23))<44&&!s.classList.contains("broken");s.classList.toggle("hot",r);if(r)hot=s})},
+    up:()=>{document.querySelectorAll(".seal").forEach(s=>s.classList.remove("hot"));if(!hot)return;
+      if(hot.dataset.s!==am.dataset.s){toast("That amulet doesn't match this seal's symbol.");return}
+      am.style.left=hot.offsetLeft+4+"px";am.style.top=hot.offsetTop+4+"px";am.style.pointerEvents="none";sealQs(hot,am,E.sl[am.dataset.s]||4)}});
+}
+function sealQs(seal,am,left){
+  if(left===0){seal.classList.add("broken");am.remove();E.broken++;E.done5=E.done5||[];E.done5.push(seal.dataset.s);delete E.sl[seal.dataset.s];save();$("eSeals").textContent=`Seals ${E.broken}/5`;
+    toast(E.broken<5?`The seal cracks! ${5-E.broken} to go.`:"The last seal shatters…",2400);if(E.broken===5)escWin();return}
+  toast(left===4?"This seal asks 4 questions.":`This seal still needs ${left} question${left>1?"s":""}.`,1500);
+  E.sl[seal.dataset.s]=left;save();const go=()=>{if(qOpen||S.qi>=20){if(S.qi<20)setTimeout(go,400);return}ask(()=>sealQs(seal,am,left-1))};setTimeout(go,500);
+}
+function escWin(){
+  E.done=true;S.end=Date.now();S.extra.escaped=true;
+  S.extra.txt=E.over>0||E.oiled?`escaped with the extra oil (${mmss(Math.max(0,E.left))} left)`:`escaped with ${mmss(E.left)} on the torch`;
+  $("dark").style.transition="opacity 2s";$("dark").style.opacity=0;
+  setTimeout(()=>{S.sent=true;sendAll(true)},2000);
+}
+
+/* ================= PUZZLE ================= */
+const P={};
+function puzStart(G){
+  P.placed=0;P.won=0;P.miss=0;P.set=[];
+  const b=$("pboard");b.innerHTML="";
+  for(let r=0;r<4;r++)for(let c=0;c<5;c++){const s=document.createElement("div");s.className="slot";s.style.left=c*100+"px";s.style.top=r*100+"px";b.appendChild(s)}
+  P.order=shuffle([...Array(20).keys()]);
+  $("pAsk").addEventListener("click",puzAsk);
+  if(G){P.order=G.order;P.miss=G.miss;const setIds=new Set(G.set);for(let k=0;k<G.won;k++){const t=puzGive();if(setIds.has(+t.dataset.id))puzSet(t,true)}$("pCount").textContent=`Pieces ${P.placed}/20`;puzMsg();toast("Welcome back! Your wall is where you left it.",2600);return}
+  $("pMsg").textContent=S.team.length>1?`${who("Reader")} presses the button. ${who("Builder")} places pieces. ${who("Checker")} looks for where each one fits.`:"Press the button to win your first piece.";
+}
+function puzAsk(){if(S.qi>=20)return;ask(()=>{puzGive();puzMsg()})}
+function puzMsg(){$("pMsg").textContent=S.qi<20?`${20-S.qi} pieces left to win. ${S.team.length>1?who("Builder")+" places, "+who("Checker")+" checks.":""}`:"All pieces won. Finish the wall!";$("pAsk").disabled=S.qi>=20}
+function puzGive(){
+  const id=P.order[P.won++],r=Math.floor(id/5),c=id%5,rot=[90,180,270][Math.floor(Math.random()*3)];
+  const t=document.createElement("div");t.className="tile new";t.dataset.id=id;t.dataset.rot=rot;
+  t.innerHTML=`<svg viewBox="${c*100} ${r*100} 100 100"><use href="#mural" xlink:href="#mural" width="500" height="400"/></svg><button class="rot" type="button" aria-label="Turn piece">&#8635;</button>`;
+  const tr=$("tray"),tx=548+14+Math.random()*(390-128),ty=62+26+Math.random()*(300-132);
+  t.style.left=tx+"px";t.style.top=ty+"px";t.style.transform=`rotate(${rot}deg)`;
+  $("puzzle").appendChild(t);
+  t.querySelector(".rot").addEventListener("pointerdown",e=>e.stopPropagation());
+  t.querySelector(".rot").addEventListener("click",e=>{e.stopPropagation();const v=(+t.dataset.rot+90)%360;t.dataset.rot=v;t.style.transform=`rotate(${v}deg)`});
+  let home={x:tx,y:ty};
+  draggable(t,{down:()=>!t.classList.contains("set"),move:(nx,ny)=>{t.style.left=nx+"px";t.style.top=ny+"px"},
+    up:()=>{const bx=24+4,by=62+4,cx=t.offsetLeft+50-bx,cy=t.offsetTop+50-by;
+      if(cx>0&&cx<500&&cy>0&&cy<400){const sc=Math.floor(cx/100),sr=Math.floor(cy/100);
+        if(sr*5+sc===id&&+t.dataset.rot===0){puzSet(t);$("pCount").textContent=`Pieces ${P.placed}/20`;save();
+          if(P.placed===20)puzWin();else toast("It fits!",900);return}
+        P.miss++;toast(+t.dataset.rot!==0&&sr*5+sc===id?"Right spot, but it's turned the wrong way.":"That piece doesn't go there.",1500)}
+      else{home={x:t.offsetLeft,y:t.offsetTop};return}
+      t.style.left=home.x+"px";t.style.top=home.y+"px"}});
+  return t;
+}
+function puzSet(t){const id=+t.dataset.id,bx=28,by=66;t.classList.add("set");t.classList.remove("new");t.dataset.rot=0;t.style.transform="rotate(0deg)";t.style.left=bx+(id%5)*100+"px";t.style.top=by+Math.floor(id/5)*100+"px";const r=t.querySelector(".rot");if(r)r.remove();P.placed++;P.set.push(id)}
+function puzWin(){
+  S.end=Date.now();S.extra.txt=`wall rebuilt, ${P.miss} wrong placements`;
+  toast("The wall of Karnak stands again!",2500);
+  setTimeout(()=>{S.sent=true;sendAll(true)},1600);
+}
+
+/* ================= CHESS ================= */
+/* board: index 0 = a8 ... 63 = h1. White uppercase (gold), black lowercase (obsidian). */
+const GLY={K:"♚",Q:"♛",R:"♜",B:"♝",N:"♞",P:"♟"};
+const VAL={p:100,n:320,b:330,r:500,q:900,k:0};
+const isW=p=>p>="A"&&p<="Z";
+const FILES="abcdefgh";const sqName=i=>FILES[i&7]+(8-(i>>3));const sqIdx=s=>(8-(+s[1]))*8+FILES.indexOf(s[0]);
+const KN=[[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]],KG=[[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]];
+const DIAG=[[-1,-1],[-1,1],[1,-1],[1,1]],ORTH=[[-1,0],[1,0],[0,-1],[0,1]];
+function startPos(){const b=Array(64).fill("");const back="rnbqkbnr";for(let c=0;c<8;c++){b[c]=back[c];b[8+c]="p";b[48+c]="P";b[56+c]=back[c].toUpperCase()}return {b,t:"w",cs:"KQkq",ep:-1,hm:0,fm:1}}
+function attacked(b,s,byW){
+  const r=s>>3,c=s&7,at=(rr,cc)=>rr>=0&&rr<8&&cc>=0&&cc<8?b[rr*8+cc]:null;
+  const P=byW?"P":"p",pr=byW?r+1:r-1;if(at(pr,c-1)===P||at(pr,c+1)===P)return true;
+  const N=byW?"N":"n",K=byW?"K":"k";for(const[dr,dc]of KN)if(at(r+dr,c+dc)===N)return true;for(const[dr,dc]of KG)if(at(r+dr,c+dc)===K)return true;
+  const ray=(dirs,set)=>{for(const[dr,dc]of dirs){let rr=r+dr,cc=c+dc;while(rr>=0&&rr<8&&cc>=0&&cc<8){const p=b[rr*8+cc];if(p){if(isW(p)===byW&&set.includes(p.toLowerCase()))return true;break}rr+=dr;cc+=dc}}return false};
+  return ray(DIAG,"bq")||ray(ORTH,"rq");
+}
+function kingSq(b,w){const k=w?"K":"k";return b.indexOf(k)}
+function inCheck(pos,w){return attacked(pos.b,kingSq(pos.b,w),!w)}
+function pseudo(pos){
+  const b=pos.b,w=pos.t==="w",mv=[];
+  for(let s=0;s<64;s++){const p=b[s];if(!p||isW(p)!==w)continue;const r=s>>3,c=s&7,lp=p.toLowerCase();
+    const add=(t,x)=>mv.push(Object.assign({f:s,t,c:b[t]},x||{}));
+    const emptyOrEnemy=t=>!b[t]||isW(b[t])!==w;
+    if(lp==="p"){const d=w?-1:1,r1=r+d,start=w?6:1,last=w?0:7;
+      const push=(t,x)=>{if((t>>3)===last)["q","r","b","n"].forEach(pr=>add(t,Object.assign({pr},x)));else add(t,x)};
+      if(r1>=0&&r1<8&&!b[r1*8+c]){push(r1*8+c);if(r===start&&!b[(r+2*d)*8+c])add((r+2*d)*8+c,{dbl:1})}
+      for(const dc of[-1,1]){const cc=c+dc;if(cc<0||cc>7||r1<0||r1>7)continue;const t=r1*8+cc;if(b[t]&&isW(b[t])!==w)push(t);else if(t===pos.ep)add(t,{epc:1,c:w?"p":"P"})}}
+    else if(lp==="n"||lp==="k"){for(const[dr,dc]of lp==="n"?KN:KG){const rr=r+dr,cc=c+dc;if(rr<0||rr>7||cc<0||cc>7)continue;const t=rr*8+cc;if(emptyOrEnemy(t))add(t)}
+      if(lp==="k"){const row=w?7:0,K=w?"K":"k",Q=w?"Q":"q";
+        if(s===row*8+4&&!inCheck(pos,w)){
+          if(pos.cs.includes(K)&&!b[row*8+5]&&!b[row*8+6]&&b[row*8+7]===(w?"R":"r")&&!attacked(b,row*8+5,!w)&&!attacked(b,row*8+6,!w))add(row*8+6,{castle:"k"});
+          if(pos.cs.includes(Q)&&!b[row*8+3]&&!b[row*8+2]&&!b[row*8+1]&&b[row*8]===(w?"R":"r")&&!attacked(b,row*8+3,!w)&&!attacked(b,row*8+2,!w))add(row*8+2,{castle:"q"})}}}
+    else{const dirs=lp==="b"?DIAG:lp==="r"?ORTH:DIAG.concat(ORTH);
+      for(const[dr,dc]of dirs){let rr=r+dr,cc=c+dc;while(rr>=0&&rr<8&&cc>=0&&cc<8){const t=rr*8+cc;if(!b[t])add(t);else{if(isW(b[t])!==w)add(t);break}rr+=dr;cc+=dc}}}
+  }
+  return mv;
+}
+function make(pos,m){
+  const b=pos.b.slice(),p=b[m.f],w=pos.t==="w";b[m.t]=m.pr?(w?m.pr.toUpperCase():m.pr):p;b[m.f]="";
+  if(m.epc)b[m.t+(w?8:-8)]="";
+  if(m.castle){const row=w?7:0;if(m.castle==="k"){b[row*8+5]=b[row*8+7];b[row*8+7]=""}else{b[row*8+3]=b[row*8];b[row*8]=""}}
+  let cs=pos.cs;if(p==="K")cs=cs.replace(/[KQ]/g,"");if(p==="k")cs=cs.replace(/[kq]/g,"");
+  const rm=(sq,ch)=>{if(m.f===sq||m.t===sq)cs=cs.replace(ch,"")};rm(63,"K");rm(56,"Q");rm(7,"k");rm(0,"q");
+  return {b,t:w?"b":"w",cs,ep:m.dbl?(m.f+m.t)/2:-1,hm:(p.toLowerCase()==="p"||m.c)?0:pos.hm+1,fm:pos.fm+(w?0:1)};
+}
+function legal(pos){const w=pos.t==="w";return pseudo(pos).filter(m=>!inCheck(make(pos,m),w))}
+function fen(pos){let s="";for(let r=0;r<8;r++){let e=0;for(let c=0;c<8;c++){const p=pos.b[r*8+c];if(!p)e++;else{if(e){s+=e;e=0}s+=p}}if(e)s+=e;if(r<7)s+="/"}
+  return `${s} ${pos.t} ${pos.cs||"-"} ${pos.ep>=0?sqName(pos.ep):"-"} ${pos.hm} ${pos.fm}`}
+const key=pos=>fen(pos).split(" ").slice(0,4).join(" ");
+/* --- backup engine (used only if the big engine can't load) --- */
+const CENT=[0,1,2,3,3,2,1,0];
+function evalB(b){let s=0;for(let i=0;i<64;i++){const p=b[i];if(!p)continue;const lp=p.toLowerCase(),r=i>>3,c=i&7;let v=VAL[lp];
+  if(lp==="n"||lp==="b")v+=(CENT[r]+CENT[c])*6;if(lp==="p")v+=(isW(p)?(6-r):(r-1))*8+(c>1&&c<6?6:0);if(lp==="q")v+=(CENT[r]+CENT[c])*2;
+  s+=isW(p)?v:-v}return s}
+const mvScore=m=>(m.c?VAL[m.c.toLowerCase()]+10:0)+(m.pr?800:0);
+function order(ms){return ms.sort((a,b)=>mvScore(b)-mvScore(a))}
+let nodes=0;
+function quiesce(pos,a,bt,d){nodes++;const sgn=pos.t==="w"?1:-1,st=evalB(pos.b)*sgn;if(st>=bt)return bt;if(a<st)a=st;if(d>4||nodes>180000)return a;
+  for(const m of order(pseudo(pos).filter(m=>m.c))){const np=make(pos,m);if(inCheck(np,pos.t==="w"))continue;const sc=-quiesce(np,-bt,-a,d+1);if(sc>=bt)return bt;if(sc>a)a=sc}return a}
+function negamax(pos,d,a,bt){if(d===0)return quiesce(pos,a,bt,0);nodes++;const ms=order(legal(pos));
+  if(!ms.length)return inCheck(pos,pos.t==="w")?-100000-d:0;
+  for(const m of ms){const sc=-negamax(make(pos,m),d-1,-bt,-a);if(sc>=bt)return bt;if(sc>a)a=sc}return a}
+function backupBest(pos,elo){const depth=elo<1500?2:3,noise=elo<1500?60:elo<1900?25:6;nodes=0;let best=null,bs=-1e9;
+  for(const m of shuffle(legal(pos))){const sc=-negamax(make(pos,m),depth-1,-1e9,1e9)+Math.random()*noise;if(sc>bs){bs=sc;best=m}}return best}
+/* --- big engine: Stockfish in a background worker --- */
+const SF_URL="https://cdn.jsdelivr.net/npm/stockfish.js@10.0.2/stockfish.js";
+const C={pos:null,hist:[],keys:{},sel:-1,last:null,busy:false,over:false,tokens:0,elo:1200,sf:null,sfReady:false,cb:null,movesSince:0,games:0,result:"",hint:null,log:[]};
+const NAMES=["Pharaoh Ahmose","Queen Hatshepsut","Thutmose III","a Hyksos King","a Middle Kingdom Pharaoh","a Phoenician Trader"];
+function sfInit(){
+  try{const blob=new Blob([`importScripts("${SF_URL}");`],{type:"application/javascript"});const w=new Worker(URL.createObjectURL(blob));
+    w.onmessage=e=>{const l=String(e.data);if(l==="readyok"&&!C.sfReady){C.sfReady=true;sfSkill();$("engLbl").textContent="full-strength engine ready"}
+      if(l.startsWith("bestmove")&&C.cb){const cb=C.cb;C.cb=null;cb(l.split(" ")[1])}};
+    w.onerror=()=>{C.sf=null;$("engLbl").textContent="backup engine (weaker at top ratings)"};
+    w.postMessage("uci");w.postMessage("isready");C.sf=w;
+    setTimeout(()=>{if(!C.sfReady){C.sf=null;$("engLbl").textContent="backup engine (weaker at top ratings)"}},9000);
+  }catch(e){$("engLbl").textContent="backup engine (weaker at top ratings)"}
+}
+function sfSkill(lv){if(!C.sf)return;const sk=lv??Math.max(0,Math.min(20,Math.round((C.elo-1200)/1600*20)));C.sf.postMessage(`setoption name Skill Level value ${sk}`)}
+function engineMove(pos,cb,full){
+  if(C.sf&&C.sfReady){const sk=Math.max(0,Math.min(20,Math.round((C.elo-1200)/1600*20)));
+    if(full)sfSkill(20);C.cb=u=>{if(full)sfSkill();cb(u&&u!=="(none)"?fromUci(pos,u):null)};
+    C.sf.postMessage(`position fen ${fen(pos)}`);C.sf.postMessage(`go movetime ${full?700:250+sk*60}`);
+    setTimeout(()=>{if(C.cb){C.cb=null;cb(backupBest(pos,full?2400:C.elo))}},8000);return}
+  setTimeout(()=>cb(backupBest(pos,full?2400:C.elo)),30);
+}
+function fromUci(pos,u){const f=sqIdx(u.slice(0,2)),t=sqIdx(u.slice(2,4)),pr=u[4];return legal(pos).find(m=>m.f===f&&m.t===t&&(!m.pr||m.pr===(pr||"q")))||null}
+function chessStart(G){sfInit();newOpp(true);
+  if(G){Object.assign(C,G);C.busy=false;C.sel=-1;C.hint=null;$("oppName").textContent=C.name;$("oppElo").textContent=C.elo;sfSkill();draw();
+    $("cStat").textContent=C.over?"Welcome back! That game is over. Press NEW OPPONENT.":"Welcome back! Your game is where you left it.";
+    if(!C.over&&C.pos.t==="b")setTimeout(()=>{C.busy=true;engineMove(C.pos,em=>{C.busy=false;if(em){doMove(em);gameEnd()}draw()})},600)}
+  $("cAsk").addEventListener("click",()=>{if(!C.busy)ask(chessReward)});
+  $("cHint").addEventListener("click",chessHint);$("cUndo").addEventListener("click",chessUndo);
+  $("cNew").addEventListener("click",()=>{if(C.busy)return;if(!C.over&&C.hist.length>2&&!C.confirmNew){C.confirmNew=true;toast("Tap NEW OPPONENT again to give up this game.");setTimeout(()=>C.confirmNew=false,3000);return}newOpp()});
+  $("board").addEventListener("click",e=>{const q=e.target.closest(".sq");if(q)tap(+q.dataset.i)});
+}
+function newOpp(first){
+  if(!first&&!C.over){C.log.push("resigned vs "+C.elo)}
+  C.elo=Math.round(rnd(1200,2800)/10)*10;C.name=NAMES[Math.floor(Math.random()*NAMES.length)];
+  $("oppName").textContent=C.name;$("oppElo").textContent=C.elo;sfSkill();
+  C.pos=startPos();C.hist=[];C.keys={};C.keys[key(C.pos)]=1;C.sel=-1;C.last=null;C.over=false;C.hint=null;C.games++;C.moveList=[];
+  $("cStat").textContent=`${C.name} (rated ${C.elo}) waits. You play gold and move first.`;draw();
+}
+function draw(){
+  const b=C.pos.b,leg=C.sel>=0?legal(C.pos).filter(m=>m.f===C.sel):[],ck=inCheck(C.pos,C.pos.t==="w")?kingSq(b,C.pos.t==="w"):-1;
+  $("board").innerHTML=b.map((p,i)=>{const r=i>>3,c=i&7,cls=["sq",(r+c)%2?"d":"l"];
+    if(C.last&&(C.last.f===i||C.last.t===i))cls.push("last");if(i===C.sel)cls.push("sel");if(i===ck)cls.push("chk");if(C.hint&&(C.hint.f===i||C.hint.t===i))cls.push("hint");
+    const tg=leg.find(m=>m.t===i);
+    return `<button class="${cls.join(" ")}" data-i="${i}" type="button" aria-label="${sqName(i)}${p?" "+p:""}">${p?`<span class="${isW(p)?"pw":"pb"}">${GLY[p.toUpperCase()]}&#xFE0E;</span>`:""}${tg?(p?'<i class="ring"></i>':'<i class="dot"></i>'):""}${c===0?`<span class="co">${8-r}</span>`:""}${r===7?`<span class="co" style="left:auto;right:3px">${FILES[c]}</span>`:""}</button>`}).join("");
+  $("tokens").innerHTML=C.tokens?`Tokens: ${C.tokens<=6?Array(C.tokens).fill("<i></i>").join(""):"<i></i> × "+C.tokens}`:`<span>Tokens: none yet. <span style="color:var(--dim)">First-try answers earn them.</span></span>`;
+  $("cHint").disabled=!C.tokens||C.over;$("cUndo").disabled=!C.tokens||C.busy||!C.hist.length;$("cAsk").disabled=S.qi>=20;
+  $("cQ").textContent=`Questions ${S.qi}/20`;$("moves").textContent=C.moveList.map((m,i)=>(i%2?"":`${i/2+1}. `)+m).join("  ");
+  const mv=$("moves");mv.scrollTop=mv.scrollHeight;
+}
+function tap(i){
+  if(C.over||C.busy||qOpen||C.pos.t!=="w")return;const p=C.pos.b[i];
+  if(C.sel>=0){const m=legal(C.pos).filter(m=>m.f===C.sel&&m.t===i);if(m.length){playerMove(m.find(x=>!x.pr||x.pr==="q"));return}}
+  C.sel=p&&isW(p)?i:-1;draw();
+}
+function label(pos,m){const p=pos.b[m.f].toUpperCase();if(m.castle)return m.castle==="k"?"O-O":"O-O-O";return (p==="P"?"":p)+(m.c?(p==="P"?FILES[m.f&7]:"")+"x":"")+sqName(m.t)+(m.pr?"="+m.pr.toUpperCase():"")}
+function doMove(m){C.hist.push(C.pos);C.moveList.push(label(C.pos,m));C.pos=make(C.pos,m);C.last=m;C.sel=-1;C.hint=null;const k=key(C.pos);C.keys[k]=(C.keys[k]||0)+1;
+  if(inCheck(C.pos,C.pos.t==="w"))C.moveList[C.moveList.length-1]+="+"}
+function gameEnd(){
+  const ms=legal(C.pos),w=C.pos.t==="w";let res="";
+  if(!ms.length)res=inCheck(C.pos,w)?(w?"lost":"won"):"draw (stalemate)";
+  else if(C.pos.hm>=100)res="draw (50 moves)";else if(C.keys[key(C.pos)]>=3)res="draw (repetition)";
+  else if(C.pos.b.filter(Boolean).length===2)res="draw (only kings)";
+  if(res){C.over=true;C.result=res;C.log.push(`${res} vs ${C.elo}`);
+    const msg=res==="won"?`CHECKMATE! You beat ${C.name}, rated ${C.elo}!`:res==="lost"?`Checkmate. ${C.name} wins this one.`:`It's a ${res}.`;
+    $("cStat").innerHTML=`<b style="color:var(--gold)">${esc(msg)}</b> ${S.qi<20?"Keep answering questions, or press NEW OPPONENT.":"Press NEW OPPONENT to play again."}`;
+    return true}return false
+}
+function playerMove(m){doMove(m);draw();if(gameEnd()){draw();return}
+  C.movesSince++;
+  const go=()=>{C.busy=true;$("cStat").textContent=`${C.name} is thinking…`;engineMove(C.pos,em=>{C.busy=false;if(!em){gameEnd();draw();return}doMove(em);
+    if(!gameEnd())$("cStat").textContent=inCheck(C.pos,true)?"Check! Protect your king.":`${C.name} played ${C.moveList[C.moveList.length-1]}. Your move.`;draw()})};
+  if(C.movesSince>=2&&S.qi<20){C.movesSince=0;setTimeout(()=>ask(ok=>{chessReward(ok);go()}),350)}else go();
+}
+function chessReward(ok){if(ok){C.tokens++;toast("First try! You earned a token for a hint or a take-back.",2200)}draw()}
+function chessHint(){if(!C.tokens||C.busy||C.over||C.pos.t!=="w")return;C.tokens--;C.busy=true;$("cStat").textContent=`${S.team.length>1?who("Scout"):"The oracle"} studies the board…`;
+  engineMove(C.pos,m=>{C.busy=false;C.hint=m;$("cStat").textContent=m?`Hint: the green squares show a strong move (${label(C.pos,m)}).`:"No hint found.";draw()},true)}
+function chessUndo(){if(!C.tokens||C.busy||C.hist.length<1)return;let k=C.hist.length-1;while(k>=0&&C.hist[k].t!=="w")k--;if(k<0)return;C.tokens--;C.pos=C.hist[k];C.hist.length=k;C.moveList.length=k;C.keys={};for(const h of C.hist.concat([C.pos])){const kk=key(h);C.keys[kk]=(C.keys[kk]||0)+1}C.last=null;C.over=false;C.hint=null;$("cStat").textContent="Taken back. Try a different move.";draw()}
+function chessExtra(){const cur=C.over?"":`game in progress vs ${C.elo}`;S.extra.txt="chess: "+[...C.log,cur].filter(Boolean).join("; ")}
+function sendAllChess(){sendAll(false);$("cStat").innerHTML+=` <br><span style="color:var(--ok)">${S.practice?"Practice round: nothing sent.":"Results sent for everyone on the team."}</span> <button class="btn alt" id="seeRes" type="button" style="min-height:36px;padding:2px 10px;font-size:14px">SEE RESULTS</button>`;
+  $("seeRes").addEventListener("click",()=>renderEnd())}
+
+/* ================= AUTO-SAVE (if a student gets kicked out, they pick up where they left off) ================= */
+const SAVEKEY="gamesave_v1_egypt53_p1";
+function save(){if(!S.game||S.sent||S.practice)return;let g=null;
+  if(S.game==="escape")g={left:E.left,over:E.over,oiled:!!E.oiled,sl:E.sl,done5:E.done5};
+  if(S.game==="puzzle")g={order:P.order,won:P.won,set:P.set,miss:P.miss};
+  if(S.game==="chess")g={pos:C.pos,hist:C.hist,keys:C.keys,moveList:C.moveList,elo:C.elo,name:C.name,tokens:C.tokens,log:C.log,games:C.games,over:C.over,result:C.result,movesSince:C.movesSince,last:C.last};
+  if(S.game==="escape"&&E.done)return;if(S.game==="puzzle"&&P.placed===20)return;
+  try{localStorage.setItem(SAVEKEY,JSON.stringify({team:S.team,sec:S.sec,game:S.game,order:S.order,seq:S.seq,qi:S.qi,first:S.first,el:Date.now()-S.start,rs:roleShift,g,t:Date.now()}))}catch(e){}}
+function clearSave(){try{localStorage.removeItem(SAVEKEY)}catch(e){}}
+function loadSave(){try{const v=JSON.parse(localStorage.getItem(SAVEKEY)||"null");if(v&&v.game&&Date.now()-v.t<3*864e5)return v}catch(e){}return null}
+(function resume(){
+  let pr=null;try{pr=JSON.parse(sessionStorage.getItem("g53p1_practice")||"null");sessionStorage.removeItem("g53p1_practice")}catch(e){}
+  if(pr){S.team=pr.team;S.sec=pr.sec;S.practice=true;setTimeout(()=>{show("pick");toast("Practice round: play any trial for fun. No new score is sent.",4200)},50);return}
+  const v=loadSave();if(!v)return;
+  const box=document.createElement("div");box.id="resume";box.style.cssText="position:absolute;inset:0;z-index:90;background:#000d;display:grid;place-items:center";
+  const nm=v.team.map(p=>esc(p.first)).join(", ");
+  box.innerHTML=`<div style="background:var(--ob2);border:3px solid var(--gold);border-radius:14px;padding:22px 30px;text-align:center;max-width:620px"><h2 class="cz" style="color:var(--gold);margin:0 0 8px">Welcome back, ${nm}!</h2><p style="margin:0 0 16px">You were playing ${({escape:"The Sealed Tomb",puzzle:"The Broken Wall",chess:"The Pharaoh's Board"})[v.game]} and had answered ${v.qi} of 20 questions.</p><div style="display:flex;gap:12px;justify-content:center"><button class="btn" id="rsGo" type="button">KEEP GOING &#9658;</button><button class="btn alt" id="rsNo" type="button">Start over</button></div></div>`;
+  $("stage").appendChild(box);
+  $("rsGo").addEventListener("click",()=>{box.remove();S.team=v.team;S.sec=v.sec;startGame(v.game,v)});
+  $("rsNo").addEventListener("click",()=>{if(!$("rsNo").dataset.sure){$("rsNo").dataset.sure=1;$("rsNo").textContent="Tap again to erase your progress";return}clearSave();box.remove()});
+})();
+/* ================= FULL SCREEN + FIT ================= */
+const canFS=!!(document.fullscreenEnabled||document.webkitFullscreenEnabled);
+$("fsb").textContent=canFS?"FULL SCREEN":"OPEN BIG ↗";
+$("fsb").addEventListener("click",()=>{const d=document,el=d.documentElement;
+  if(d.fullscreenElement||d.webkitFullscreenElement){(d.exitFullscreen||d.webkitExitFullscreen).call(d);return}
+  const req=el.requestFullscreen||el.webkitRequestFullscreen;
+  if(canFS&&req){try{const p=req.call(el);if(p&&p.catch)p.catch(openBig)}catch(e){openBig()}}else openBig()});
+function openBig(){let w=null;try{w=window.open(URL.createObjectURL(new Blob([PAGE_SRC],{type:"text/html"})),"_blank")}catch(e){}
+  toast(w?"The game opened in its own tab. Play it there.":"Your browser blocked the new tab. Use your browser's full-screen key.")}
+function fit(){const iw=document.documentElement.clientWidth||innerWidth,ih=document.documentElement.clientHeight||innerHeight;SCALE=Math.min(iw/960,ih/540);
+  const f=$("fit");f.style.width=960*SCALE+"px";f.style.height=540*SCALE+"px";f.style.left=Math.max(0,(iw-960*SCALE)/2)+"px";f.style.top=Math.max(0,(ih-540*SCALE)/2)+"px";
+  $("stage").style.transform=`scale(${SCALE})`}
+addEventListener("resize",fit);addEventListener("orientationchange",()=>setTimeout(fit,200));document.addEventListener("fullscreenchange",fit);fit();
+
+globalThis.G53={S,C,E,P,QS,ask,legal,make,fen,backupBest,startPos,check};
+}
+</script>
+<a href="https://robotz4good.github.io/gameshelf.html" style="position:fixed;left:10px;bottom:10px;z-index:2147483646;background:#1f3a52;color:#fff;font:700 14px system-ui,sans-serif;padding:7px 12px;border-radius:10px;text-decoration:none">&larr; Game Shelf</a></body>
+</html>

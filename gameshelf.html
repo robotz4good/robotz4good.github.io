@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Room 234 Game Shelf</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Libre+Baskerville:wght@700&display=swap" rel="stylesheet">
+<style id="st">
+/* VOICE: warm, playful, classroom. IDEA: the Room 234 glass-front bookcase, every game a book.
+   PICTURE: the bookcase itself fills the screen; spines are the buttons. COLOUR/TYPE: dark oak, brass, mint wall; Baskerville spines, Inter UI.
+   LAYOUT: search on top, bookcase, drawers below; an open book for details; owner-only editor. */
+:root{color-scheme:light dark;--wall:light-dark(#dfeee9,#14201d);--ink:light-dark(#18181b,#eef0ee);--oak:#2a1913;--oak2:#3a241b;--brass:#c9a04f;--paper:#f6f1e4;--line:light-dark(#c9d6d1,#2d3a36)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--wall);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+header{max-width:440px;margin:0 auto;padding:22px 16px 10px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end;justify-content:space-between}
+h1{margin:0;font:700 clamp(26px,4vw,40px)/1.05 'Libre Baskerville',Georgia,serif}
+.sub{margin:4px 0 0;font-size:14px;opacity:.75}
+.search{display:flex;gap:8px;align-items:center}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:light-dark(#fff,#1d2826);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+button{font:inherit;cursor:pointer;min-height:40px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);padding:0 14px}
+.case{max-width:440px;margin:6px auto 40px;padding:0 12px}
+.cornice{height:22px;background:linear-gradient(#4a2e22,#22140f);border-radius:6px 6px 0 0;margin:0 -8px}
+.body{background:var(--oak);padding:14px;border:6px solid #1c100c;border-top:0;box-shadow:0 18px 40px rgba(0,0,0,.25)}
+.doors{display:grid;grid-template-columns:1fr;gap:0;position:relative;background:#120a07;border:8px solid var(--oak2);border-radius:2px}
+.shelf{position:relative;padding:14px 14px 0;min-height:150px;border-bottom:12px solid #4a2e22;background:linear-gradient(#0f0805,#1c110c)}
+.shelf h2{position:absolute;right:10px;top:8px;margin:0;font:600 12px Inter;letter-spacing:.02em;color:#d9c5a2;background:rgba(0,0,0,.35);padding:2px 8px;border-radius:999px}
+.row{display:flex;flex-wrap:wrap;align-items:end;gap:4px;min-height:136px;padding-top:26px}
+.book{position:relative;width:46px;border:0;border-radius:3px 3px 0 0;padding:10px 0;color:#fff;writing-mode:vertical-rl;transform:rotate(180deg);font:700 14px/1.1 'Libre Baskerville',Georgia,serif;text-align:left;box-shadow:inset -6px 0 0 rgba(0,0,0,.18),inset 6px 0 0 rgba(255,255,255,.08);transition:transform .15s}
+.book::after{content:"";position:absolute;left:6px;right:6px;bottom:6px;height:3px;background:rgba(255,255,255,.45)}
+.book:hover,.book:focus-visible{transform:rotate(180deg) translateY(8px)}
+.book.dim{opacity:.18}
+.empty{color:#d9c5a2;font-size:14px;opacity:.8;align-self:center;padding:20px 4px}
+.glass{position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.08),rgba(255,255,255,0) 40%,rgba(255,255,255,.05) 60%,rgba(255,255,255,0));
+ background-image:linear-gradient(115deg,rgba(255,255,255,.08),transparent 40%)}
+.lower{display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px}
+.drawer,.cup{background:var(--oak2);border:2px solid #1c100c;color:#e9dcc2;border-radius:3px;min-height:64px;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:600}
+.drawer .pull{width:46px;height:6px;background:var(--brass);border-radius:3px}
+.cup{flex-direction:column;align-self:start;min-height:90px}
+.lower{align-items:start}.cab{display:flex;flex-direction:column;gap:8px}
+.fd{display:flex;flex-direction:column;background:#4a2a2d;border:2px solid #1c100c;border-radius:3px}
+.fdfront{width:100%;min-height:62px;display:flex;align-items:center;justify-content:center;gap:12px;border:0;border-radius:0;background:linear-gradient(#55302f,#432627);color:#e9dcc2;transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s}
+.fdfront .pull{width:56px;height:7px;background:#cfd3d6;border-radius:3px}.fdfront .cnt{font-size:12px;opacity:.7}
+.fd.open .fdfront{transform:translateY(-4px) scale(1.02);box-shadow:0 10px 18px rgba(0,0,0,.35)}
+.fdin{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.2,.8,.2,1)}.fd.open .fdin{grid-template-rows:1fr}
+.tray{overflow:hidden;background:linear-gradient(#2a1a14,#1c110c);padding:0 10px}.fd.open .tray{padding:12px 10px 14px}
+.folder{position:relative;margin-top:-6px;padding-top:26px;height:44px;background:#e9cf8f;border:1px solid #b99a55;border-radius:0 4px 0 0;box-shadow:0 -2px 4px rgba(0,0,0,.25);transform:translateY(20px);opacity:0;transition:transform .35s calc(var(--k)*60ms + .15s),opacity .35s calc(var(--k)*60ms + .15s)}
+.folder:first-child{margin-top:0}.fd.open .folder{transform:none;opacity:1}
+.folder .tab{position:absolute;top:-1px;left:6px;max-width:64%;background:#f1dc9f;border:1px solid #b99a55;border-bottom:0;border-radius:6px 6px 0 0;padding:4px 10px;font-size:14px;font-weight:600;color:#3a2a10;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.folder .tab a{color:#7a3b14}.folder .tab i{font-weight:400;opacity:.7;font-style:normal;font-size:12px}
+@media(prefers-reduced-motion:reduce){.fdin,.folder,.fdfront{transition:none}}
+.label{background:var(--paper);color:#1a1a1a;border:2px solid var(--brass);padding:4px 12px;font-weight:800;border-radius:3px}
+.plate{background:var(--paper);color:#222;border:2px solid var(--brass);padding:2px 10px;font-size:13px;border-radius:3px}
+dialog{border:0;padding:0;background:transparent;max-width:min(820px,94vw);width:100%}
+dialog::backdrop{background:rgba(10,8,6,.55)}
+.obook.one{grid-template-columns:1fr;max-width:480px;margin:0 auto}.obook{display:grid;grid-template-columns:1fr 1fr;background:var(--paper);color:#1d1a16;border-radius:8px;box-shadow:0 20px 60px rgba(0,0,0,.45);overflow:hidden}
+.page{padding:26px 26px 22px;position:relative}.page+.page{border-left:2px solid #d9cfb8;background:#fbf7ec}
+.page h3{margin:0 0 6px;font:700 clamp(22px,3vw,30px)/1.1 'Libre Baskerville',Georgia,serif}
+.page .unit{font-size:13px;color:#6b5f4a;margin:0 0 14px}
+.play{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;background:#2a7a4b;color:#fff;font-weight:800;text-decoration:none;font-size:18px}
+.play.off{background:#9c9484;pointer-events:none}
+.rd{list-style:none;padding:0;margin:8px 0 0}.rd li{padding:8px 0;border-bottom:1px solid #e3dac5}.rd a{color:#7a3b14;font-weight:600}
+.x{position:absolute;right:10px;top:8px;border:0;font-size:22px;min-height:36px;color:#1d1a16}
+.muted{color:#7a705d;font-size:14px}
+.tk{position:fixed;right:12px;bottom:12px;font-size:13px;opacity:.6;background:var(--wall)}
+.ed{background:var(--wall);color:var(--ink);border-radius:12px;padding:16px;max-height:86vh;overflow:auto;border:1px solid var(--line)}
+.ed h3{margin:0 0 6px}.ed .note{font-size:13px;opacity:.75;margin:0 0 10px}
+.erow{border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:10px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.erow label{display:flex;flex-direction:column;font-size:12px;gap:3px}.erow .full{grid-column:1/-1}
+.erow textarea{min-height:64px}
+.efoot{position:sticky;bottom:-16px;background:var(--wall);padding:10px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;border-top:1px solid var(--line)}
+.primary{background:#2a7a4b;border-color:#2a7a4b;color:#fff;font-weight:700}
+.bad{border-color:#c0262b!important}
+@media(max-width:640px){.obook{grid-template-columns:1fr}.lower{grid-template-columns:1fr}.folder .tab{max-width:92%;left:6px!important}.page+.page{border-left:0;border-top:2px solid #d9cfb8}.book{width:40px;font-size:13px}.row{padding-right:0;padding-top:24px}.erow{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.book{transition:none}}
+
+/* ---- big, real-wood bookcase ---- */
+:root{--grain:repeating-linear-gradient(90deg,rgba(0,0,0,.10) 0 2px,transparent 2px 11px),repeating-linear-gradient(90deg,rgba(255,220,170,.05) 0 1px,transparent 1px 29px),radial-gradient(ellipse 60% 8% at 30% 40%,rgba(0,0,0,.12),transparent 70%),radial-gradient(ellipse 40% 6% at 70% 70%,rgba(0,0,0,.10),transparent 70%);--oakA:#7a4a2a;--oakB:#55301a}
+header{max-width:none;width:max(75vw,min(1280px,92vw));box-sizing:border-box}
+h1{font-size:clamp(32px,4.5vw,56px)}
+.case{max-width:none;width:max(75vw,min(1280px,92vw));box-sizing:border-box;padding:0}
+.cornice{height:46px;margin:0 -18px;border-radius:8px 8px 0 0;background:var(--grain),linear-gradient(180deg,#8a5634,#5a321b 55%,#3e2212);box-shadow:inset 0 -6px 0 rgba(0,0,0,.25),inset 0 3px 0 rgba(255,230,190,.25)}
+.body{padding:22px;border:0;background:var(--grain),linear-gradient(180deg,var(--oakA),var(--oakB));box-shadow:0 24px 60px rgba(0,0,0,.35),inset 0 0 0 6px rgba(0,0,0,.18)}
+.doors{border:14px solid transparent;border-image:linear-gradient(180deg,#6a3e22,#3e2212) 1;background:linear-gradient(180deg,#1a0f09,#2a170d)}
+.shelf{padding:22px 26px 0;min-height:300px;border-bottom:0;background:linear-gradient(180deg,#140b06,#24140b 70%,#2e1a0e)}
+.shelf::after{content:"";position:absolute;left:0;right:0;bottom:-22px;height:22px;background:var(--grain),linear-gradient(180deg,#9a6238,#6a3e22 60%,#4a2a16);box-shadow:0 6px 10px rgba(0,0,0,.45);z-index:1}
+.shelf+.shelf{margin-top:22px}
+.shelf h2{position:static;display:inline-block;margin:0 0 6px;font:800 clamp(16px,1.6vw,22px)/1.2 Inter,system-ui,sans-serif;letter-spacing:.02em;color:#2a1a08;background:linear-gradient(180deg,#f0d38a,#c9a04f);padding:6px 16px;border-radius:6px;box-shadow:0 2px 0 #7a5a1a,0 4px 10px rgba(0,0,0,.4)}
+.row{gap:10px;min-height:250px;padding-top:12px;padding-bottom:0}
+.book{width:clamp(62px,6.2vw,88px)!important;height:240px!important;padding:32px 0!important;font:700 clamp(17px,1.7vw,23px)/1.15 'Libre Baskerville',Georgia,serif!important;letter-spacing:.01em;text-shadow:0 1px 2px rgba(0,0,0,.6);background-image:linear-gradient(90deg,rgba(0,0,0,.28),rgba(255,255,255,.10) 30%,rgba(0,0,0,.05) 55%,rgba(0,0,0,.32))!important;box-shadow:inset 0 0 0 1px rgba(0,0,0,.35),2px 0 4px rgba(0,0,0,.45)!important}
+.book:nth-child(3n+1){height:252px!important}.book:nth-child(4n+2){height:228px!important}.book:nth-child(5n){height:246px!important}
+.book::before{content:"";position:absolute;left:6px;right:6px;top:14px;height:4px;background:rgba(240,205,120,.85);box-shadow:0 8px 0 rgba(240,205,120,.55)}
+.book::after{height:4px;background:rgba(240,205,120,.85);bottom:14px}
+.lower{margin-top:28px}
+.drawer,.cup{min-height:110px;background:var(--grain),linear-gradient(180deg,#6a3e22,#4a2a16);border:3px solid #2a170d;font-size:18px}
+.cup .label{font:800 clamp(18px,2vw,26px) Inter,system-ui,sans-serif;padding:8px 22px}
+@media(max-width:640px){header,.case{width:94vw}.book{width:56px!important;height:200px!important;font-size:16px!important}.row{min-height:210px}.shelf{min-height:250px;padding:18px 12px 0}}
+</style>
+<style>html,body{overflow-x:hidden}
+/* Matt Dec 20: games, not books. Face-out game cartridges with level titles that fit, and a calmer zoom */
+h1{font-size:clamp(24px,2.8vw,36px)!important}
+header .sub{font-size:14px}
+.back234{margin-bottom:10px;display:inline-flex;align-items:center;width:max-content;min-height:48px;padding:0 20px;border-radius:999px;background:#2a7a4b;color:#fff;font-weight:800;font-size:17px;text-decoration:none}.back234:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
+.case{max-width:1100px}
+.shelf{min-height:0!important;padding:16px 18px 18px!important}
+.shelf+.shelf{margin-top:26px!important}
+.shelf h2{font-size:clamp(14px,1.3vw,17px)!important;padding:5px 12px!important;margin-bottom:10px!important}
+.row{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px!important;min-height:0!important;padding:4px 0 0!important;align-items:stretch}
+.book{writing-mode:horizontal-tb!important;transform:none!important;width:auto!important;height:auto!important;min-height:92px;padding:20px 12px 26px!important;border-radius:9px 9px 5px 5px!important;
+ font:800 15px/1.2 Inter,system-ui,sans-serif!important;letter-spacing:0!important;text-align:left!important;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.55);
+ display:flex;align-items:center;overflow:hidden;overflow-wrap:anywhere;hyphens:auto;
+ background-image:linear-gradient(180deg,rgba(255,255,255,.16),rgba(0,0,0,.22))!important;box-shadow:inset 0 0 0 2px rgba(0,0,0,.35),0 4px 0 rgba(0,0,0,.45),0 6px 12px rgba(0,0,0,.35)!important;transition:transform .12s}
+.book::before{content:""!important;position:absolute;left:12px;right:12px;top:7px;height:5px;border-radius:3px;background:repeating-linear-gradient(90deg,rgba(0,0,0,.35) 0 6px,transparent 6px 10px)!important;box-shadow:none!important}
+.book::after{content:"\25B6  PLAY"!important;position:absolute;left:auto!important;right:8px!important;bottom:6px!important;height:auto!important;background:rgba(0,0,0,.4)!important;color:#ffe7a0;font:800 10px/1 Inter,system-ui,sans-serif;letter-spacing:.08em;padding:3px 6px;border-radius:4px}
+.book:hover,.book:focus-visible{transform:translateY(-3px)!important}
+.book.dim{opacity:.22}
+.row .book:nth-child(n){height:auto!important}
+.book.soon{filter:saturate(.45) brightness(.8)}.book.soon::after{content:"SOON"!important;color:#ddd}
+@media(max-width:640px){.tk{font-size:11px!important;padding:4px 8px!important;opacity:.7}.row{grid-template-columns:repeat(2,minmax(0,1fr))}.book{min-height:96px;font-size:13px!important;line-height:1.18!important;padding:18px 9px 26px!important}.shelf{padding:12px 10px 14px!important}}
+</style></head>
+<body>
+<div id="app"></div>
+<script type="application/json" id="data">{"shelves": ["Term 1: Stone Age and Mesopotamia", "Term 2: Ancient Egypt"], "books": [{"t": "Neolithic Times Collab Quiz", "s": 0, "c": "#2f6b5a", "play": "", "reads": [], "n": "Use your notes. Re-read the text. No googling."}, {"t": "Mesopotamia Collab Quiz", "s": 0, "c": "#8a2b2b", "play": "", "reads": [], "n": "Use your notes. Re-read the text. No googling."}, {"t": "Chapter 4 Review Quiz 1", "s": 0, "c": "#1f4e79", "play": "", "reads": [], "n": "Use your notes. Re-read the text. No googling."}, {"t": "Chapter 4 Review Quiz 2", "s": 0, "c": "#6a3d7a", "play": "", "reads": [], "n": "Use your notes. Re-read the text. No googling."}, {"t": "Nile Quest 5.1", "s": 1, "c": "#2a6f9a", "play": "", "reads": [], "n": "Coming soon."}, {"t": "The Osiris Myth, Part 1: The Five Extra Days", "s": 1, "c": "#a3422b", "play": "", "reads": [], "n": "Coming soon."}, {"t": "Isis's Quest", "s": 1, "c": "#7a5a2a", "play": "", "reads": [], "n": "Coming soon."}, {"t": "The Osiris Myth, Part 2: The Golden Age", "s": 1, "c": "#2f6b5a", "play": "https://robotz4good.github.io/games/osiris-myth-part-2.html", "reads": [], "n": "Use your notes. Re-read the text. No googling."}, {"t": "Rise of Osiris", "s": 1, "c": "#6a3d7a", "play": "https://robotz4good.github.io/games/rise-of-osiris.html", "reads": [], "n": "Use your notes. Re-read the text. No googling."}, {"t": "Set's Fury", "s": 1, "c": "#7a5a2a", "play": "https://robotz4good.github.io/games/sets-fury.html", "reads": [], "n": "Use your notes. Re-read the text. No googling."}, {"t": "Among the Reeds", "s": 1, "c": "#2f7a4b", "play": "https://robotz4good.github.io/games/among-the-reeds.html", "reads": [], "n": "Use your notes. Re-read the text. No googling."}, {"t": "Seize the Throne", "s": 1, "c": "#2f6b5a", "play": "https://robotz4good.github.io/games/seize-the-throne.html", "reads": [], "n": "Use your notes. Re-read the text. No googling."}, {"t": "The Road West", "s": 1, "c": "#7a5a1e", "play": "https://robotz4good.github.io/games/the-road-west.html", "reads": [], "n": "Use your notes. Re-read the text. No googling."}, {"t": "Three Trials, Part 1", "s": 1, "c": "#1f4e79", "play": "https://robotz4good.github.io/games/three-trials-part-1.html", "reads": [], "n": "Use your notes. Re-read the text. No googling."}, {"t": "Three Trials, Part 2", "s": 1, "c": "#a3422b", "play": "https://robotz4good.github.io/games/three-trials-part-2.html", "reads": [], "n": "Use your notes. Re-read the text. No googling."}, {"t": "The Great House, Stage 1", "s": 1, "c": "#7a5a2a", "play": "https://robotz4good.github.io/games/great-house-stage-1.html", "reads": [], "n": "Use your notes. Re-read the text. No googling."}, {"t": "Lesson 2 Review: Pharaohs, Gods, and Pyramids", "s": 1, "c": "#1f4e79", "play": "https://robotz4good.github.io/games/lesson-2-review.html", "reads": [], "n": "Use your notes. Re-read the text. No googling."}, {"t": "The Osiris Myth: Key 20", "s": 1, "c": "#2a6f9a", "play": "https://robotz4good.github.io/games/osiris-key-20.html", "reads": [], "n": "Use your notes. Re-read the text. No googling."}]}</script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const okUrl=u=>/^https:\/\/\S+$/.test(u);
+const PAL=['#8a2b2b','#1f4e79','#2f6b5a','#b07d2a','#6a3d7a','#2a6f9a','#a3422b','#3b3b3b','#7a5a2a','#2f7a4b'];
+let D;try{D=JSON.parse($('#data').textContent)}catch(e){D={shelves:['Games'],books:[]}}
+if(!Array.isArray(D.shelves)||!D.shelves.length)D.shelves=['Games'];if(!Array.isArray(D.books))D.books=[];
+const APP=document.currentScript.textContent,CSS=$('#st').textContent;
+let q='',owner=false,art=null;
+
+function render(){
+ const shelves=D.shelves.map((name,si)=>{const bs=D.books.map((b,i)=>[b,i]).filter(([b])=>(b.s|0)===si);
+  return `<section class="shelf" aria-label="${esc(name)}"><h2>${esc(name)}</h2><div class="row">${bs.length?bs.map(([b,i])=>{const hit=!q||b.t.toLowerCase().includes(q);
+   const h=118+((b.t.length*7)%22);return `<button class="book${hit?'':' dim'}${b.play?'':' soon'}" data-i="${i}" style="background:${esc(PAL.includes(b.c)?b.c:'#3b3b3b')};height:${h}px" aria-label="Open ${esc(b.t)}">${esc(b.t)}</button>`}).join(''):'<span class="empty">Nothing on this shelf yet.</span>'}</div></section>`}).join('');
+ $('#app').innerHTML=`<header><div><a class="back234" href="https://robotz4good.github.io/room.html" target="_top">↩ Back to Room 234</a><h1>Room 234 Game Shelf</h1><p class="sub">Every box is a collab quiz or game. Tap one to play. Readings live in the file cabinet in Room 234.</p></div>
+  <label class="search"><span class="sr" style="position:absolute;left:-9999px">Search</span><input id="q" type="search" placeholder="Search games" value="${esc(q)}" autocomplete="off"></label></header>
+  <main class="case"><div class="cornice"></div><div class="body"><div class="doors">${shelves}<div class="glass"></div></div>
+  <div class="lower"><div class="cup"><span class="label">Collab games</span><span class="muted" style="color:#d9c5a2">${D.books.length} game${D.books.length===1?'':'s'}</span></div></div></div></main>
+  <button class="tk" id="tk" type="button">Teacher key</button>
+  <dialog id="dlg"></dialog><dialog id="edd"></dialog>`;
+ const qi=$('#q');qi.addEventListener('input',()=>{q=qi.value.trim().toLowerCase();document.querySelectorAll('.book').forEach(el=>{const b=D.books[+el.dataset.i];el.classList.toggle('dim',!!q&&!b.t.toLowerCase().includes(q))})});
+ document.querySelectorAll('.book').forEach(el=>el.addEventListener('click',()=>openBook(+el.dataset.i)));
+ $('#tk').addEventListener('click',openEditor);
+}
+function openBook(i){const b=D.books[i],d=$('#dlg');
+ d.innerHTML=`<div class="obook one"><div class="page"><button class="x" aria-label="Close">×</button><h3>${esc(b.t)}</h3><p class="unit">${esc(D.shelves[b.s|0]||'')}</p>${b.n?`<p>${esc(b.n)}</p>`:''}
+  ${okUrl(b.play||'')?`<a class="play" href="${esc(b.play)}" target="_blank" rel="noopener">Play</a>`:'<span class="play off">Link coming soon</span>'}</div></div>`;
+ d.querySelector('.x').onclick=()=>d.close();d.onclick=e=>{if(e.target===d)d.close()};d.showModal()}
+
+/* ---------- owner-only editor: changes are saved into the page itself ---------- */
+function openEditor(){const d=$('#edd');
+ if(!owner||!art){d.innerHTML=`<div class="ed"><h3>Teacher key</h3><p>${window.claude?'Only the page owner can change the shelf.':'Editing works on claude.ai, signed in as the page owner.'}</p><button id="ec">Close</button></div>`;d.querySelector('#ec').onclick=()=>d.close();d.showModal();return}
+ const opts=()=>D.shelves.map((s,i)=>`<option value="${i}">${esc(s)}</option>`).join('');
+ const row=(b,i)=>`<div class="erow" data-i="${i}"><label>Game name<input name="t" value="${esc(b.t)}"></label>
+  <label>Shelf<select name="s">${opts()}</select></label>
+  <label class="full">Play link (https://…)<input name="play" inputmode="url" value="${esc(b.play)}"></label>
+  <label>Note for students<input name="n" value="${esc(b.n)}"></label>
+  <label>Spine colour<select name="c">${PAL.map(c=>`<option value="${c}" ${c===b.c?'selected':''} style="background:${c};color:#fff">${c}</option>`).join('')}</select></label>
+  <div class="full" style="display:flex;gap:6px"><button type="button" class="up">Move up</button><button type="button" class="del">Remove</button></div></div>`;
+ d.innerHTML=`<div class="ed"><h3>Edit the shelf</h3><p class="note">Change anything, then Save. The page updates for everyone who has the link.</p>
+  <label style="display:block;font-size:12px;margin-bottom:10px">Shelves, one per line (top to bottom)<textarea id="esh" style="width:100%;min-height:70px">${esc(D.shelves.join('\n'))}</textarea></label>
+  <h3 style="margin-top:6px">Games</h3><div id="erows">${D.books.map(row).join('')}</div><button id="eadd" type="button">Add a game</button>
+  <div class="efoot"><button id="esave" class="primary" type="button">Save</button><button id="ecan" type="button">Cancel</button><span id="est" role="status"></span></div></div>`;
+ const rows=d.querySelector('#erows');
+ rows.querySelectorAll('.erow').forEach(r=>{r.querySelector('[name=s]').value=String(D.books[+r.dataset.i].s|0)});
+ const wire=r=>{r.querySelector('.del').onclick=()=>r.remove();r.querySelector('.up').onclick=()=>{if(r.previousElementSibling)rows.insertBefore(r,r.previousElementSibling)}};
+ rows.querySelectorAll('.erow').forEach(wire);
+ d.querySelector('#eadd').onclick=()=>{const t=document.createElement('div');t.innerHTML=row({t:'',s:0,c:PAL[D.books.length%PAL.length],play:'',reads:[],n:''},-1);const r=t.firstElementChild;rows.appendChild(r);wire(r);r.querySelector('input').focus()};
+ d.querySelector('#ecan').onclick=()=>d.close();
+ d.querySelector('#esave').onclick=async()=>{const st=d.querySelector('#est');let bad=0;
+  const shelves=d.querySelector('#esh').value.split('\n').map(s=>s.trim()).filter(Boolean).slice(0,20);if(!shelves.length)shelves.push('Games');
+  const books=[];rows.querySelectorAll('.erow').forEach(r=>{const g=n=>r.querySelector(`[name=${n}]`);[...r.querySelectorAll('input,textarea')].forEach(e=>e.classList.remove('bad'));
+   const t=g('t').value.trim();if(!t)return;const play=g('play').value.trim();if(play&&!okUrl(play)){g('play').classList.add('bad');bad++}
+   
+   books.push({t:t.slice(0,80),s:Math.min(+g('s').value||0,shelves.length-1),c:PAL.includes(g('c').value)?g('c').value:PAL[0],play,n:g('n').value.trim().slice(0,200)})});
+  if(bad){st.textContent='Fix the boxes outlined in red. Links must start with https://';return}
+  if(bad){st.textContent='Fix the boxes outlined in red. Links must start with https://';return}
+  const next={shelves,books},json=JSON.stringify(next).replace(/</g,'\\u003c');
+  const html=`<!DOCTYPE html>\n<html lang="en">\n<head>\n${document.head.querySelector('meta[charset]').outerHTML}\n${document.head.querySelector('meta[name=viewport]').outerHTML}\n<title>Room 234 Game Shelf</title>\n${document.head.querySelector('link[href*=fonts]').outerHTML}\n<style id="st">${CSS}</style>\n</head>\n<body>\n<div id="app"></div>\n<script type="application/json" id="data">${json}<\/script>\n<script>${APP}<\/script>\n<a href="https://robotz4good.github.io/room.html" style="position:fixed;left:10px;bottom:10px;z-index:99;background:#1f3a52;color:#fff;font:700 14px system-ui,sans-serif;padding:7px 12px;border-radius:10px;text-decoration:none">&larr; Back to the room</a></body>\n</html>`;
+  st.textContent='Saving…';
+  try{await art.publish(html);st.textContent='Saved.'}catch(e){const c=String(e&&(e.code||e.message)||e);st.textContent=/conflict/.test(c)?'Someone else saved first. The page reloaded; please redo your change.':'Could not save ('+c+').'}};
+ d.showModal()}
+
+render();
+// live list: the "Games" tab of the 234 usage sheet (falls back to the list baked into this page)
+{/* live list: the Games tab of robotz4good234control (public rows only); falls back to the baked list */
+ const cb='__shelf'+Math.random().toString(36).slice(2);const sc=document.createElement('script');
+ window[cb]=r=>{try{const rows=(r&&r.table&&r.table.rows||[]).map(x=>(x.c||[]).map(c=>c&&c.v!=null?String(c.v):''));const sh=[],bk=[],old={};D.books.forEach(b=>{old[b.t]=b.c});
+  rows.forEach((x,i)=>{if(!x[0]||!x[1]||String(x[4]).toLowerCase()==='false')return;if(!sh.includes(x[0]))sh.push(x[0]);bk.push({t:x[1],s:sh.indexOf(x[0]),c:old[x[1]]||PAL[(i*3)%PAL.length],play:okUrl(x[2]||'')?x[2]:'',reads:[],n:x[3]||''})});
+  if(sh.length&&bk.length){D={shelves:sh,books:bk};render()}}catch(_){}sc.remove()};
+ sc.onerror=()=>sc.remove();sc.src='https://docs.google.com/spreadsheets/d/1Tvfpgz6I4uFlk9T2wuFdatc4eNuJD5NyM2SgKTkR9M0/gviz/tq?tqx=out:json;responseHandler:'+cb+'&headers=1&sheet=Games&t='+Date.now();document.head.appendChild(sc)}
+if(window.claude&&typeof window.claude.use==='function'){
+ window.claude.use('user').then(async u=>{try{owner=(await u?.isOwner())??false}catch(e){}}).catch(()=>{});
+ window.claude.use('artifact').then(a=>{art=a}).catch(()=>{});
+}
+}
+</script>
+<script id="r4g-back">window.R4G_BACK_DEFAULT='';window.R4G_BACK_NO_PILL=true;
+/* Back one layer (Matt, Dec 21): every page always has a way back to where you came from. */
+(function(){
+ var B='https://robotz4good.github.io/';
+ var PAGES={'room.html':'Room 234','immersive.html':'Immersive Experiences','hallway.html':'Backpack Buddies','gameshelf.html':'the Game Shelf','studentroom.html':'the Student Room Builder','':'the Lobby','index.html':'the Lobby'};
+ var here=(location.pathname.split('/').pop()||'');
+ var DEF=window.R4G_BACK_DEFAULT||'';
+ function pageOf(u){try{var x=new URL(u,location.href);if(x.origin!==location.origin)return null;var p=x.pathname.split('/').pop()||'';return (p in PAGES)?p:null}catch(e){return null}}
+ var key='r4g-back:'+here,par=null;
+ try{var q=new URLSearchParams(location.search).get('from');if(q!==null&&(q in PAGES))par=q}catch(e){}
+ if(par===null){var r=pageOf(document.referrer);if(r!==null&&r!==here)par=r}
+ if(par===null){try{var sv=sessionStorage.getItem(key);if(sv!==null&&(sv in PAGES))par=sv}catch(e){}}
+ if(par===null)par=DEF;
+ try{sessionStorage.setItem(key,par)}catch(e){}
+ var href=B+(par==='index.html'?'':par),label='\u2190 Back to '+PAGES[par];
+ function fix(a){if(!a||a.__r4g)return;a.__r4g=1;a.href=href;a.target='_top';a.removeAttribute('rel');a.textContent=label}
+ function sweep(){var n=document.querySelectorAll('.back234,a#back.go,a#hroom,a[data-r4g-back]');for(var i=0;i<n.length;i++)fix(n[i]);return n.length}
+ function pill(){
+  var st=document.createElement('style');st.textContent='#r4gBack{position:fixed;left:calc(10px + env(safe-area-inset-left));bottom:calc(10px + env(safe-area-inset-bottom));z-index:2147483000;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:rgba(20,18,16,.88);color:#fff;font:800 16px/1 Inter,system-ui,-apple-system,sans-serif;text-decoration:none;border:2px solid #ffd27a;box-shadow:0 4px 14px rgba(0,0,0,.35)}#r4gBack:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}';
+  if(window.R4G_BACK_POS==='top')st.textContent+='#r4gBack{bottom:auto;top:calc(52px + env(safe-area-inset-top))}';document.head.appendChild(st);var a=document.createElement('a');a.id='r4gBack';a.setAttribute('data-r4g-back','');document.body.appendChild(a);fix(a)}
+ function go(){if(!window.R4G_BACK_NO_PILL)pill();sweep();var t=0,iv=setInterval(function(){sweep();if(++t>40)clearInterval(iv)},250)}
+ if(document.body)go();else addEventListener('DOMContentLoaded',go);
+})();
+</script>
+</body>
+</html>

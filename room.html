@@ -249,6 +249,7 @@ body.mr-on #todayr{display:none}@media(max-width:640px){#todaya span{display:non
 #tour .trf{display:flex;gap:8px;flex-wrap:wrap}
 #trnext{background:transparent!important;border-color:transparent!important;color:#c9d6e4!important;font-weight:500!important}
 #tropen{border-color:#ffd23f!important}
+#upimm{display:inline-flex;align-items:center;min-height:44px;padding:6px 14px;border-radius:10px;background:#2a7a4b;color:#fff!important;font:700 17px Inter,system-ui,sans-serif;text-decoration:none;white-space:nowrap}#upimm:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
 @media(prefers-reduced-motion:reduce){#trb button.blink{animation:none;background:#7a6215}}
 @media(max-width:600px){#tour{top:112px;bottom:auto;padding:10px 12px;font-size:15px;max-height:calc(100vh - 330px);overflow:auto}#tour button{min-height:44px;font-size:16px}#walkhint{display:none!important}}
 </style>
@@ -3031,7 +3032,10 @@ const AVSRC="(()=>{const KEY='room234-avatar';\n  const ramp=stops=>t=>{t=Math.m
  let nopeT=0;const hallNope=()=>{const n=performance.now();if(n-nopeT<4000)return;nopeT=n;say(window.__FUNOFF?'The door is closed today. 🚪':'No hallway in Walk mode. Use My avatar and walk out the front door.',false,2600)};
  window.__hallOK=FL.hall!==false&&!window.__FUNOFF;window.__pushOK=true;
  // the hallway is its own site now: the door just opens its link in a new tab and sends you back to the overview
- window.__openHall=async where=>{if(busy)return;if(!window.__hallOK||walk){hallNope();return}busy=true;const url=(CFG.hallway&&CFG.hallway.url)||'';const wasMe=DR.on&&DR.kind==='me';
+ window.__openHall=async where=>{if(busy)return;
+  // teacher tour build: always the site's own Backpack Buddies hallway, same tab, so the hallway's Room 234 button goes back one layer
+  {const u=HALL.url;busy=true;document.getElementById('hftxt').textContent='Out into the 2nd floor hallway\u2026';await fadeTo(1);try{window.top.location.href=u}catch(_){location.href=u}setTimeout(()=>{busy=false;fadeTo(0)},5000);return}
+  if(!window.__hallOK||walk){hallNope();return}busy=true;const url=(CFG.hallway&&CFG.hallway.url)||'';const wasMe=DR.on&&DR.kind==='me';
   let code='';try{if(wasMe&&window.__AV){const c={};for(const k in window.__AV.cfg){const v=window.__AV.cfg[k];c[k]=typeof v==='number'?Math.round(v*1000)/1000:v}code='AV1.'+btoa(unescape(encodeURIComponent(JSON.stringify(c)))).replace(/=+$/,'')}}catch(_){}
   if(url&&/^https:\/\//.test(url)){try{window.open(url,'_blank','noopener')}catch(_){}}
   let copied=false;if(code&&url){try{if(navigator.clipboard){await Promise.race([navigator.clipboard.writeText(code).then(()=>{copied=true}).catch(()=>{}),new Promise(r=>setTimeout(r,600))])}}catch(_){}}
@@ -4179,6 +4183,7 @@ document.getElementById('load').remove();
  const T=document.createElement('div');T.id='tour';T.setAttribute('data-k','');T.setAttribute('role','region');T.setAttribute('aria-label','Teacher tour');
  T.innerHTML='<div class="trh"><b>Teacher tour</b><button type="button" id="trx" aria-label="Hide the tour">\u00d7</button></div><div id="trb"></div><p id="trt"></p><div class="trf"><button type="button" id="trret" hidden>\u21a9 Return</button><button type="button" id="trnext">Skip this one \u203a</button></div>';
  document.body.appendChild(T);
+ const up=document.createElement('a');up.id='upimm';up.href='https://robotz4good.github.io/immersive.html';up.target='_top';up.textContent='\u21a9 Immersive Experiences';up.setAttribute('data-k','');up.title='Back to Immersive Experiences';$('views').insertBefore(up,$('views').firstChild);
  const reopen=document.createElement('button');reopen.type='button';reopen.id='tropen';reopen.textContent='Tour';reopen.setAttribute('data-k','');reopen.hidden=true;$('views').insertBefore(reopen,$('views').firstChild);
  let open=1,cur=-1,ret=null,seatOn=false;const seen=new Set();
  const HL=new THREE.Group();HL.renderOrder=999;scene.add(HL);let hlOn=null,hlT=0;
@@ -4213,6 +4218,7 @@ document.getElementById('load').remove();
  // the old Student seat view now swivels too; any other view or Walk ends the seat
  vb.addEventListener('click',e=>{const b=e.target.closest('button[data-v="back"]');if(b){e.stopImmediatePropagation();e.preventDefault();show(0);b.closest('details')&&(b.closest('details').open=false);return}
   if(e.target.closest('button[data-v],#walkbtn,#mousebtn,#brkbtn,#easybtn'))leaveSeat()},true);
+ {const place=()=>{if(innerWidth<=600){const r=$('bar').getBoundingClientRect();T.style.top=Math.round(Math.max(8,r.bottom+8))+'px'}else T.style.top=''};addEventListener('resize',place);setInterval(place,800);place()}
  lastFit='';enterWalk(false);draw();
 }
 requestAnimationFrame(loop);

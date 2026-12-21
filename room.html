@@ -4147,8 +4147,22 @@ document.getElementById('load').remove();
  views.tshelf=[[2.5,6.6,5.9],[14,6,5.9]];
  let projO=null;scene.traverse(o=>{const n=o.userData&&o.userData.name;if(!projO&&n&&/^Projects/i.test(n))projO=o});
  if(projO){const c=new THREE.Box3().setFromObject(projO).getCenter(new THREE.Vector3());const d=new THREE.Vector3(-c.x,0,-c.z).normalize();views.tproj=[c.clone().addScaledVector(d,7).setY(c.y+1).toArray(),c.toArray()]}
+ // stops at the student seat: each one blinks in the room, and its button pulls the camera in close
+ const meshes=f=>{const a=[];scene.traverse(o=>{if(o.isMesh&&f(o))a.push(o)});return a};
+ const SEATSTOPS=[
+  {id:'cb',b:'Chromebook',sub:1,objs:()=>window.__cb?[window.__cb]:meshes(o=>o.userData.name==='Chromebook'),
+   x:'The Chromebook is every student\u2019s home base. Its four tiles are links, and the teacher picks them: put whatever your students use most right here.',
+   tip:'Chromebook: four link tiles. Teachers, add whatever your students use most.'},
+  {id:'sticky',b:'Sticky notes',sub:1,objs:()=>meshes(o=>o.userData.sticky),
+   x:'The sticky pad is a direct line to the teacher. Students click it to send the teacher an email.',
+   tip:'Sticky notes: a direct email to the teacher.'},
+  {id:'drive',b:'Drive buddy',sub:1,objs:()=>window.__drvParts&&window.__drvParts.length?window.__drvParts:window.__drv?[window.__drv]:[],
+   x:'The Drive buddy is a little squish toy that opens Google Drive. Use it to nudge students to keep their digital lives organized in Drive: notes, projects and typed work, all in folders.',
+   tip:'Drive buddy: opens Google Drive. Encourage students to organize their digital lives there.'}
+ ].filter(t=>t.objs().length);
  const STEPS=[
-  {id:'seat',b:'Student seat',x:'This is what a student sees from their seat. Drag or swipe to swivel all the way around. '+(matchMedia('(hover: hover)').matches?'Hover over anything to see what it does.':'Tap anything to open it.')},
+  {id:'seat',b:'Student seat',x:'This is what a student sees from their seat. Drag or swipe to swivel all the way around. Start with the blinking Chromebook. '+(matchMedia('(hover: hover)').matches?'Hover over anything to see what it does.':'Tap anything to open it.')},
+  ...SEATSTOPS,
   {id:'tread',b:'Readings',x:'The file cabinet holds the readings. Each drawer is a term, and the top drawer is the newest reading. A teacher adds readings in a Google Sheet, and the room updates without anyone re-posting the site.'},
   {id:'tshelf',b:'Game Shelf',x:'The bookcase is the Game Shelf: every class review game in one place. Click it to open the shelf. The list comes from the Games tab of the sheet.'},
   projO&&{id:'tproj',b:'Projects',x:'The Projects cabinet. A teacher lists projects in the sheet, and an empty list hides the cabinet.'},
@@ -4161,29 +4175,40 @@ document.getElementById('load').remove();
   [/^Old whiteboard/,'Quote board: a rotating quote picked in the sheet.'],[/Late Work Policy/,'Class policy poster: click to read it.'],[/^W schedule/,'Bell schedule: click to see the day.'],
   [/^Suggestion box/,'Suggestion box: students send ideas through a form.'],[/library poster/i,'School library: a link out to the library.'],[/Quizlet|Blooket|Gimkit/,'Study games: links to the class sets.'],
   [/Classroom door/,'Front door: out to the hallway, where students\u2019 avatars collect school-supply buddies.'],[/^Projects/,'Projects cabinet: project links from the sheet.']];
- window.__tourTip=o=>{if(T.hidden)return '';let x=o;while(x){const n=x.userData&&x.userData.name;if(n)for(const[r,t]of TIPS)if(r.test(n))return t;x=x.parent}return ''};
+ window.__tourTip=o=>{if(T.hidden)return '';for(const t of SEATSTOPS){const set=t.objs();let x=o;while(x){if(set.includes(x))return t.tip;x=x.parent}}let x=o;while(x){const n=x.userData&&x.userData.name;if(n)for(const[r,t]of TIPS)if(r.test(n))return t;x=x.parent}return ''};
  const T=document.createElement('div');T.id='tour';T.setAttribute('data-k','');T.setAttribute('role','region');T.setAttribute('aria-label','Teacher tour');
  T.innerHTML='<div class="trh"><b>Teacher tour</b><button type="button" id="trx" aria-label="Hide the tour">\u00d7</button></div><div id="trb"></div><p id="trt"></p><div class="trf"><button type="button" id="trret" hidden>\u21a9 Return</button><button type="button" id="trnext">Skip this one \u203a</button></div>';
  document.body.appendChild(T);
  const reopen=document.createElement('button');reopen.type='button';reopen.id='tropen';reopen.textContent='Tour';reopen.setAttribute('data-k','');reopen.hidden=true;$('views').insertBefore(reopen,$('views').firstChild);
  let open=1,cur=-1,ret=null,seatOn=false;const seen=new Set();
- const leaveSeat=()=>{if(!seatOn)return;seatOn=false;controls.maxPolarAngle=Math.PI*0.495;controls.minDistance=0.4;controls.enablePan=controls.enableZoom=true};
+ const HL=new THREE.Group();HL.renderOrder=999;scene.add(HL);let hlOn=null,hlT=0;
+ function setHL(t){if(hlOn===t)return;hlOn=t;while(HL.children.length){const c=HL.children[0];HL.remove(c);c.geometry.dispose()}if(!t)return;
+  const b=new THREE.Box3();t.objs().forEach(o=>b.expandByObject(o));const sz=b.getSize(new THREE.Vector3()).addScalar(0.12),c=b.getCenter(new THREE.Vector3());
+  const g=new THREE.BoxGeometry(sz.x,sz.y,sz.z);const f=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:0xffd23f,transparent:true,opacity:.25,depthTest:false}));
+  const e=new THREE.LineSegments(new THREE.EdgesGeometry(g),new THREE.LineBasicMaterial({color:0xffd23f,transparent:true,depthTest:false}));
+  for(const m of[f,e]){m.position.copy(c);m.raycast=()=>{};m.renderOrder=999;HL.add(m)}}
+ setInterval(()=>{if(!HL.children.length)return;hlT+=0.12;const a=0.5+0.5*Math.sin(hlT*3);HL.children[0].material.opacity=0.08+0.3*a;HL.children[1].material.opacity=0.35+0.65*a},40);
+ function focusOn(t){const b=new THREE.Box3();t.objs().forEach(o=>b.expandByObject(o));const c=b.getCenter(new THREE.Vector3()),r=Math.max(0.25,b.getSize(new THREE.Vector3()).length()/2);
+  const d=P0.clone().sub(c);d.y=Math.max(d.y,0.8);d.normalize();const p1=c.clone().addScaledVector(d,Math.max(1.1,r*2.6));
+  tween={p0:camera.position.clone(),t0:controls.target.clone(),p1,t1:c,s:performance.now()};if(reduce){camera.position.copy(p1);controls.target.copy(c);tween=null}}
+ const leaveSeat=()=>{setHL(null);if(!seatOn)return;seatOn=false;controls.maxPolarAngle=Math.PI*0.495;controls.minDistance=0.4;controls.enablePan=controls.enableZoom=true};
  function goSeat(){lastFit='';if(walk)exitWalk();try{if(DR.on)DR.exit()}catch(_){}window.__seatLock=false;tween=null;seatOn=true;
   camera.position.copy(P0);controls.target.copy(P0).addScaledVector(SEATDIR,0.45);controls.minDistance=0.3;controls.maxPolarAngle=Math.PI*0.8;
   controls.enabled=controls.enableRotate=true;controls.enablePan=controls.enableZoom=false;try{controls.update()}catch(_){}}
- const here=()=>seatOn?'seat':walk?'walk':null;
+ const here=()=>seatOn&&!(STEPS[cur]&&STEPS[cur].sub)?'seat':walk?'walk':null;
  function show(i,how){const s=STEPS[i];if(!s)return;const from=here();if(s.id!=='seat'&&s.id!=='walk'&&from)ret=from;
   seen.add(s.id);cur=i;open=Math.max(open,i+2);
-  if(s.id==='seat'){goSeat();ret=null}else if(s.id==='walk'){leaveSeat();if(!walk)enterWalk(false);ret=null}else{leaveSeat();if(walk)exitWalk();try{if(DR.on)DR.exit()}catch(_){}go(s.id)}
+  if(s.id==='seat'){goSeat();ret=null}else if(s.sub){if(!seatOn)goSeat();ret='seat';setHL(null);focusOn(s)}else if(s.id==='walk'){leaveSeat();if(!walk)enterWalk(false);ret=null}else{leaveSeat();if(walk)exitWalk();try{if(DR.on)DR.exit()}catch(_){}go(s.id)}
   draw(s.x)}
  function draw(txt){const nxt=STEPS.findIndex(s=>!seen.has(s.id));
-  $('trb').innerHTML=STEPS.slice(0,Math.min(open,STEPS.length)).map((s,i)=>(i===1?'<span class="trg">Other views</span>':'')+`<button type="button" data-i="${i}" class="${i===nxt?'blink':''}${i===cur?' on':''}">${s.b}</button>`).join('');
+  $('trb').innerHTML=STEPS.slice(0,Math.min(open,STEPS.length)).map((s,i)=>(s.sub&&!(STEPS[i-1]||{}).sub?'<span class="trg">At the seat</span>':s.id==='tread'?'<span class="trg">Other views</span>':'')+`<button type="button" data-i="${i}" class="${i===nxt?'blink':''}${i===cur?' on':''}">${s.b}</button>`).join('');
   $('trt').textContent=txt||(nxt===0?'Start at a student\u2019s seat. Tap the blinking button. Nothing here is required: you can also just walk around.':'');
   $('trret').hidden=!(ret&&cur>0&&STEPS[cur].id!=='walk');$('trret').textContent=ret==='walk'?'\u21a9 Back to walking':'\u21a9 Back to the seat';
-  $('trnext').hidden=nxt<0;}
+  $('trnext').hidden=nxt<0;
+  setHL(seatOn&&STEPS[nxt]&&STEPS[nxt].sub?STEPS[nxt]:null)}
  $('trb').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b)show(+b.dataset.i)});
  $('trnext').onclick=()=>{const nxt=STEPS.findIndex(s=>!seen.has(s.id));if(nxt<0)return;seen.add(STEPS[nxt].id);open=Math.max(open,nxt+2);draw()};
- $('trret').onclick=()=>{const r=ret;ret=null;if(r==='seat')goSeat();else if(r==='walk'){leaveSeat();enterWalk(false)}cur=STEPS.findIndex(s=>s.id===r||(r==='seat'&&s.id==='seat'));draw()};
+ $('trret').onclick=()=>{const r=ret;ret=null;if(r==='seat'){goSeat();cur=0;draw();return}else if(r==='walk'){leaveSeat();enterWalk(false)}cur=STEPS.findIndex(s=>s.id===r||(r==='seat'&&s.id==='seat'));draw()};
  $('trx').onclick=()=>{T.hidden=true;reopen.hidden=false};reopen.onclick=()=>{T.hidden=false;reopen.hidden=true;draw()};
  // the old Student seat view now swivels too; any other view or Walk ends the seat
  vb.addEventListener('click',e=>{const b=e.target.closest('button[data-v="back"]');if(b){e.stopImmediatePropagation();e.preventDefault();show(0);b.closest('details')&&(b.closest('details').open=false);return}

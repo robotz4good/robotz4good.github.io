@@ -87,4 +87,5 @@ function tick(t){const ts=t/1000;for(const P of PORTALS){P.mat.uniforms.t.value=
  if(opening){const u=Math.min(1,(t-opening.t0)/1000),e=u*u*(3-2*u),P=opening.P;P.mat.uniforms.boost.value=e;cam.position.lerpVectors(opening.cp,new THREE.Vector3(P.x,1.55,P.z+.6),e);cam.lookAt(P.x,1.55,P.z)}
  rd.render(sc,cam);requestAnimationFrame(tick)}requestAnimationFrame(tick);
 document.title='Immersive Experiences';
-</script></body></html>
+</script><script id="r4g-count" src="counter.js" data-page="immersive" defer></script>
+</body></html>

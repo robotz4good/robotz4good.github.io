@@ -876,12 +876,7 @@ function escTick(dt,t){if(FIGHT.on)return;dustTick(dt);scatTick(dt,t);const E=ES
  E.dt=(E.dt||0)-dt;if(E.dt<=0){E.dt=0.045;dustAt(p.x,GY,p.z)}E.gt=(E.gt===undefined?0.6:E.gt)-dt;if(E.gt<=0){E.gt=0.55+Math.random()*0.5;giggle()}
  if(E.dir){const cfx=camera.position.x-p.x,cfz=camera.position.z-p.z,away=E.dir[0]*cfx+E.dir[1]*cfz<0;const want=away?'back':'front';if(want!==E.face){E.face=want;E.sp.material.map=want==='back'?backTex(E.id):spTex(E.id);E.sp.material.needsUpdate=true}}
  E.bt=(E.bt||0)-dt;if(E.bt<=0){E.bt=0.3;escBar()}}
-// live visitor counter: anonymous (a random code for this tab only), same counter as Room 234
-{const U='https://script.google.com/macros/s/AKfycbyEmVtWl8Bi4m0TXCH6SKlRY4hVxmiDj99eSUKnBK4lvrCu2wkG1sInX1Pc8wd2_5prkw/exec';const el=document.createElement('span');el.id='livecount';el.hidden=true;el.style.cssText='font-size:10px;font-weight:800;background:#e8fbe8;color:#145a14;border-radius:6px;padding:2px 6px';const bar=document.querySelector('.bar');if(bar)bar.appendChild(el);
- let sid='';try{sid=sessionStorage.getItem('hall234tab')||''}catch(_){}if(!sid){sid=Array.from(crypto.getRandomValues(new Uint8Array(9)),b=>(b%36).toString(36)).join('');try{sessionStorage.setItem('hall234tab',sid)}catch(_){}}
- const ping=()=>{if(document.hidden)return;const cb='__h234c'+Math.random().toString(36).slice(2);const sc=document.createElement('script');const done=()=>{window[cb]=function(){};sc.remove();setTimeout(()=>{try{delete window[cb]}catch(_){}},60000)};
-  window[cb]=d=>{done();if(d&&typeof d.live==='number'){el.textContent='● '+d.live+' here now';el.hidden=false}};sc.onerror=done;sc.src=U+'?s='+sid+'&w=hall&cb='+cb;document.head.appendChild(sc);setTimeout(done,15000)};
- ping();setInterval(ping,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)ping()})}
+// live "here now" counter removed from the public copy (Matt, Dec 22)
 // returning visitors: your buddies are where you left them
 try{const j=JSON.parse(localStorage.getItem('hall-buddies')||'null');if(j&&j.active&&SPRITES.some(x=>x.id===j.active)){BUD.pack=(j.pack||[]).filter(id=>SPRITES.some(x=>x.id===id)&&id!==j.active);setTimeout(()=>{if(!BUD.active)setActive(j.active,null)},300)}}catch(_){}
 

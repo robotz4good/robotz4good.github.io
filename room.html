@@ -250,7 +250,7 @@ body.mr-on #todayr{display:none}@media(max-width:640px){#todaya span{display:non
 #trreset{background:transparent!important;border-color:transparent!important;color:#c9d6e4!important;font-weight:500!important}
 #trnext{background:transparent!important;border-color:transparent!important;color:#c9d6e4!important;font-weight:500!important}
 #tropen{border-color:#ffd23f!important}
-#upimm{display:inline-flex;align-items:center;min-height:44px;padding:6px 14px;border-radius:10px;background:#2a7a4b;color:#fff!important;font:700 17px Inter,system-ui,sans-serif;text-decoration:none;white-space:nowrap}#upimm:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
+#upimm .upsm{display:none}#upimm{display:inline-flex;align-items:center;min-height:44px;padding:6px 14px;border-radius:10px;background:#2a7a4b;color:#fff!important;font:700 17px Inter,system-ui,sans-serif;text-decoration:none;white-space:nowrap}#upimm:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
 @media(prefers-reduced-motion:reduce){#trb button.blink{animation:none;background:#7a6215}}
 /* phones (Matt, Dec 22): smaller, see-through, obvious Hide/Menu, toolbar still drags by its ⋮⋮ grip */
 @media(max-width:600px),(max-height:500px){
@@ -267,6 +267,11 @@ body.mr-on #todayr{display:none}@media(max-width:640px){#todaya span{display:non
  #pad button,#padr button{min-width:50px!important;min-height:50px!important;font-size:18px!important;opacity:.85}
  #tour{left:6px;width:min(300px,calc(100vw - 12px));padding:8px 10px;font-size:13px;line-height:1.35;background:rgba(18,22,30,.68);backdrop-filter:blur(4px);border-radius:12px}
  #tour .trh b{font-size:15px}
+ #tour{max-height:44vh;overflow:auto}
+ #trb button:not(.blink):not(.on),#trb .trg{display:none}
+ #bar.panel.idle,#bar.panel.idle:hover{opacity:.8!important}
+ #livecount{display:none!important}
+ #upimm .uplg{display:none}#upimm .upsm{display:inline}
  #tour button{min-height:34px!important;font-size:13px!important;padding:0 10px!important;border-radius:9px}
  #trb{gap:5px}#trt{margin:6px 0 4px}
 }
@@ -4189,7 +4194,7 @@ document.getElementById('load').remove();
   {id:'tread',b:'Readings',x:'The file cabinet holds the readings. Each drawer is a term, and the top drawer is the newest reading. A teacher adds readings in a Google Sheet, and the room updates without anyone re-posting the site.'},
   {id:'tshelf',b:'Game Shelf',x:'The bookcase is the Game Shelf: every class review game in one place. Click it to open the shelf. The list comes from the Games tab of the sheet.'},
   projO&&{id:'tproj',b:'Projects',x:'The Projects cabinet. A teacher lists projects in the sheet, and an empty list hides the cabinet.'},
-  {id:'board',b:'Whiteboard',x:'The agenda: homework, the do now, the exit ticket and today\u2019s links, all typed into the Agenda tab of the sheet.'},
+  {id:'board',b:'Whiteboard',x:'The agenda: homework, the do now, classwork and projects, all typed into the Agenda tab of the sheet.'},
   {id:'walk',b:'Walk around',x:'Now explore on your own. Use W A S D or the arrows to walk. The Fun menu has Mouse mode and Break stuff, the game side that keeps students coming back.'}
  ].filter(Boolean);
  const TIPS=[[/^Chromebook/,'Chromebook: the students\u2019 shortcuts (Classroom, email, forms). The tiles come from the sheet.'],[/^Sticky notes/,'Sticky notes: students leave the teacher a message.'],
@@ -4202,7 +4207,7 @@ document.getElementById('load').remove();
  const T=document.createElement('div');T.id='tour';T.setAttribute('data-k','');T.setAttribute('role','region');T.setAttribute('aria-label','Teacher tour');
  T.innerHTML='<div class="trh"><b>Teacher tour</b><button type="button" id="trx" aria-label="Hide the tour">\u00d7</button></div><div id="trb"></div><p id="trt"></p><div class="trf"><button type="button" id="trret" hidden>\u21a9 Return</button><button type="button" id="trnext">Skip this one \u203a</button><button type="button" id="trreset" hidden>Start over</button></div>';
  document.body.appendChild(T);
- const up=document.createElement('a');up.id='upimm';up.href='https://robotz4good.github.io/immersive.html';up.target='_top';up.textContent='\u21a9 Immersive Experiences';up.setAttribute('data-k','');up.title='Back to Immersive Experiences';$('views').insertBefore(up,$('views').firstChild);
+ const up=document.createElement('a');up.id='upimm';up.href='https://robotz4good.github.io/immersive.html';up.target='_top';up.innerHTML='\u21a9 <span class="uplg">Immersive Experiences</span><span class="upsm">Immersive</span>';up.setAttribute('data-k','');up.title='Back to Immersive Experiences';$('views').insertBefore(up,$('views').firstChild);
  const reopen=document.createElement('button');reopen.type='button';reopen.id='tropen';reopen.textContent='Tour';reopen.setAttribute('data-k','');reopen.hidden=true;$('views').insertBefore(reopen,$('views').firstChild);
  let open=1,cur=-1,ret=null,seatOn=false;const seen=new Set();const TK='r234-tour';let resumed=false;
  try{const t=JSON.parse(localStorage.getItem(TK)||'null');if(t&&Date.now()-t.at<7200000&&Array.isArray(t.seen)&&t.seen.length){t.seen.forEach(x=>{if(STEPS.some(s=>s.id===x))seen.add(x)});open=Math.max(1,t.open|0);resumed=seen.size>0}}catch(_){}
@@ -4215,7 +4220,7 @@ document.getElementById('load').remove();
   for(const m of[f,e]){m.position.copy(c);m.raycast=()=>{};m.renderOrder=999;HL.add(m)}}
  setInterval(()=>{if(!HL.children.length)return;hlT+=0.12;const a=0.5+0.5*Math.sin(hlT*3);HL.children[0].material.opacity=0.08+0.3*a;HL.children[1].material.opacity=0.35+0.65*a},40);
  function focusOn(t){const b=new THREE.Box3();t.objs().forEach(o=>b.expandByObject(o));const c=b.getCenter(new THREE.Vector3()),r=Math.max(0.25,b.getSize(new THREE.Vector3()).length()/2);
-  const d=P0.clone().sub(c);d.y=Math.max(d.y,0.8);d.normalize();const p1=c.clone().addScaledVector(d,Math.max(1.1,r*2.6));
+  const d=P0.clone().sub(c);d.y=Math.max(d.y,0.8);d.normalize();const p1=c.clone().addScaledVector(d,Math.max(1.1,r*2.6)*(innerWidth<=600?1.45:1));
   tween={p0:camera.position.clone(),t0:controls.target.clone(),p1,t1:c,s:performance.now()};if(reduce){camera.position.copy(p1);controls.target.copy(c);tween=null}}
  const leaveSeat=()=>{setHL(null);if(!seatOn)return;seatOn=false;controls.maxPolarAngle=Math.PI*0.495;controls.minDistance=0.4;controls.enablePan=controls.enableZoom=true};
  function goSeat(){lastFit='';if(walk)exitWalk();try{if(DR.on)DR.exit()}catch(_){}window.__seatLock=false;tween=null;seatOn=true;
@@ -4224,7 +4229,7 @@ document.getElementById('load').remove();
  const here=()=>seatOn&&!(STEPS[cur]&&STEPS[cur].sub)?'seat':walk?'walk':null;
  function show(i,how){const s=STEPS[i];if(!s)return;const from=here();if(s.id!=='seat'&&s.id!=='walk'&&from)ret=from;
   seen.add(s.id);cur=i;open=Math.max(open,i+2);
-  if(s.id==='seat'){goSeat();ret=null}else if(s.sub){if(!seatOn)goSeat();ret='seat';setHL(null);focusOn(s)}else if(s.id==='walk'){leaveSeat();if(!walk)enterWalk(false);ret=null}else{leaveSeat();if(walk)exitWalk();try{if(DR.on)DR.exit()}catch(_){}go(s.id)}
+  if(s.id==='seat'){goSeat();ret=null}else if(s.sub){if(!seatOn)goSeat();ret='seat';setHL(null);focusOn(s)}else if(s.id==='walk'){leaveSeat();if(!walk)enterWalk(false);ret=null}else{leaveSeat();if(walk)exitWalk();try{if(DR.on)DR.exit()}catch(_){}go(s.id);if(innerWidth<=600){const k=1.8,t1=new THREE.Vector3(...views[s.id][1]),p1=new THREE.Vector3(...views[s.id][0]).sub(t1).multiplyScalar(k).add(t1);if(tween)tween.p1=p1;else camera.position.copy(p1)}}
   draw(s.x)}
  function draw(txt){saveT();const nxt=STEPS.findIndex(s=>!seen.has(s.id));
   $('trb').innerHTML=STEPS.slice(0,Math.min(open,STEPS.length)).map((s,i)=>(s.sub&&!(STEPS[i-1]||{}).sub?'<span class="trg">At the seat</span>':s.id==='tread'?'<span class="trg">Other views</span>':'')+`<button type="button" data-i="${i}" class="${i===nxt?'blink':''}${i===cur?' on':''}">${s.b}</button>`).join('');
@@ -4241,7 +4246,13 @@ document.getElementById('load').remove();
  // the old Student seat view now swivels too; any other view or Walk ends the seat
  vb.addEventListener('click',e=>{const b=e.target.closest('button[data-v="back"]');if(b){e.stopImmediatePropagation();e.preventDefault();show(0);b.closest('details')&&(b.closest('details').open=false);return}
   if(e.target.closest('button[data-v],#walkbtn,#mousebtn,#brkbtn,#easybtn'))leaveSeat()},true);
- {const place=()=>{if(innerWidth<=600){const r=$('bar').getBoundingClientRect();T.style.top=Math.round(Math.max(8,r.bottom+8))+'px'}else T.style.top=''};addEventListener('resize',place);setInterval(place,800);place()}
+ // phones: the card sits under the toolbar while walking, and at the bottom at a stop; then the 3D view is shifted up so the stop stays in the clear space between toolbar and card
+ {let off=0;const setOff=d=>{if(d===off)return;off=d;if(d)camera.setViewOffset(innerWidth,innerHeight,0,d,innerWidth,innerHeight);else camera.clearViewOffset()};
+  const place=()=>{const ph=innerWidth<=600;if(!ph){T.style.top='';T.style.bottom='';setOff(0);return}
+   const br=$('bar').getBoundingClientRect();
+   if(walk||T.hidden||cur<0){T.style.bottom='auto';T.style.top=Math.round(Math.max(8,br.bottom+8))+'px';setOff(0);return}
+   T.style.top='auto';T.style.bottom='8px';const ct=T.getBoundingClientRect().top,cy=(Math.max(0,br.bottom)+ct)/2;setOff(Math.max(0,Math.round(innerHeight/2-cy)))};
+  addEventListener('resize',()=>{off=-1;place()});setInterval(place,300);place()}
  lastFit='';enterWalk(false);draw();
 }
 requestAnimationFrame(loop);

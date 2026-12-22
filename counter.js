@@ -2,7 +2,7 @@
    Sends only: which page, "first visit ever on this browser?" and "first visit today?".
    No IDs, no cookies, no names. The browser remembers its own last-visit day per page. */
 (function(){
-  var URL='';  /* the robotz4good usage web app /exec URL goes here */
+  var URL='https://script.google.com/macros/s/AKfycbyLzC0E3gq2Sy-prvExcdknjH77-HGPFWIlA3c8dt_zep2veDDhfTMJNaOUrrmun37M/exec';  /* the robotz4good usage web app /exec URL goes here */
   try{
     if(!URL)return;
     var me=document.currentScript,page=(me&&me.getAttribute('data-page'))||'';

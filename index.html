@@ -349,7 +349,7 @@ function office(d,name,th,t){const [x,z,ry]=wallPt(th,t,.06);
  const dm=new THREE.MeshStandardMaterial({map:m,emissiveMap:e,emissive:0xffffff,emissiveIntensity:1.1,roughness:.45});
  const door=new THREE.Mesh(new THREE.PlaneGeometry(DW,DH),dm);door.position.set(x,DH/2,z);door.rotation.y=ry;scene.add(door);
  const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;scene.add(g);const cm=new THREE.MeshStandardMaterial({color:0x24160c,roughness:.6});
- for(const s of[-1,1]){const b=new THREE.Mesh(new THREE.BoxGeometry(.12,DH+.2,.12),cm);b.position.set(s*(DW/2+.07),(DH+.2)/2,.04);g.add(b)}{const hd=new THREE.Mesh(new THREE.BoxGeometry(DW+.26,.12,.12),cm);hd.position.set(0,DH+.14,.04);g.add(hd)} // trim across the top too, like a real door (Matt)
+ for(const s of[-1,1]){const b=new THREE.Mesh(new THREE.BoxGeometry(.12,DH+.12,.12),cm);b.position.set(s*(DW/2+.055),(DH+.12)/2,.04);g.add(b)}{const hd=new THREE.Mesh(new THREE.BoxGeometry(DW+.23,.12,.12),cm);hd.position.set(0,DH+.055,.04);g.add(hd)} // trim across the top too, like a real door (Matt)
  if(!LINKS[name]){const a=Math.atan2(DH*.62,DW),L=Math.hypot(DW,DH*.62)+.3;tapeStrip(g,L,0,DH*.5,.09,a);tapeStrip(g,L,0,DH*.5,.11,-a)}
  door.userData.view=d.view;door.userData.door=name;if(TIP[name]){door.userData.tip=TIP[name]+(LINKS[name]?'':' (coming soon)');TIPS.push(door)}if(LINKS[name]){door.userData.link=LINKS[name];door.userData.linkName=name.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase())}PICK.push(door);office.last=door;const F=(FOCUS[d.view]=FOCUS[d.view]||{mats:[],signs:[],lights:[]});F.mats.push(dm);
  return DH+.16}

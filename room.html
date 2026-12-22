@@ -252,7 +252,25 @@ body.mr-on #todayr{display:none}@media(max-width:640px){#todaya span{display:non
 #tropen{border-color:#ffd23f!important}
 #upimm{display:inline-flex;align-items:center;min-height:44px;padding:6px 14px;border-radius:10px;background:#2a7a4b;color:#fff!important;font:700 17px Inter,system-ui,sans-serif;text-decoration:none;white-space:nowrap}#upimm:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
 @media(prefers-reduced-motion:reduce){#trb button.blink{animation:none;background:#7a6215}}
-@media(max-width:600px){#tour{top:112px;bottom:auto;padding:10px 12px;font-size:15px;max-height:calc(100vh - 330px);overflow:auto}#tour button{min-height:44px;font-size:16px}#walkhint{display:none!important}}
+/* phones (Matt, Dec 22): smaller, see-through, obvious Hide/Menu, toolbar still drags by its ⋮⋮ grip */
+@media(max-width:600px),(max-height:500px){
+ #bar.panel{left:6px;right:auto;max-width:calc(100vw - 12px);top:6px;padding:3px 6px;gap:3px 5px;background:rgba(255,255,255,.55)}
+ #bar .views>button,#bar .views>a,#bar summary,#bar .ddm button{font-size:13px!important;min-height:34px!important;padding:3px 9px!important}
+ #upimm{font-size:13px!important;min-height:34px!important;padding:3px 9px!important}
+ #bar .ttl,#bar .credit{display:none}
+ #barmin{min-height:34px;padding:0 10px;opacity:1;font-size:13px;font-weight:700}
+ #barmin::after{content:" Hide"}
+ #bar.mini{opacity:.85!important;background:rgba(255,255,255,.7)}
+ #bar.mini #barmax{min-height:36px;padding:0 10px;font-size:15px;font-weight:700}
+ #bar.mini #barmax::after{content:" Menu"}
+ #zoomb button{width:42px!important;height:42px!important;font-size:22px!important}
+ #pad button,#padr button{min-width:50px!important;min-height:50px!important;font-size:18px!important;opacity:.85}
+ #tour{left:6px;width:min(300px,calc(100vw - 12px));padding:8px 10px;font-size:13px;line-height:1.35;background:rgba(18,22,30,.68);backdrop-filter:blur(4px);border-radius:12px}
+ #tour .trh b{font-size:15px}
+ #tour button{min-height:34px!important;font-size:13px!important;padding:0 10px!important;border-radius:9px}
+ #trb{gap:5px}#trt{margin:6px 0 4px}
+}
+@media(max-width:600px){#tour{top:112px;bottom:auto;max-height:calc(100vh - 300px);overflow:auto}#walkhint{display:none!important}}
 </style>
 <body>
 <canvas data-k id="c"></canvas>
@@ -4218,7 +4236,8 @@ document.getElementById('load').remove();
  $('trnext').onclick=()=>{const nxt=STEPS.findIndex(s=>!seen.has(s.id));if(nxt<0)return;seen.add(STEPS[nxt].id);open=Math.max(open,nxt+2);draw()};
  $('trret').onclick=()=>{const r=ret;ret=null;if(r==='seat'){goSeat();cur=0;draw();return}else if(r==='walk'){leaveSeat();enterWalk(false)}cur=STEPS.findIndex(s=>s.id===r||(r==='seat'&&s.id==='seat'));draw()};
  $('trreset').onclick=()=>{seen.clear();open=1;cur=-1;ret=null;resumed=false;leaveSeat();if(!walk)enterWalk(false);draw()};
- $('trx').onclick=()=>{T.hidden=true;reopen.hidden=false};reopen.onclick=()=>{T.hidden=false;reopen.hidden=true;draw()};
+ $('trx').onclick=()=>{T.hidden=true;reopen.hidden=false};
+ try{$('barmin').addEventListener('click',()=>{if(innerWidth<=600&&!T.hidden){T.hidden=true;reopen.hidden=false}})}catch(_){}reopen.onclick=()=>{T.hidden=false;reopen.hidden=true;draw()};
  // the old Student seat view now swivels too; any other view or Walk ends the seat
  vb.addEventListener('click',e=>{const b=e.target.closest('button[data-v="back"]');if(b){e.stopImmediatePropagation();e.preventDefault();show(0);b.closest('details')&&(b.closest('details').open=false);return}
   if(e.target.closest('button[data-v],#walkbtn,#mousebtn,#brkbtn,#easybtn'))leaveSeat()},true);

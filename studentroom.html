@@ -79,6 +79,10 @@ body.student-only #panel,body.student-only #modeseg,body.student-only #backTeach
 body.studentmode #panel{display:none}
 body.decorating #deco{display:block}
 @media (max-width:760px){#panel,#deco{width:100%;top:auto;height:52vh;border-radius:14px 14px 0 0}}
+#zoomb{position:fixed;right:12px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:8px;z-index:20}
+#zoomb button{width:48px;height:48px;border-radius:12px;border:2px solid #1d2230;background:rgba(255,255,255,.88);color:#1d2230;font:700 26px/1 Inter,system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+#zoomb button:focus-visible{outline:3px solid #f2c14e;outline-offset:2px}
+@media(min-width:761px){body.decorating #zoomb{right:332px}}
 </style>
 </head>
 <body class="student-only">
@@ -837,7 +841,7 @@ function setMode(m){
   ctl.enabled=!stu; ceilG.visible=stu; spotG.visible = m==='teach' && showSpots; zoneG.visible=deco; tip(null);
   dynT.visible = m==='teach'; stG.visible = m!=='teach'; refreshPick();
   selIdx=-1; drag=null; paintSel();
-  if (stu){ look.yaw=0; look.pitch=-.16; cam.fov=60; if(!hintShown){ hintShown=true; setTimeout(function(){ $('stuhint').style.display='none'; },4500); } }
+  if (stu){ look.yaw=0; look.pitch=-.16; cam.fov=stuFov(); if(!hintShown){ hintShown=true; setTimeout(function(){ $('stuhint').style.display='none'; },4500); } }
   else { cam.fov=50; cam.position.copy(teachCam); ctl.target.set(0,.4,0); ctl.update(); }
   if (deco){ paintPanel(); decoSave(); }
   cam.updateProjectionMatrix(); resize();
@@ -884,8 +888,22 @@ $('exCp').onclick=function(){ var t=$('exTxt'); t.select(); var done=function(){
 
 /* ---------------- run ---------------- */
 function resize(){ var w=window.innerWidth, h=window.innerHeight, pw=w<=760?0:(mode==='teach'&&!STUDENT_ONLY)?340:(mode==='deco')?320:0;
-  ren.setSize(w,h); cam.aspect=(w-pw)/h; cam.setViewOffset(w,h,pw/2,0,w,h); cam.updateProjectionMatrix(); }
+  ren.setSize(w,h); cam.aspect=(w-pw)/h; if(mode==='stu')cam.fov=stuFov(); cam.setViewOffset(w,h,pw/2,0,w,h); cam.updateProjectionMatrix(); }
 window.addEventListener('resize',resize);
+/* zoom (Matt, Dec 22): the seat view starts wider (about 75 degrees across on any screen), and +/−, the mouse wheel or a pinch zoom it;
+   while decorating the same buttons move the camera in and out */
+function stuFov(){ var a=cam.aspect||1, z=window.__srZ||1, hf=75*Math.PI/180, v=2*Math.atan(Math.tan(hf/2)/a)*180/Math.PI; v=a<1?Math.min(100,v):Math.max(55,Math.min(72,v)); return Math.max(28,Math.min(105,v/z)); }
+function zoomBy(f){
+  if (mode==='stu'){ window.__srZ=Math.max(.75,Math.min(2.6,(window.__srZ||1)*f)); cam.fov=stuFov(); cam.updateProjectionMatrix(); return; }
+  var v=cam.position.clone().sub(ctl.target).multiplyScalar(1/f); v.setLength(Math.max(ctl.minDistance,Math.min(ctl.maxDistance,v.length()))); cam.position.copy(ctl.target).add(v); ctl.update();
+}
+(function(){ var Zb=document.createElement('div'); Zb.id='zoomb'; Zb.innerHTML='<button type="button" id="zin" aria-label="Zoom in">+</button><button type="button" id="zout" aria-label="Zoom out">\u2212</button>'; document.body.appendChild(Zb);
+  $('zin').onclick=function(){ zoomBy(1.2); }; $('zout').onclick=function(){ zoomBy(1/1.2); };
+  var cv=ren.domElement; cv.addEventListener('wheel',function(e){ if(mode!=='stu')return; e.preventDefault(); zoomBy(e.deltaY<0?1.08:1/1.08); },{passive:false});
+  var pd=0; cv.addEventListener('touchstart',function(e){ if(e.touches.length===2){ pd=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY); } },{passive:true});
+  cv.addEventListener('touchmove',function(e){ if(mode!=='stu'||e.touches.length!==2||!pd)return; var d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY); if(d>0){ zoomBy(d/pd); pd=d; } },{passive:true});
+  cv.addEventListener('touchend',function(e){ if(e.touches.length<2)pd=0; },{passive:true});
+})();
 render(); resize();
 if (STUDENT_ONLY) {
   setMode('stu');

@@ -117,7 +117,7 @@ footer{max-width:1180px;margin:0 auto;padding:0 20px 50px;color:#a8957a;font:500
 .pill{display:inline-block;padding:2px 7px;border-radius:999px;font:800 9.5px/1.3 Inter,sans-serif}
 </style></head><body>
 <div id="top"><a id="back" data-r4g-back href="https://robotz4good.github.io/" target="_top">← Back to the Lobby</a></div>
-<header class="hero"><div class="eyebrow">Teacher Resource Department</div><h1>DATA CAPTURE AND ANALYSIS</h1><p class="lede">Tools for the student work that comes in: check it, sort it and get it ready to share. Tap the laptop to flip between the code and the site it makes.</p><div class="rule"></div></header>
+<header class="hero"><div class="eyebrow">Teacher Resource Department</div><h1>DATA CAPTURE AND ANALYSIS</h1><p class="lede">Tools for the student work that comes in: check it, sort it and get it ready to share. Tap a laptop to flip between the code and the site it makes.</p><div class="rule"></div></header>
 <main><section class="item">
  <div class="step">IMAGE SORTER</div>
  <div class="laptop"><div class="lid"><span class="cam"></span><div class="screen"><span class="tag">SITE VIEW</span><div class="face code">
@@ -168,6 +168,53 @@ function check(img) {
  <h2>Check, sort and rename student pictures<span class="sample">SAMPLE DATA</span></h2>
  <p>Before any student picture goes public, one pass reads the text on every upload, flags anything that could identify a student (names, initials, section numbers, emails, ID numbers, &quot;made by&quot; lines), skips the gods and pharaohs, and turns sideways photos upright. Flagged work goes to a pile to fix or send back; the rest gets a quick thumbs up or down. Approved pictures are renamed Comic_### and download as one zip with no names, ready for a hallway display.</p>
  <div class="links"><span class="lbl">Outside examples</span><a href="https://developers.google.com/apps-script/samples/automations/course-feedback-response" target="_blank" rel="noopener">Respond to feedback automatically (Google sample) ↗</a></div>
+</section><section class="item">
+ <div class="step">NOTES CHECKER</div>
+ <div class="laptop"><div class="lid"><span class="cam"></span><div class="screen"><span class="tag">SITE VIEW</span><div class="face code">
+// the measurable parts only; quality is the teacher&#x27;s call
+function measure(notes, reading) {
+  const ratio = words(notes) / words(reading);      // target 15-25%
+  const copied = sixWordMatches(notes, reading);    // word-for-word strings
+  const covered = thirds(reading)                   // beginning, middle, end
+    .filter(part =&gt; anchorsUsed(notes, part) &gt;= 2).length;
+  if (ratio &lt; .05 || covered &lt;= 1 || copied &gt;= .4) return &#x27;FLAG&#x27;;
+  if (ratio &lt; .10 || covered === 2 || copied &gt;= .2) return &#x27;REVIEW&#x27;;
+  return &#x27;OK&#x27;;
+}
+</div><div class="face site"><div class="s-wrap nc" style="padding:0;background:#efe6d0;color:#22180f;font:600 9px/1.3 system-ui,-apple-system,sans-serif" aria-label="Reading Notes Checker: a results table of notes boxes, then one student's notes with coverage and copying checks">
+<style>
+.nc .hd{background:#2a1e14;color:#ffe2a0;padding:5px 8px;display:flex;gap:7px;align-items:baseline;white-space:nowrap;overflow:hidden}
+.nc .hd b{font:800 12px Georgia,serif}.nc .hd span{color:#d8c49a;font-size:7.5px}
+.nc table{border-collapse:collapse;width:calc(100% - 12px);margin:5px 6px;background:#fffdf6;font-size:8px}
+.nc th,.nc td{border:1px solid #d8c8a4;padding:1.5px 2px;text-align:center}
+.nc th{background:#ead9b0;font-size:7px}.nc td.n{text-align:left;font-weight:700;white-space:nowrap}
+.nc .p{display:inline-block;min-width:13px;border-radius:3px;color:#fff;font-weight:800;padding:0 2px}
+.nc .OK{background:#2a8a3a}.nc .R{background:#d8901a}.nc .F{background:#c8321e}.nc .E{background:#7a7068}
+.nc .sel{outline:2px solid #1e3a6a;outline-offset:-2px}
+.nc .dt{position:absolute;right:0;top:0;bottom:0;width:58%;background:#fffdf6;border-left:2px solid #1e3a6a;box-shadow:-6px 0 16px rgba(0,0,0,.25);padding:6px 7px;display:flex;flex-direction:column;gap:3px;transform:translateX(105%);animation:ncd 9s infinite}
+@keyframes ncd{0%,30%{transform:translateX(105%)}36%,92%{transform:none}98%,100%{transform:translateX(105%)}}
+.nc .dt h5{margin:0;font:800 11px Georgia,serif;color:#1e3a6a}
+.nc .cv{display:flex;gap:3px}.nc .cv div{flex:1;border-radius:4px;color:#fff;padding:2px 3px;font-size:7px}
+.nc .nt{background:#f7f2e4;border:1px solid #d8c8a4;border-radius:4px;padding:3px 4px;font:8px/1.35 Georgia,serif;white-space:pre-line}
+.nc mark{background:#ffe07a}
+</style>
+<div class="hd"><b>Reading Notes Checker</b><span>The measurable parts only. Quality, accuracy, and thinking are yours.</span></div>
+<table><tr><th>Sec</th><th>Student</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>!</th></tr>
+<tr><td>A</td><td class="n">Student A</td><td><span class="p OK">✓</span></td><td><span class="p OK">✓</span></td><td><span class="p OK">✓</span></td><td><span class="p R">?</span></td><td><span class="p OK">✓</span></td><td></td></tr>
+<tr><td>A</td><td class="n">Student B</td><td><span class="p OK">✓</span></td><td class="sel"><span class="p F">!</span></td><td><span class="p OK">✓</span></td><td><span class="p OK">✓</span></td><td><span class="p E">—</span></td><td>1</td></tr>
+<tr><td>A</td><td class="n">Student C</td><td><span class="p OK">✓</span></td><td><span class="p OK">✓</span></td><td><span class="p OK">✓</span></td><td><span class="p OK">✓</span></td><td><span class="p OK">✓</span></td><td></td></tr>
+<tr><td>B</td><td class="n">Student D</td><td><span class="p R">?</span></td><td><span class="p OK">✓</span></td><td><span class="p F">!</span></td><td><span class="p OK">✓</span></td><td><span class="p OK">✓</span></td><td>1</td></tr>
+<tr><td>B</td><td class="n">Student E</td><td><span class="p OK">✓</span></td><td><span class="p OK">✓</span></td><td><span class="p OK">✓</span></td><td><span class="p OK">✓</span></td><td><span class="p R">?</span></td><td></td></tr></table>
+<div class="dt"><h5>Student B · Box 2</h5><div><span class="p F">FLAG</span> <span style="font-size:7.5px">! Missing the end · ? 31% copied</span></div>
+<div class="cv"><div style="background:#2a8a3a"><b>BEGINNING ✓</b></div><div style="background:#2a8a3a"><b>MIDDLE ✓</b></div><div style="background:#c8321e"><b>END ✗</b></div></div>
+<div class="nt"><mark>Nile</mark> floods → black soil
+farmers plant after <mark>flood</mark>
+<mark>pharaoh</mark> = god-king</div></div>
+</div>
+</div></div></div><div class="base"></div></div>
+ <h2>Check typed notes against the reading<span class="sample">SAMPLE DATA</span></h2>
+ <p>Paste the responses sheet and every notes box gets a quick check against its reading: how long the notes are, whether they cover the beginning, middle and end, how much is copied word-for-word, and how much is shorthand. Green, yellow or red per box; click one to see the notes with the key terms highlighted. Quality, accuracy and thinking stay the teacher’s call.</p>
+ <div class="links"><span class="lbl">Outside examples</span><a href="https://lsc.cornell.edu/how-to-study/taking-notes/cornell-note-taking-system/" target="_blank" rel="noopener">Cornell note-taking (Cornell University) ↗</a></div>
 </section></main>
 <footer>Everything here is sample data. No real student work appears on this site. More tools are coming.</footer>
 <script>

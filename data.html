@@ -134,14 +134,37 @@ function check(img) {
   return hits.length ? pile(&#x27;Needs a fix&#x27;, hits) : pile(&#x27;Review&#x27;);
 }
 // approved -&gt; renamed Comic_### -&gt; one anonymous zip
-</div><div class="face site"><div class="s-wrap"><div class="s-h">Image Sorter <span class="pill" style="background:#1d1b18;color:#ffd27a">sample</span></div>
-<div style="display:flex;gap:7px;flex:1;min-height:0">
-<div style="flex:1;position:relative;background:#fbf7ea;border:1.5px solid #1d1b18;border-radius:4px;padding:4px;font:700 8.5px/1.3 Inter,sans-serif">
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:2px;height:62%"><i style="background:#f2c46d;border:1px solid #333"></i><i style="background:#8fc9e8;border:1px solid #333"></i><i style="background:#b9dba0;border:1px solid #333"></i><i style="background:#e8a38f;border:1px solid #333"></i></div>
-<div style="margin-top:3px">Isis: I WILL find you. the Nile…</div><div style="margin-top:2px">made by <span style="outline:2px solid #e11d48;padding:0 2px">J.R.</span></div></div>
-<div style="flex:1.1;display:grid;gap:2px;font-size:9.5px;align-content:start">
-<span>🔎 Reads the text</span><span style="color:#b91c1c">⚑ Initials · "made by"</span><span style="color:#2f6b2a">✓ Isis, Nile: OK</span><span style="color:#2f6b2a">✓ No email, no ID</span><span>↻ Turned upright</span></div></div>
-<div style="display:flex;gap:4px;font:800 9px Inter,sans-serif"><span class="pill" style="background:#fde2e2;color:#991b1b">Fix: 1</span><span class="pill" style="background:#fff3d6;color:#92400e">👍/👎: 6</span><span class="pill" style="background:#dcfce7;color:#166534">✓ Comic_###</span></div></div></div></div></div><div class="base"></div></div>
+</div><div class="face site"><div class="s-wrap cr" style="padding:0;background:#1d1a16;color:#f4ead7;font:600 10px/1.3 system-ui,-apple-system,sans-serif" aria-label="Image Sorter: review, hold anything with a name, download an anonymous zip">
+<style>
+.cr .crv{position:absolute;inset:0;display:flex;flex-direction:column;opacity:0;animation:crc 9s infinite}
+.cr .crv.b{animation-delay:3s}.cr .crv.c{animation-delay:6s}
+@keyframes crc{0%{opacity:0}3%{opacity:1}31%{opacity:1}34%{opacity:0}100%{opacity:0}}
+.cr .top{display:flex;gap:4px;align-items:center;padding:4px 6px;background:#000a;font-size:8.5px;white-space:nowrap}
+.cr .top .sp{flex:1}.cr .bt{background:#4a4236;border-radius:5px;padding:2px 5px;font-weight:700}.cr .go{background:#f2c14e;color:#241a08}
+.cr .stage{flex:1;position:relative;display:grid;place-items:center;min-height:0}
+.cr .cm{background:#fff;border-radius:3px;box-shadow:0 4px 14px #000a;padding:3px;display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.cr .cm i{display:block;border:1px solid #222}
+.cr .stamp{position:absolute;top:6px;left:50%;transform:translateX(-50%);font:900 15px system-ui;padding:1px 8px;border-radius:6px;background:#3fbf6a;color:#06210f;opacity:0;animation:crs 9s infinite}
+@keyframes crs{0%,18%{opacity:0}21%,30%{opacity:1}33%,100%{opacity:0}}
+.cr .btns{display:flex;justify-content:center;gap:14px;padding:4px 0 6px;background:#000a}
+.cr .btns span{font-size:15px;padding:2px 16px;border-radius:20px}
+.cr .grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:4px 8px}
+.cr .hc{background:#2a251f;border-radius:6px;padding:4px}
+.cr .why{color:#ffc28a;font-size:8.5px;margin-top:3px}
+.cr .box{position:absolute;border:2px solid #ff2d2d;background:#ff2d2d22;border-radius:2px}
+.cr h4{margin:0;font:800 12px system-ui}.cr .n{color:#b9ab90;font-size:8.5px}
+</style>
+<div class="crv a"><div class="top"><b>12 of 40</b><span class="sp"></span><span class="n">reading text…</span><span class="bt">↻ Turn</span><span class="bt">↶ Undo</span><span class="bt">⚠ SID hold (2)</span><span class="bt go">Finish ▶</span></div>
+<div class="stage"><div class="cm" style="width:46%;aspect-ratio:4/3"><i style="background:#f2c46d"></i><i style="background:#8fc9e8"></i><i style="background:#b9dba0"></i><i style="background:#e8a38f"></i></div><div class="stamp">✓ APPROVED</div></div>
+<div class="btns"><span style="background:#e2513b">👎</span><span style="background:#3fbf6a">👍</span></div></div>
+<div class="crv b"><div class="top"><b style="font-size:11px">⚠ SID hold</b><span class="sp"></span><span class="bt go">Back to review</span></div>
+<div class="grid"><div class="hc"><div style="position:relative;background:#fff;border-radius:3px;height:62px;padding:3px;color:#222;font:700 7.5px system-ui"><div class="cm" style="box-shadow:none;padding:0;height:38px"><i style="background:#cbb8e8"></i><i style="background:#f5d76e"></i></div><div style="margin-top:3px">Isis: I will find you.</div><div>made by J.R.</div><span class="box" style="left:33px;bottom:2px;width:17px;height:11px"></span></div><div class="why">Name-like word: “J.R.”</div><span class="bt" style="display:inline-block;margin-top:3px">Release ▶</span></div>
+<div class="hc"><div style="position:relative;background:#fff;border-radius:3px;height:62px;padding:3px;color:#222;font:700 7.5px system-ui"><div class="cm" style="box-shadow:none;padding:0;height:38px"><i style="background:#8fc9e8"></i><i style="background:#b9dba0"></i></div><div style="margin-top:3px">Ra rises again</div><div>Sec. 12</div><span class="box" style="left:2px;bottom:2px;width:26px;height:11px"></span></div><div class="why">Section number</div><span class="bt" style="display:inline-block;margin-top:3px">Release ▶</span></div></div></div>
+<div class="crv c" style="padding:8px 10px;gap:4px"><h4>Done</h4><div class="n">38 approved · 2 on SID hold · 0 rejected</div>
+<b style="font-size:10px;margin-top:3px">1. Approved for the hallway</b><div class="n">Renamed Comic 001, 002… so no names and no hidden file details.</div><span class="bt go" style="align-self:flex-start">Download approved zip</span>
+<b style="font-size:10px;margin-top:3px">2. SID hold</b><span class="bt" style="align-self:flex-start">Download SID hold zip</span></div>
+</div>
+</div></div></div><div class="base"></div></div>
  <h2>Check, sort and rename student pictures<span class="sample">SAMPLE DATA</span></h2>
  <p>Before any student picture goes public, one pass reads the text on every upload, flags anything that could identify a student (names, initials, section numbers, emails, ID numbers, &quot;made by&quot; lines), skips the gods and pharaohs, and turns sideways photos upright. Flagged work goes to a pile to fix or send back; the rest gets a quick thumbs up or down. Approved pictures are renamed Comic_### and download as one zip with no names, ready for a hallway display.</p>
  <div class="links"><span class="lbl">Outside examples</span><a href="https://developers.google.com/apps-script/samples/automations/course-feedback-response" target="_blank" rel="noopener">Respond to feedback automatically (Google sample) ↗</a></div>

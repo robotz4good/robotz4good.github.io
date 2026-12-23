@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Notes Check</title>
+<style>
+:root{--bg:#14120f;--card:#221e19;--ink:#f6efe2;--dim:#bfb29a;--gold:#f2c14e;--ok:#3fbf6a;--mid:#e8a33a;--bad:#e2513b;--line:#3a332a}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 Inter,system-ui,-apple-system,sans-serif}
+#top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:rgba(20,18,15,.94);border-bottom:1px solid var(--line)}
+#back{color:#fff;text-decoration:none;font-weight:800;padding:9px 15px;border:2px solid rgba(255,255,255,.7);border-radius:999px;font-size:15px}
+#top h1{margin:0;font:900 clamp(20px,3.4vw,28px)/1 Inter,sans-serif;letter-spacing:-.01em}
+#top .sp{flex:1}
+main{max-width:1200px;margin:0 auto;padding:16px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(300px,.9fr);gap:16px}
+@media(max-width:820px){main{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.lede{color:var(--dim);margin:0 0 10px;font-size:16px}
+label.h{display:block;font-weight:800;font-size:15px;margin:4px 0 6px;color:var(--gold);letter-spacing:.04em;text-transform:uppercase}
+select,textarea{width:100%;background:#0f0d0b;color:var(--ink);border:1px solid #5a4f3e;border-radius:10px;padding:10px 12px;font:17px/1.5 Inter,system-ui,sans-serif}
+#notes{min-height:46vh;resize:vertical;font:18px/1.55 Inter,system-ui,sans-serif}
+#reading{min-height:120px;font-size:15px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#status{border-radius:14px;padding:14px 16px;font:900 clamp(22px,3vw,28px)/1.15 Inter,sans-serif;margin-bottom:12px;color:#111}
+#status small{display:block;font:700 15px/1.3 Inter,sans-serif;margin-top:5px;color:#1a1a1a}
+.m{padding:10px 0;border-top:1px solid var(--line)}
+.m:first-of-type{border-top:0}
+.m b{font-size:17px}.m .v{float:right;font-weight:900}
+.m p{margin:4px 0 0;color:var(--dim);font-size:15px}
+.bar{position:relative;height:16px;background:#3a332a;border-radius:8px;margin-top:7px;overflow:hidden}
+.bar i{position:absolute;top:0;bottom:0;left:0;border-radius:8px;transition:width .25s}
+.bar .zone{position:absolute;top:0;bottom:0;background:rgba(63,191,106,.28);border-left:2px solid var(--ok);border-right:2px solid var(--ok)}
+.cov{display:flex;gap:6px;margin-top:7px}.cov span{flex:1;text-align:center;border-radius:9px;padding:7px 4px;font:900 14px Inter,sans-serif;color:#111}
+.ok{background:var(--ok)}.mid{background:var(--mid)}.bad{background:var(--bad)}.off{background:#5a5246;color:#ddd!important}
+.tip{font-size:14px;color:var(--dim);margin-top:10px}
+.pv{font-size:14px;color:var(--dim);margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}
+</style></head><body>
+<div id="top"><a id="back" data-r4g-back href="https://robotz4good.github.io/" target="_top">← Back to the Lobby</a><h1>Notes Check</h1><span class="sp"></span></div>
+<main>
+<section class="card">
+<p class="lede">Check your notes <b>before</b> you turn them in. Pick the reading, type or paste your notes, and the meters update as you go.</p>
+<label class="h" for="pick">1 · The reading</label>
+<select id="pick"></select>
+<div id="ownWrap" hidden style="margin-top:8px"><textarea id="reading" placeholder="Paste the reading here (it stays on this device)"></textarea></div>
+<label class="h" for="notes" style="margin-top:14px">2 · Your notes</label>
+<textarea id="notes" placeholder="Type your notes here. Short phrases, arrows and abbreviations are good: Nile floods → black soil → farming"></textarea>
+<p class="pv">Your notes stay on this device. Nothing is sent anywhere or graded here.</p>
+</section>
+<aside class="card">
+<div id="status" class="off">Start typing<small>Pick a reading and write your notes.</small></div>
+<div class="m"><b>Length</b><span class="v" id="lenV">0%</span><div class="bar"><span class="zone" style="left:30%;width:20%"></span><i id="lenB" style="width:0"></i></div><p id="lenP">Aim for about 15–25% of the reading: about a third to half a page for every two pages.</p></div>
+<div class="m"><b>Covers the whole reading</b><span class="v" id="covV">0 / 3</span><div class="cov"><span id="c0" class="off">BEGINNING</span><span id="c1" class="off">MIDDLE</span><span id="c2" class="off">END</span></div><p id="covP">Use key words from each part of the reading.</p></div>
+<div class="m"><b>In your own words</b><span class="v" id="cpV">–</span><div class="bar"><i id="cpB" style="width:0"></i></div><p id="cpP">How much is copied word-for-word. Lower is better.</p></div>
+<div class="m"><b>Compressed</b><span class="v" id="fsV">–</span><div class="bar"><i id="fsB" style="width:0"></i></div><p id="fsP">Notes are phrases, not full sentences.</p></div>
+<div class="m"><b>Shorthand</b><span class="v" id="shV">0</span><p>Arrows, =, w/, b/c and bullets per 100 words. More is good.</p></div>
+<p class="tip">This checks the measurable parts only. Whether your notes are accurate and show your thinking is still up to you and your teacher.</p>
+</aside>
+</main>
+<script>
+const words=t=>(t.toLowerCase().replace(/[’']/g,"'").match(/[a-z0-9']+/g)||[]);
+const STOP=new Set("a about above after again against all also although always am among an and another any are as at away back be became because become been before being below between both but by came can could did do does done down during each even ever every few first for from further gave get give given go going had has have having he her here hers herself him himself his how however i if in into is it its itself just know known let like made make many may me might more most much must my never new no nor not now of off often on once one only or other others our out over own people same see she should since so some still such than that the their them themselves then there these they this those though three through thus to too toward two under until up upon us very was way we well were what when where whether which while who whom whose why will with within without would yet you your said told asked come went time times day days year years great long called".split(" "));
+function thirds(txt){const w=txt.split(/\s+/).filter(Boolean),n=w.length;return[0,1,2].map(i=>w.slice(Math.floor(i*n/3),Math.floor((i+1)*n/3)).join(" "))}
+function autoAnchors(segs,k=10){const cnt=segs.map(()=>new Map()),cap=new Map();
+  segs.forEach((s,i)=>{(s.match(/[A-Za-z][A-Za-z'’]+/g)||[]).forEach(w=>{let lw=w.toLowerCase().replace(/[’']s$/,"").replace(/[’']/g,"");if(lw.length<4||STOP.has(lw))return;cnt[i].set(lw,(cnt[i].get(lw)||0)+1);if(w[0]===w[0].toUpperCase())cap.set(lw,(cap.get(lw)||0)+1)})});
+  return segs.map((_,i)=>{const sc=[];cnt[i].forEach((c,w)=>{const others=cnt.reduce((a,m,j)=>a+(j!==i?(m.get(w)||0):0),0);if(others>c)return;sc.push([w,c*((cap.get(w)||0)>=c*.6?1.6:1)/(1+others)*(1+Math.min(w.length,10)/10)])});return sc.sort((a,b)=>b[1]-a[1]).slice(0,k).map(x=>x[0])})}
+const termRe=t=>new RegExp(t.length<=3?`\\b${t.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")}\\b`:`\\b${t.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")}`,"i");
+const SYM=/→|->|=>|⇒|←|<-|↑|↓|=|\+|&|~|∴|•|\*|#|@|\bw\/o?\b|\bb\/c\b|\bbc\b|\bppl\b|\bgovt\b|\bex\.|\be\.g\.|\bvs\.?\b|\bapprox\b|\bimp\b|\bctrl\b|\bdiff\b/gi;
+
+const READINGS=[{"title": "Sample reading: The river that made Egypt", "text": "Egypt is mostly desert, yet one of the world's oldest civilizations grew up there. The reason is a single river. The Nile flows north for more than four thousand miles, from the highlands of East Africa to the Mediterranean Sea. Along its banks runs a narrow ribbon of green, and almost everyone in ancient Egypt lived inside that ribbon.\n\nEvery summer, heavy rains far to the south swelled the river. By late summer the Nile spilled over its banks and covered the fields for weeks. When the water went down, it left behind a layer of dark, rich mud called silt. Egyptians called their land Kemet, the Black Land, after this soil. The desert on either side was Deshret, the Red Land, a place of heat, sand and danger.\n\nFarmers built their year around the flood. During the flood season they repaired tools, worked on royal building projects or waited. When the water drew back, they plowed the soft soil and planted wheat, barley and flax. Harvest came in the spring, before the river rose again. To spread the water farther, villages dug canals and built basins that trapped the flood. Over time this took planning and many hands, which helped bring people together under shared leaders.\n\nA good flood meant full storehouses. A low flood meant hunger, and a flood that was too high could wash away homes. Officials measured the river with stone staircases called nilometers and used the numbers to predict the harvest and set taxes. Scribes kept records of grain, land and workers, which is one reason writing became so important in Egypt.\n\nThe river was also a highway. Boats floated north with the current and sailed south with the wind, which usually blew from the north. Stone, grain, cattle and people moved up and down the valley, linking villages into one kingdom. Around 3100 BCE, a ruler from the south united Upper and Lower Egypt. Later pharaohs wore a double crown to show that they ruled both lands.\n\nThe desert helped too. It surrounded the valley like a wall and made invasion difficult, so Egypt could grow for long stretches without outside attack. Inside that protected valley, the Egyptians built temples, pyramids and cities that lasted thousands of years. It is no surprise that a Greek visitor later called Egypt the gift of the Nile."}, {"title": "Sample reading: Osiris, Isis and Horus (short retelling)", "text": "Long ago, the story goes, Osiris ruled Egypt as a wise and generous king. He taught people how to farm, how to make laws and how to honor the gods. His wife, Isis, was clever and powerful, and the people loved them both. Not everyone was happy, though. Osiris's brother Set, lord of the desert and storms, burned with jealousy and wanted the throne for himself.\n\nSet planned a trick. He built a beautiful chest that fit Osiris exactly and brought it to a great feast. He promised the chest to whoever fit inside. Guest after guest tried, but no one fit until Osiris lay down in it. At once Set and his followers slammed the lid, sealed it and threw the chest into the Nile. The river carried it far away, and Osiris died.\n\nIsis refused to give up. She searched up and down the river, asking everyone she met. At last she learned that the chest had washed ashore in a distant land, where a tree had grown around it. She brought Osiris home and hid him in the marshes. But Set found the body while hunting, and in his rage he cut it into pieces and scattered them across Egypt.\n\nAgain Isis searched, this time with her sister Nephthys. Together they found the pieces, and with the help of the god Anubis they wrapped Osiris in linen, making the first mummy. Using her magic, Isis brought Osiris back to life long enough for them to have a son, Horus. Osiris could not stay among the living, so he went to rule the land of the dead, where he judged souls in the afterlife.\n\nIsis raised Horus in secret in the marshes, protecting him from scorpions, snakes and Set's spies. When Horus grew up, he challenged Set for the throne. Their struggle lasted many years. In one battle Horus lost an eye, which was later healed and became a symbol of protection. Finally the gods held a trial. They decided that Horus was the rightful king, and Set was sent to rule the deserts.\n\nFor Egyptians, the story explained a lot: why kings ruled, why order had to be defended against chaos, and why careful burial mattered. Every living pharaoh was seen as Horus, and every pharaoh who died joined Osiris in the afterlife."}];
+const $=id=>document.getElementById(id);
+const pick=$('pick');READINGS.forEach((r,i)=>{const o=document.createElement('option');o.value=i;o.textContent=r.title;pick.append(o)});
+{const o=document.createElement('option');o.value='own';o.textContent='Paste my own reading…';pick.append(o)}
+function reading(){return pick.value==='own'?$('reading').value:READINGS[+pick.value].text}
+const S={};function save(){try{localStorage.setItem('r4g-notescheck',JSON.stringify({p:pick.value,n:$('notes').value,r:$('reading').value}))}catch(e){}}
+try{const s=JSON.parse(localStorage.getItem('r4g-notescheck')||'null');if(s){if([...pick.options].some(o=>o.value===s.p))pick.value=s.p;$('notes').value=s.n||'';$('reading').value=s.r||''}}catch(e){}
+let anchorsCache={key:'',A:null};
+function anchors(R){if(anchorsCache.key!==R){anchorsCache={key:R,A:autoAnchors(thirds(R))}}return anchorsCache.A}
+function cls(el,c){el.className=c}
+function check(){$('ownWrap').hidden=pick.value!=='own';const R=reading(),notes=$('notes').value;save();
+ const rw=words(R).length,nw=words(notes).length;
+ if(rw<40||nw<5){cls($('status'),'off');$('status').innerHTML=(rw<40?'Pick or paste a reading':'Start typing')+'<small>'+(rw<40?'The checker needs the reading to compare against.':'The meters update as you write.')+'</small>';return}
+ const ratio=nw/rw,pct=Math.round(ratio*100);
+ /* length: bar shows 0-50%, target zone 15-25% */
+ $('lenV').textContent=pct+'%';const lb=$('lenB');lb.style.width=Math.min(100,ratio/.5*100)+'%';
+ const lenS=ratio<.05||ratio>.6?'bad':ratio<.10||ratio>.45?'mid':(ratio>=.15&&ratio<=.25?'ok':'ok');lb.className=lenS;
+ $('lenP').textContent=ratio<.10?'Too short so far. Add the main ideas from each part.':ratio>.45?'Too long. Cut it down to key words and phrases.':ratio<.15?'Getting there. A little more.':ratio>.25?'A bit long. Can you squeeze it?':'Right in the target zone.';
+ /* coverage */
+ const A=anchors(R);const cov=A.map(list=>{const f=list.filter(t=>termRe(t).test(notes));return f.length>=Math.min(2,list.length)});const cn=cov.filter(Boolean).length;
+ cov.forEach((ok,i)=>cls($('c'+i),ok?'ok':'bad'));$('covV').textContent=cn+' / 3';
+ const miss=['beginning','middle','end'].filter((_,i)=>!cov[i]);$('covP').textContent=cn===3?'You have all three parts.':'Missing the '+miss.join(' and ')+' of the reading.';
+ /* copying */
+ const rs=new Set(),W=words(R);for(let i=0;i+6<=W.length;i++)rs.add(W.slice(i,i+6).join(' '));const N=words(notes);let tot=0,hit=0;for(let i=0;i+6<=N.length;i++){tot++;if(rs.has(N.slice(i,i+6).join(' ')))hit++}
+ const cp=tot>=5?hit/tot:null;
+ if(cp==null){$('cpV').textContent='–';$('cpB').style.width='0';$('cpP').textContent='Write a bit more to check this.'}else{const c=Math.round(cp*100);$('cpV').textContent=c+'% copied';$('cpB').style.width=Math.max(3,c)+'%';$('cpB').className=cp>=.4?'bad':cp>=.2?'mid':'ok';$('cpP').textContent=cp>=.4?'A lot is copied. Put it in your own words.':cp>=.2?'Some is copied. Shrink those parts into phrases.':'Mostly your own words. Nice.'}
+ /* full sentences */
+ const segs=notes.split(/\n+|(?<=[.!?])\s+(?=[A-Z])/).map(s=>s.trim()).filter(s=>words(s).length>=4);const full=segs.filter(s=>words(s).length>=10&&/^[A-Z"“]/.test(s)&&/[.!?]["”]?$/.test(s)).length;const fs=segs.length?full/segs.length:0;
+ $('fsV').textContent=segs.length?Math.round(fs*100)+'% full sentences':'–';$('fsB').style.width=Math.max(3,fs*100)+'%';$('fsB').className=fs>=.7?'mid':'ok';$('fsP').textContent=fs>=.7&&segs.length>=4?'Mostly full sentences. Try short phrases and arrows.':'Notes are phrases, not full sentences.';
+ const sym=(notes.match(SYM)||[]).length,bul=(notes.match(/^\s*([-–•*]|\d+[.)])\s/gm)||[]).length;$('shV').textContent=((sym+bul)/nw*100).toFixed(1);
+ /* overall */
+ let worst=0;if(lenS==='bad')worst=2;else if(lenS==='mid')worst=1;if(cn<=1)worst=2;else if(cn===2)worst=Math.max(worst,1);if(cp!=null){if(cp>=.4)worst=2;else if(cp>=.2)worst=Math.max(worst,1)}if(fs>=.7&&segs.length>=4)worst=Math.max(worst,1);
+ const st=[['ok','Looks ready ✓','Length, coverage and your own words all check out.'],['mid','Almost there','Fix the orange items, then check again.'],['bad','Not yet','Fix the red items before you turn it in.']][worst];
+ cls($('status'),st[0]);$('status').innerHTML=st[1]+'<small>'+st[2]+'</small>'}
+let t=0;function soon(){clearTimeout(t);t=setTimeout(check,250)}
+pick.onchange=check;$('notes').oninput=soon;$('reading').oninput=soon;check();
+</script><script id="r4g-back">window.R4G_BACK_DEFAULT='';window.R4G_BACK_NO_PILL=true;
+/* Back one layer (Matt, Dec 21): every page always has a way back to where you came from. */
+(function(){
+ var B='https://robotz4good.github.io/';
+ var PAGES={'room.html':'Room 234','immersive.html':'Immersive Experiences','hallway.html':'Backpack Buddies','gameshelf.html':'the Game Shelf','studentroom.html':'the Student Room Builder','roombuilder.html':'Room Builder','teacherroom.html':'the Teacher Room Builder','notescheck.html':'Notes Check','':'the Lobby','index.html':'the Lobby'};
+ var here=(location.pathname.split('/').pop()||'');
+ var DEF=window.R4G_BACK_DEFAULT||'';
+ function pageOf(u){try{var x=new URL(u,location.href);if(x.origin!==location.origin)return null;var p=x.pathname.split('/').pop()||'';return (p in PAGES)?p:null}catch(e){return null}}
+ var key='r4g-back:'+here,par=null;
+ try{var q=new URLSearchParams(location.search).get('from');if(q!==null&&(q in PAGES))par=q}catch(e){}
+ if(par===null){var r=pageOf(document.referrer);if(r!==null&&r!==here)par=r}
+ if(par===null){try{var sv=sessionStorage.getItem(key);if(sv!==null&&(sv in PAGES))par=sv}catch(e){}}
+ if(par===null)par=DEF;
+ try{sessionStorage.setItem(key,par)}catch(e){}
+ var href=B+(par==='index.html'?'':par),label='\u2190 Back to '+PAGES[par];
+ function fix(a){if(!a||a.__r4g)return;a.__r4g=1;a.href=href;a.target='_top';a.removeAttribute('rel');a.textContent=label}
+ function sweep(){var n=document.querySelectorAll('.back234,a#back.go,a#hroom,a[data-r4g-back]');for(var i=0;i<n.length;i++)fix(n[i]);return n.length}
+ function pill(){
+  var st=document.createElement('style');st.textContent='#r4gBack{position:fixed;left:calc(10px + env(safe-area-inset-left));bottom:calc(10px + env(safe-area-inset-bottom));z-index:2147483000;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:rgba(20,18,16,.88);color:#fff;font:800 16px/1 Inter,system-ui,-apple-system,sans-serif;text-decoration:none;border:2px solid #ffd27a;box-shadow:0 4px 14px rgba(0,0,0,.35)}#r4gBack:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}';
+  if(window.R4G_BACK_POS==='top')st.textContent+='#r4gBack{bottom:auto;top:calc(52px + env(safe-area-inset-top))}';document.head.appendChild(st);var a=document.createElement('a');a.id='r4gBack';a.setAttribute('data-r4g-back','');document.body.appendChild(a);fix(a)}
+ function go(){if(!window.R4G_BACK_NO_PILL)pill();sweep();var t=0,iv=setInterval(function(){sweep();if(++t>40)clearInterval(iv)},250)}
+ if(document.body)go();else addEventListener('DOMContentLoaded',go);
+})();
+</script>
+<script id="r4g-count" src="counter.js" data-page="notescheck" defer></script>
+</body></html>

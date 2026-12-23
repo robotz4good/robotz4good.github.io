@@ -1102,21 +1102,31 @@ function waitLaptops(g,bx,L,D,W,H,kind){/* teacher waiting rooms: laptops whose 
  const fl=new THREE.PointLight(0xfff1d6,5,6,1.4);fl.position.set(0,2,.4);g.add(fl)}
 function waitAirlock(g,bx,L,D,W,H,SET){/* Matt Dec 22-23: no portals anywhere. One big sci-fi door (vertical half-hex seam) + a small column of room buttons beside it */
  const bm=new THREE.MeshLambertMaterial({map:brickTex(2,1.3)});bx(W-.02,H,.04,bm,0,H/2,-D/2+.03);for(const sx of[-1,1])bx(.04,H,D,new THREE.MeshLambertMaterial({map:brickTex(2,1.3)}),sx*(W/2-.02),H/2,0);
- const dw=1.8,dh=2.05,x0=-.3,z=-D/2+.07;const st=L(0x59616c),lf=L(0x7b8590),lf2=L(0x6c7682);
- bx(dw+.24,dh+.18,.1,st,x0,(dh+.18)/2,z);bx(dw,dh,.02,L(0x2a2f36),x0,dh/2+.05,z+.06);
- // vertical seam with interlocking half-hexagons (Matt Dec 23: sci-fi door, halves slide sideways)
- const HX=.17,SEG=dh/7,SP=[[0,.05]];for(let k=0,y=0;k<7;k++,y+=SEG){if(k%2){const d=(k%4===1?1:-1)*HX;SP.push([d,.05+y+SEG*.25],[d,.05+y+SEG*.75])}SP.push([0,.05+y+SEG])}
- const sh=(side)=>{const s=new THREE.Shape();s.moveTo(side*dw/2,.05);for(const [x,y] of SP)s.lineTo(x,y);s.lineTo(side*dw/2,dh+.05);s.closePath();return s};
- for(const [sd,m] of[[-1,lf],[1,lf2]]){const ms=new THREE.Mesh(new THREE.ShapeGeometry(sh(sd)),m);ms.position.set(x0,0,z+.075);g.add(ms);
-  for(const y of[.4,dh-.3])bx(dw*.3,.035,.01,L(0x2a2f36),x0+sd*dw*.26,y,z+.08)}
- const [hc,hq]=cv(256,32);for(let x=-32;x<256;x+=32){hq.fillStyle='#f2c230';hq.beginPath();hq.moveTo(x,32);hq.lineTo(x+16,32);hq.lineTo(x+32,0);hq.lineTo(x+16,0);hq.fill()}hq.fillStyle='rgba(0,0,0,0)';
- const hz=new THREE.Mesh(new THREE.PlaneGeometry(dw+.3,.06),new THREE.MeshBasicMaterial({map:tex(hc),transparent:true}));hz.position.set(x0,.04,z+.11);g.add(hz);
+ const dw=1.8,dh=2.05,x0=-.3,z=-D/2+.07;const S=(c,r,m)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});const st=S(0x59616c,.45,.7),dk=S(0x2a2f36,.6,.5),lf=S(0x7b8590,.4,.75),lf2=S(0x6c7682,.4,.75);
+ // same door as immersive.html / roombuilder.html, scaled: chamfered steel frame, bolts, lamp, hazard sill (Matt Dec 23: previews must match)
+ const dr=new THREE.Group();dr.position.set(x0,0,z);g.add(dr);
+ {const fw=dw/2+.19,fh=dh+.17,ch=.27,fr=new THREE.Shape();fr.moveTo(-fw,0);fr.lineTo(fw,0);fr.lineTo(fw,fh-ch);fr.lineTo(fw-ch,fh);fr.lineTo(-fw+ch,fh);fr.lineTo(-fw,fh-ch);fr.closePath();
+  const hw=dw/2,c2=.15,ho=new THREE.Path();ho.moveTo(-hw,.02);ho.lineTo(hw,.02);ho.lineTo(hw,dh-c2);ho.lineTo(hw-c2,dh);ho.lineTo(-hw+c2,dh);ho.lineTo(-hw,dh-c2);ho.closePath();fr.holes.push(ho);
+  dr.add(new THREE.Mesh(new THREE.ExtrudeGeometry(fr,{depth:.15,bevelEnabled:true,bevelSize:.02,bevelThickness:.02,bevelSegments:1}),st));
+  const bk=new THREE.Mesh(new THREE.PlaneGeometry(dw,dh),dk);bk.position.set(0,dh/2,.004);dr.add(bk);
+  for(let i=0;i<10;i++){const b=new THREE.Mesh(new THREE.CylinderGeometry(.024,.024,.03,10),S(0x9aa3ad,.3,.9));b.rotation.x=Math.PI/2;b.position.set((i<5?-1:1)*(dw/2+.12),.27+(i%5)*(dh-.4)/4,.18);dr.add(b)}
+  const lp=new THREE.Mesh(new THREE.SphereGeometry(.05,14,10),new THREE.MeshBasicMaterial({color:0x3a4048}));lp.position.set(0,dh+.09,.14);dr.add(lp)}
+ // two leaves: vertical seam of interlocking half-hexagons, they slide apart sideways
+ const HX=.17,SEG=dh/7,SP=[[0,0]];for(let k=0,y=0;k<7;k++,y+=SEG){if(k%2){const d=(k%4===1?1:-1)*HX;SP.push([0,y],[d,y+SEG*.25],[d,y+SEG*.75])}SP.push([0,y+SEG])}
+ const sh=(side)=>{const s=new THREE.Shape();s.moveTo(side*dw/2,0);for(const [x,y] of SP)s.lineTo(x,y);s.lineTo(side*dw/2,dh);s.closePath();return s};
+ for(const [sd,m] of[[-1,lf],[1,lf2]]){const ms=new THREE.Mesh(new THREE.ExtrudeGeometry(sh(sd),{depth:.08,bevelEnabled:true,bevelSize:.008,bevelThickness:.008,bevelSegments:1}),m);ms.position.z=.014;dr.add(ms);
+  for(const y of[.34,dh-.34]){const r=new THREE.Mesh(new THREE.BoxGeometry(dw*.32,.035,.014),dk);r.position.set(sd*dw*.27,y,.1);dr.add(r)}
+  const v=new THREE.Mesh(new THREE.BoxGeometry(.035,dh-.95,.014),dk);v.position.set(sd*dw*.43,dh/2,.1);dr.add(v);
+  for(let k=0;k<4;k++){const r=new THREE.Mesh(new THREE.SphereGeometry(.015,8,6),S(0xb8c0c8,.3,.9));r.position.set(sd*dw*.36,.55+k*(dh-1.1)/3,.1);dr.add(r)}}
+ {const [hc,hq]=cv(512,64);hq.fillStyle='#16181c';hq.fillRect(0,0,512,64);for(let x=-64;x<512;x+=64){hq.fillStyle='#f2c230';hq.beginPath();hq.moveTo(x,64);hq.lineTo(x+32,64);hq.lineTo(x+64,0);hq.lineTo(x+32,0);hq.fill()}
+  const hz=new THREE.Mesh(new THREE.PlaneGeometry(dw+.44,.07),new THREE.MeshBasicMaterial({map:tex(hc)}));hz.position.set(0,.04,.19);dr.add(hz)}
+ const fl=new THREE.PointLight(0xffffff,3,4,1.4);fl.position.set(x0,1.9,z+1.4);g.add(fl);
  // button column: a third of the door's height, centered on its middle
  const ph=Math.max(dh/3,SET.length*.15+.1),pw=.72;const [c,q]=cv(512,Math.round(512*ph/pw));q.fillStyle='#101216';q.fillRect(0,0,c.width,c.height);q.strokeStyle='#5a6270';q.lineWidth=6;q.strokeRect(3,3,c.width-6,c.height-6);
  const bh=(c.height-50)/SET.length;q.fillStyle='#ffd27a';q.font='800 22px Inter,sans-serif';q.textAlign='center';q.fillText('CHOOSE A ROOM',256,30);
  SET.forEach(([n,sub,col],i)=>{const y=40+i*bh;q.fillStyle='#1b1f26';q.fillRect(14,y,484,bh-10);q.fillStyle=col;q.fillRect(14,y,12,bh-10);q.strokeStyle=col;q.lineWidth=3;q.strokeRect(14,y,484,bh-10);
   q.textAlign='left';q.fillStyle='#fff';q.font='900 34px Inter,sans-serif';q.fillText(n.toLowerCase().replace(/\b\w/g,k=>k.toUpperCase()),40,y+bh*.45);q.fillStyle=col;q.font='700 20px Inter,sans-serif';q.fillText(sub,40,y+bh*.45+26)});
- const pn=new THREE.Mesh(new THREE.PlaneGeometry(pw,ph),new THREE.MeshBasicMaterial({map:tex(c),toneMapped:false}));pn.position.set(x0+dw/2+.12+pw/2+.06,dh/2+.05,z+.04);g.add(pn);
+ const pn=new THREE.Mesh(new THREE.PlaneGeometry(pw,ph),new THREE.MeshBasicMaterial({map:tex(c),toneMapped:false}));pn.position.set(x0+dw/2+.27+pw/2,dh/2,z+.04);g.add(pn);
  const lt=new THREE.PointLight(0xfff3e0,4,5,1.4);lt.position.set(0,1.9,.4);g.add(lt)}
 function waitNotes(g,bx,L,D,W,H){/* Notes Support zoom-in matches Notes Check (Matt, Dec 22): forest-green room, Moss on the desk, a notes page with meters */
  bx(W-.02,H-.02,.02,L(0x1f3d2c),0,H/2,-D/2+.04);for(const sx of[-1,1])bx(.02,H-.02,D-.02,L(0x24452f),sx*(W/2-.04),H/2,0);bx(W-.02,.02,D-.02,L(0x3a2e22),0,.025,0);

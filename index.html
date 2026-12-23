@@ -1100,20 +1100,23 @@ function waitLaptops(g,bx,L,D,W,H,kind){/* teacher waiting rooms: laptops whose 
  const [c,q]=cv(1024,160);q.fillStyle='#1d1b18';q.fillRect(0,0,1024,160);q.fillStyle='#ffd27a';q.font='900 50px Inter,sans-serif';q.textAlign='center';q.textBaseline='middle';q.fillText(kind==='uim'?'USER INTERFACE MODIFICATION':'DATA CAPTURE AND ANALYSIS',512,82);
  const sg=new THREE.Mesh(new THREE.PlaneGeometry(2.4,.375),new THREE.MeshBasicMaterial({map:tex(c),toneMapped:false}));sg.position.set(0,1.95,-D/2+.04);g.add(sg);
  const fl=new THREE.PointLight(0xfff1d6,5,6,1.4);fl.position.set(0,2,.4);g.add(fl)}
-function waitAirlock(g,bx,L,D,W,H,SET){/* Matt Dec 22: no portals anywhere. One airlock door with toothed leaves + a column of room buttons beside it */
+function waitAirlock(g,bx,L,D,W,H,SET){/* Matt Dec 22-23: no portals anywhere. One big sci-fi door (vertical half-hex seam) + a small column of room buttons beside it */
  const bm=new THREE.MeshLambertMaterial({map:brickTex(2,1.3)});bx(W-.02,H,.04,bm,0,H/2,-D/2+.03);for(const sx of[-1,1])bx(.04,H,D,new THREE.MeshLambertMaterial({map:brickTex(2,1.3)}),sx*(W/2-.02),H/2,0);
- const dw=1.3,dh=1.9,x0=-.55,z=-D/2+.07;const st=L(0x59616c),lf=L(0x7b8590),lf2=L(0x6c7682);
- bx(dw+.3,dh+.2,.1,st,x0,(dh+.2)/2,z);bx(dw,dh,.02,L(0x2a2f36),x0,dh/2+.05,z+.06);
- const TN=5,TH=.2,seam=dh/2+.05,tw=dw/TN;const sh=(top)=>{const s=new THREE.Shape(),w=dw/2;if(!top){s.moveTo(-w,.05);s.lineTo(w,.05);s.lineTo(w,seam-TH/2);for(let i=TN-1;i>=0;i--){const a=-w+i*tw;s.lineTo(a+tw*.75,seam-TH/2);s.lineTo(a+tw*.5,seam+TH/2);s.lineTo(a+tw*.25,seam-TH/2);s.lineTo(a,seam-TH/2)}}else{s.moveTo(-w,dh+.05);s.lineTo(-w,seam-TH/2);for(let i=0;i<TN;i++){const a=-w+i*tw;s.lineTo(a+tw*.25,seam-TH/2);s.lineTo(a+tw*.5,seam+TH/2);s.lineTo(a+tw*.75,seam-TH/2);s.lineTo(a+tw,seam-TH/2)}s.lineTo(w,dh+.05)}s.closePath();return s};
- for(const [t,m] of[[false,lf],[true,lf2]]){const ms=new THREE.Mesh(new THREE.ShapeGeometry(sh(t)),m);ms.position.set(x0,0,z+.075);g.add(ms)}
+ const dw=1.8,dh=2.05,x0=-.3,z=-D/2+.07;const st=L(0x59616c),lf=L(0x7b8590),lf2=L(0x6c7682);
+ bx(dw+.24,dh+.18,.1,st,x0,(dh+.18)/2,z);bx(dw,dh,.02,L(0x2a2f36),x0,dh/2+.05,z+.06);
+ // vertical seam with interlocking half-hexagons (Matt Dec 23: sci-fi door, halves slide sideways)
+ const HX=.17,SEG=dh/7,SP=[[0,.05]];for(let k=0,y=0;k<7;k++,y+=SEG){if(k%2){const d=(k%4===1?1:-1)*HX;SP.push([d,.05+y+SEG*.25],[d,.05+y+SEG*.75])}SP.push([0,.05+y+SEG])}
+ const sh=(side)=>{const s=new THREE.Shape();s.moveTo(side*dw/2,.05);for(const [x,y] of SP)s.lineTo(x,y);s.lineTo(side*dw/2,dh+.05);s.closePath();return s};
+ for(const [sd,m] of[[-1,lf],[1,lf2]]){const ms=new THREE.Mesh(new THREE.ShapeGeometry(sh(sd)),m);ms.position.set(x0,0,z+.075);g.add(ms);
+  for(const y of[.4,dh-.3])bx(dw*.3,.035,.01,L(0x2a2f36),x0+sd*dw*.26,y,z+.08)}
  const [hc,hq]=cv(256,32);for(let x=-32;x<256;x+=32){hq.fillStyle='#f2c230';hq.beginPath();hq.moveTo(x,32);hq.lineTo(x+16,32);hq.lineTo(x+32,0);hq.lineTo(x+16,0);hq.fill()}hq.fillStyle='rgba(0,0,0,0)';
  const hz=new THREE.Mesh(new THREE.PlaneGeometry(dw+.3,.06),new THREE.MeshBasicMaterial({map:tex(hc),transparent:true}));hz.position.set(x0,.04,z+.11);g.add(hz);
  // button column: a third of the door's height, centered on its middle
- const ph=Math.max(dh/3,SET.length*.2+.12),pw=1.05;const [c,q]=cv(512,Math.round(512*ph/pw));q.fillStyle='#101216';q.fillRect(0,0,c.width,c.height);q.strokeStyle='#5a6270';q.lineWidth=6;q.strokeRect(3,3,c.width-6,c.height-6);
+ const ph=Math.max(dh/3,SET.length*.15+.1),pw=.72;const [c,q]=cv(512,Math.round(512*ph/pw));q.fillStyle='#101216';q.fillRect(0,0,c.width,c.height);q.strokeStyle='#5a6270';q.lineWidth=6;q.strokeRect(3,3,c.width-6,c.height-6);
  const bh=(c.height-50)/SET.length;q.fillStyle='#ffd27a';q.font='800 22px Inter,sans-serif';q.textAlign='center';q.fillText('CHOOSE A ROOM',256,30);
  SET.forEach(([n,sub,col],i)=>{const y=40+i*bh;q.fillStyle='#1b1f26';q.fillRect(14,y,484,bh-10);q.fillStyle=col;q.fillRect(14,y,12,bh-10);q.strokeStyle=col;q.lineWidth=3;q.strokeRect(14,y,484,bh-10);
   q.textAlign='left';q.fillStyle='#fff';q.font='900 34px Inter,sans-serif';q.fillText(n.toLowerCase().replace(/\b\w/g,k=>k.toUpperCase()),40,y+bh*.45);q.fillStyle=col;q.font='700 20px Inter,sans-serif';q.fillText(sub,40,y+bh*.45+26)});
- const pn=new THREE.Mesh(new THREE.PlaneGeometry(pw,ph),new THREE.MeshBasicMaterial({map:tex(c),toneMapped:false}));pn.position.set(x0+dw/2+.75,dh/2+.05,z+.04);g.add(pn);
+ const pn=new THREE.Mesh(new THREE.PlaneGeometry(pw,ph),new THREE.MeshBasicMaterial({map:tex(c),toneMapped:false}));pn.position.set(x0+dw/2+.12+pw/2+.06,dh/2+.05,z+.04);g.add(pn);
  const lt=new THREE.PointLight(0xfff3e0,4,5,1.4);lt.position.set(0,1.9,.4);g.add(lt)}
 function waitNotes(g,bx,L,D,W,H){/* Notes Support zoom-in matches Notes Check (Matt, Dec 22): forest-green room, Moss on the desk, a notes page with meters */
  bx(W-.02,H-.02,.02,L(0x1f3d2c),0,H/2,-D/2+.04);for(const sx of[-1,1])bx(.02,H-.02,D-.02,L(0x24452f),sx*(W/2-.04),H/2,0);bx(W-.02,.02,D-.02,L(0x3a2e22),0,.025,0);

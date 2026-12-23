@@ -1047,9 +1047,9 @@ function waitGames(g,bx,L,D,W,H){/* the game library on the back wall */
  const cb=new THREE.Group();cb.position.set(0,0,-D/2+.45);g.add(cb);bx(1.7,.05,.6,L(0x2b2f36),0,.74,0,cb);for(const sx of[-.8,.8])bx(.05,.72,.55,L(0x22252b),sx,.36,0,cb);
  const SCRS=[];const QZ=[['Who tricked Osiris?','Set','Isis','Ra','Thoth'],['Where did the box float?','The Nile','The sea','A cave','A field'],['Who guides the dead?','Anubis','Bes','Hapi','Nut']];
  const SCR=[["SET'S FURY",'#3a1a5a','#ffd23a'],['THREE TRIALS','#10324a','#7fe6ff'],['THE ROAD WEST','#3a2410','#ffb43a']];
- SCR.forEach(([t,bg,fg],i)=>{const x=(i-1)*.55;bx(.5,.32,.03,L(0x111111),x,1.2,-.18,cb);bx(.05,.36,.05,L(0x111111),x,.92,-.2,cb);const [c,q]=cv(256,160);q.fillStyle=bg;q.fillRect(0,0,256,160);
+ SCR.forEach(([t,bg,fg],i)=>{const x=(i-1)*.55;bx(.5,.32,.03,L(0x111111),x,.945,-.18,cb);/* Matt Dec 23: monitors sit right on the table, no stand, clear of the books */const [c,q]=cv(256,160);q.fillStyle=bg;q.fillRect(0,0,256,160);
   for(let j=0;j<6;j++){q.fillStyle=`hsla(${(i*90+j*40)%360},70%,60%,.85)`;q.fillRect(20+j*36,110-((j*29+i*13)%50),24,8)}q.fillStyle=fg;q.font='900 26px Inter,sans-serif';q.textAlign='center';q.fillText(t,128,48);q.font='700 16px Inter,sans-serif';q.fillText('▶ PLAY',128,140);
-  const st=tex(c);const sc=new THREE.Mesh(new THREE.PlaneGeometry(.46,.28),new THREE.MeshBasicMaterial({map:st,toneMapped:false}));sc.position.set(x,1.2,-.163);cb.add(sc);SCRS.push([q,st,t,bg,fg,i]);bx(.36,.02,.12,L(0x222222),x,.775,.08,cb);
+  const st=tex(c);const sc=new THREE.Mesh(new THREE.PlaneGeometry(.46,.28),new THREE.MeshBasicMaterial({map:st,toneMapped:false}));sc.position.set(x,.945,-.163);cb.add(sc);SCRS.push([q,st,t,bg,fg,i]);bx(.36,.02,.12,L(0x222222),x,.775,.08,cb);
   const ch=new THREE.Group();ch.position.set(x,0,.5);ch.rotation.y=(i-1)*.25;cb.add(ch);bx(.38,.05,.38,L(0x333333),0,.45,0,ch);bx(.38,.4,.05,L(0x333333),0,.68,.18,ch)});
  let lastT=0;anim.push(()=>{const now=performance.now();if(now-lastT<90)return;lastT=now;for(const [q,st,t,bg,fg,i] of SCRS){const T=(now/1000+i*1.3)%5.2;q.fillStyle=bg;q.fillRect(0,0,256,160);
   if(T<3){/* a little play */const o=(now/12+i*40)%36;q.fillStyle='#2d6a3e';q.fillRect(0,124,256,36);q.fillStyle='#24583a';for(let x=-o;x<256;x+=36)q.fillRect(x,126,18,34);q.fillStyle='#4ade80';q.fillRect(0,122,256,3);

@@ -7,19 +7,22 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 #back{position:fixed;left:calc(10px + env(safe-area-inset-left));top:calc(10px + env(safe-area-inset-top));z-index:5;padding:10px 16px;border-radius:999px;border:2px solid rgba(255,255,255,.75);background:rgba(20,18,16,.8);color:#fff;font:800 16px/1 Inter,system-ui,sans-serif;text-decoration:none}
 #hint{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:5;padding:10px 18px;border-radius:999px;background:rgba(20,18,16,.82);color:#ffe7a0;font:700 clamp(14px,2.2vw,18px)/1.2 Inter,system-ui,sans-serif;white-space:nowrap}
 #go{position:fixed;left:50%;bottom:22%;transform:translateX(-50%);z-index:6;display:none;padding:14px 24px;border-radius:999px;background:linear-gradient(180deg,#ffe58a,#f5b81e);color:#111;font:800 18px/1.2 Inter,system-ui,sans-serif;text-decoration:none;border:3px solid #fff;box-shadow:0 10px 30px rgba(0,0,0,.5)}
-#list{position:fixed;left:12px;right:12px;bottom:calc(64px + env(safe-area-inset-bottom));z-index:5;display:none;flex-direction:column;gap:10px}
-#list a{display:block;padding:14px 16px;border-radius:12px;background:rgba(20,18,16,.88);border:2px solid var(--c);color:#fff;text-decoration:none;font:900 20px/1.15 Inter,system-ui,sans-serif}#list a small{display:block;font:700 14px/1.2 Inter,system-ui,sans-serif;color:var(--c);margin-top:3px}
-@media (max-aspect-ratio:4/5){#list{display:flex}}
 #fx{position:fixed;inset:0;z-index:4;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 45%,#fffaf0 0,#fff2cc 40%,#f3d58a 100%);transition:opacity .5s}
+#panel{position:fixed;z-index:5;display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:14px;background:rgba(16,18,22,.86);border:2px solid #5a6270;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+#panel button{flex:1;min-height:54px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:2px;text-align:left;padding:8px 14px;border-radius:10px;border:2px solid var(--c);border-left-width:8px;background:#1b1f26;color:#fff;font:900 clamp(15px,1.9vw,21px)/1.1 Inter,system-ui,sans-serif;cursor:pointer}
+#panel button small{font:700 clamp(12px,1.3vw,14px)/1.2 Inter,system-ui,sans-serif;color:var(--c)}
+#panel button:hover,#panel button:focus-visible{background:#262c36;outline:none}
+#panel button.on{background:var(--c);color:#111}#panel button.on small{color:#111}
+#panel .ttl{font:800 12px Inter,sans-serif;letter-spacing:.16em;color:#ffd27a;text-align:center}
 </style></head><body>
-<a id="back" href="https://robotz4good.github.io/" target="_top">← Back to the Lobby</a><div id="hint">Tap a portal to go in</div><a id="go" target="_blank" rel="noopener"></a><div id="fx"></div><nav id="list"></nav>
+<a id="back" href="https://robotz4good.github.io/" target="_top">← Back to the Lobby</a><div id="hint">Pick a room</div><a id="go" target="_blank" rel="noopener"></a><div id="fx"></div><nav id="panel" aria-label="Rooms"></nav>
 <script type="module">
 import * as THREE from './three.module.js';
 const DOORS=[
  {name:'ROOM 234',sub:'Our classroom in 3D',col:'#3fd6ff',url:'https://robotz4good.github.io/room.html'},
  {name:'BACKPACK BUDDIES',sub:'The hallway: your stuff, your work',col:'#ffb43a',url:'https://robotz4good.github.io/hallway.html'},
  {name:'STUDENT ROOM BUILDER',sub:'Design your own room',col:'#b48cff',url:'https://robotz4good.github.io/studentroom.html'}];
-{const L=document.getElementById('list');for(const d of DOORS){const a=document.createElement('a');a.href=d.url;a.target='_top';a.style.setProperty('--c',d.col);a.textContent=d.name;const sm=document.createElement('small');sm.textContent=d.sub;a.append(sm);L.append(a)}}
+
 const cv=document.createElement('canvas');document.body.prepend(cv);
 const rd=new THREE.WebGLRenderer({canvas:cv,antialias:true});const PR=Math.min(devicePixelRatio,matchMedia('(pointer:coarse)').matches?1.75:2);rd.setPixelRatio(PR);rd.toneMapping=THREE.ACESFilmicToneMapping;rd.outputColorSpace=THREE.SRGBColorSpace;rd.shadowMap.enabled=true;rd.shadowMap.type=THREE.PCFSoftShadowMap;
 const sc=new THREE.Scene();sc.background=new THREE.Color(0x14110e);sc.fog=new THREE.Fog(0x14110e,9,22);
@@ -44,48 +47,77 @@ const lockC=[0x2f6f73,0x2f6f73,0x3d5a80];for(const sx of[-1,1])for(let i=0;i<14;
 // ceiling lights
 for(let i=0;i<4;i++){const z=-1.5-i*2.4;box(1.4,.05,.4,new THREE.MeshBasicMaterial({color:0xfff6e0}),0,HH-.03,z);const p=new THREE.PointLight(0xffefd2,7,7,1.6);p.position.set(0,HH-.3,z);sc.add(p)}
 sc.add(new THREE.HemisphereLight(0xdfe8ff,0x3a2a1a,.55));
-// doors on the end wall
-const PICK=[];const DW=1.25,DH=2.45;
-function sign(d,w,h){const [c,g]=mk(1024,Math.round(1024*h/w));g.fillStyle='#14110e';g.fillRect(0,0,c.width,c.height);g.strokeStyle='#d8b36a';g.lineWidth=10;g.strokeRect(10,10,c.width-20,c.height-20);
- g.textAlign='center';g.textBaseline='middle';const words=d.name.split(' ');const lines=words.length>2?[words.slice(0,2).join(' '),words.slice(2).join(' ')]:[d.name];let fs=150;g.font=`900 ${fs}px Inter,"DejaVu Sans",sans-serif`;while(lines.some(l=>g.measureText(l).width>c.width-80)&&fs>40){fs-=6;g.font=`900 ${fs}px Inter,"DejaVu Sans",sans-serif`}
- const top=c.height*.42-(lines.length-1)*fs*.55;lines.forEach((l,i)=>{g.lineJoin='round';g.lineWidth=fs*.12;g.strokeStyle='#000';g.strokeText(l,c.width/2,top+i*fs*1.05);g.fillStyle='#fbf3e0';g.fillText(l,c.width/2,top+i*fs*1.05)});
- let sf=64;g.font=`700 ${sf}px Inter,sans-serif`;while(g.measureText(d.sub).width>c.width-80&&sf>24){sf-=2;g.font=`700 ${sf}px Inter,sans-serif`}g.fillStyle=d.col;g.fillText(d.sub,c.width/2,c.height*.82);
- return new THREE.MeshBasicMaterial({map:T(c),toneMapped:false})}
-// three swirling portals on the end wall (Matt Dec 21: "swirly portals instead")
-const PV=`varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`;
-const PF=`uniform float t,boost;uniform vec3 c;varying vec2 vUv;
-void main(){vec2 p=vUv*2.-1.;float r=length(p);if(r>1.)discard;float a=atan(p.y,p.x);
- float sw=a*3.+log(r+.02)*-5.-t*2.2;float s1=.5+.5*sin(sw),s2=.5+.5*sin(sw*2.-t*1.3+r*6.);
- vec3 col=mix(c*.35,c*1.3,s1);col=mix(col,vec3(1.,.97,.9),pow(s2,6.)*.55);col+=vec3(1.,.95,.85)*pow(1.-r,4.)*1.6;
- col*=1.+boost*2.;float edge=smoothstep(1.,.86,r);gl_FragColor=vec4(col,edge);}`;
-const PORTALS=[];
-DOORS.forEach((d,i)=>{const x=(i-1)*2.15,z=-L+.02;const g=new THREE.Group();g.position.set(x,0,z);sc.add(g);const C=new THREE.Color(d.col);
- const mat=new THREE.ShaderMaterial({vertexShader:PV,fragmentShader:PF,uniforms:{t:{value:i*1.7},boost:{value:0},c:{value:C}},transparent:true,depthWrite:false,toneMapped:false});
- const pw=1.75,ph=1.75,cy=1.55;/* round portals floating off the floor (Matt) */const disc=new THREE.Mesh(new THREE.CircleGeometry(.5,64),mat);disc.scale.set(pw,ph,1);disc.position.set(0,cy,.06);g.add(disc);
- // stone ring with a glowing inner edge
- const ring=new THREE.Mesh(new THREE.TorusGeometry(.5,.035,12,80),M(0x2a2622,.55,.3,{emissive:C,emissiveIntensity:.35}));ring.scale.set(pw+.08,ph+.08,1.6);ring.position.copy(disc.position);g.add(ring);
- const inner=new THREE.Mesh(new THREE.TorusGeometry(.5,.012,8,80),new THREE.MeshBasicMaterial({color:C.clone().lerp(new THREE.Color(0xffffff),.5),toneMapped:false}));inner.scale.set(pw,ph,1);inner.position.set(0,cy,.08);g.add(inner);
- // drifting sparks
- const n=60,geo=new THREE.BufferGeometry(),ps=new Float32Array(n*3),sd=[];for(let k=0;k<n;k++){sd.push([R()*6.28,.3+R()*.75,R()]);}geo.setAttribute('position',new THREE.BufferAttribute(ps,3));
- const pts=new THREE.Points(geo,new THREE.PointsMaterial({color:C.clone().lerp(new THREE.Color(0xffffff),.4),size:.035,transparent:true,opacity:.85,blending:THREE.AdditiveBlending,depthWrite:false}));pts.position.copy(disc.position);g.add(pts);
- const floor=new THREE.Mesh(new THREE.CircleGeometry(1,40),new THREE.MeshBasicMaterial({color:C,transparent:true,opacity:.22,blending:THREE.AdditiveBlending,depthWrite:false}));floor.rotation.x=-Math.PI/2;floor.scale.set(.8,.45,1);floor.position.set(0,.01,.6);g.add(floor);
- const pl=new THREE.PointLight(C,6,4.5,1.6);pl.position.set(0,1.3,.7);g.add(pl);
- const sg=new THREE.Mesh(new THREE.PlaneGeometry(1.9,.72),sign(d,1.9,.72));sg.position.set(0,cy+ph/2+.5,.02);g.add(sg);
- const pk=new THREE.Mesh(new THREE.BoxGeometry(DW+.4,DH+1.3,.4),new THREE.MeshBasicMaterial({visible:false}));pk.position.set(0,(DH+1.3)/2,.2);g.add(pk);
- const P={d,mat,pts,sd,ps,geo,pl,x,z,disc};pk.userData=P;PICK.push(pk);PORTALS.push(P)});
-// camera: fit all three portals on any screen
-function fit(){const w=innerWidth,h=innerHeight;rd.setSize(w,h,false);cam.aspect=w/h;const needW=7.0,needH=4.2;const vf=cam.fov*Math.PI/180;
- const dW=needW/2/Math.tan(Math.atan(Math.tan(vf/2)*cam.aspect)),dH=needH/2/Math.tan(vf/2);const d=Math.min(L-1.2,Math.max(dW,dH)+.4);cam.position.set(0,1.65,-L+d);cam.lookAt(0,cam.aspect<.8?.2:1.75,-L);cam.updateProjectionMatrix()}
+// ONE airlock door on the end wall (Matt Dec 22: no portals anywhere). A column of room buttons beside it, about a third of the door's height, centered on the door's middle.
+// Pick a room: the light behind turns that room's color, slow geometric teeth unlock and part, smoke vents, then you go in.
+const DW=2.1,DH=2.9,DZ=-L+.06;
+const door=new THREE.Group();door.position.set(0,0,DZ);sc.add(door);
+const steel=M(0x59616c,.45,.7),dark=M(0x2a2f36,.6,.5);
+// frame: chamfered steel surround + hazard stripes on the sill
+const fr=new THREE.Shape();const fw=DW/2+.32,fh=DH+.3,ch=.35;fr.moveTo(-fw,0);fr.lineTo(fw,0);fr.lineTo(fw,fh-ch);fr.lineTo(fw-ch,fh);fr.lineTo(-fw+ch,fh);fr.lineTo(-fw,fh-ch);fr.closePath();
+const hole=new THREE.Path();const hw=DW/2,c2=.22;hole.moveTo(-hw,.12);hole.lineTo(hw,.12);hole.lineTo(hw,DH-c2);hole.lineTo(hw-c2,DH);hole.lineTo(-hw+c2,DH);hole.lineTo(-hw,DH-c2);hole.closePath();fr.holes.push(hole);
+const frm=new THREE.Mesh(new THREE.ExtrudeGeometry(fr,{depth:.22,bevelEnabled:true,bevelSize:.03,bevelThickness:.03,bevelSegments:1}),steel);frm.castShadow=frm.receiveShadow=true;door.add(frm);
+{const [c,g]=mk(512,64);for(let x=-64;x<512;x+=64){g.fillStyle='#f2c230';g.beginPath();g.moveTo(x,64);g.lineTo(x+32,64);g.lineTo(x+64,0);g.lineTo(x+32,0);g.fill();g.fillStyle='#16181c';g.beginPath();g.moveTo(x+32,64);g.lineTo(x+64,64);g.lineTo(x+96,0);g.lineTo(x+64,0);g.fill()}
+ const s=new THREE.Mesh(new THREE.PlaneGeometry(DW+.64,.1),new THREE.MeshStandardMaterial({map:T(c,1,1),roughness:.6}));s.position.set(0,.06,.26);door.add(s)}
+// bolts around the frame
+for(let i=0;i<10;i++){const a=i/10;const b=new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,.04,10),M(0x9aa3ad,.3,.9));b.rotation.x=Math.PI/2;const side=i<5?-1:1,k=i%5;b.position.set(side*(DW/2+.18),.4+k*(DH-.6)/4,.27);door.add(b)}
+// glow behind the door (room color), seen when the teeth part
+const glowM=new THREE.MeshBasicMaterial({color:0xffffff,toneMapped:false});const back=new THREE.Mesh(new THREE.PlaneGeometry(DW,DH),glowM);back.position.set(0,DH/2,.006);door.add(back);
+const backL=new THREE.PointLight(0xffffff,0,6,1.4);backL.position.set(0,1.4,.6);door.add(backL);
+// two leaves with interlocking geometric teeth along the seam
+const TN=5,TH=.34,SEAM=DH*.5;
+// bottom leaf: teeth point up at x centers; top leaf: teeth point down at the edges, so they mesh
+function bottomShape(){const s=new THREE.Shape(),w=DW/2,tw=DW/TN;s.moveTo(-w,0);s.lineTo(w,0);s.lineTo(w,SEAM-TH/2);for(let i=TN-1;i>=0;i--){const x0=-w+i*tw;s.lineTo(x0+tw*.75,SEAM-TH/2);s.lineTo(x0+tw*.5,SEAM+TH/2);s.lineTo(x0+tw*.25,SEAM-TH/2);s.lineTo(x0,SEAM-TH/2)}s.closePath();return s}
+function topMesh(){const s=new THREE.Shape(),w=DW/2,tw=DW/TN;s.moveTo(-w,DH);s.lineTo(-w,SEAM-TH/2);
+ for(let i=0;i<TN;i++){const x0=-w+i*tw;s.lineTo(x0+tw*.25,SEAM-TH/2);s.lineTo(x0+tw*.5,SEAM+TH/2);s.lineTo(x0+tw*.75,SEAM-TH/2);s.lineTo(x0+tw,SEAM-TH/2)}
+ s.lineTo(w,DH);s.closePath();return s}
+const ext={depth:.12,bevelEnabled:true,bevelSize:.012,bevelThickness:.012,bevelSegments:1};
+const leafM=M(0x7b8590,.4,.75),leafM2=M(0x6c7682,.4,.75);
+const lowS=bottomShape(),topS=topMesh();
+/* the bottom leaf's up-teeth sit at tooth centers; the top leaf's notches are at the same centers, so we draw the bottom leaf solid up to the tooth tips
+   and the top leaf solid down to the valleys between them: they lock like a zipper */
+const bot=new THREE.Mesh(new THREE.ExtrudeGeometry(lowS,ext),leafM);const top=new THREE.Mesh(new THREE.ExtrudeGeometry(topS,ext),leafM2);
+for(const m of[bot,top]){m.castShadow=m.receiveShadow=true;m.position.z=.02;door.add(m)}
+// stripes + rivets on the leaves
+for(const [m,y] of[[bot,.35],[top,DH-.35]]){const s=new THREE.Mesh(new THREE.BoxGeometry(DW*.86,.06,.02),dark);s.position.set(0,y,.15);m.add(s);for(let k=-2;k<=2;k++){const r=new THREE.Mesh(new THREE.SphereGeometry(.022,8,6),M(0xb8c0c8,.3,.9));r.position.set(k*DW*.19,y+(y<1?.16:-.16),.15);m.add(r)}}
+// leaves slide into the wall: clip anything outside the doorway
+rd.localClippingEnabled=true;{const CL=[new THREE.Plane(new THREE.Vector3(0,-1,0),DH-.02),new THREE.Plane(new THREE.Vector3(0,1,0),-.12)];for(const m of[bot,top])m.traverse(o=>{if(o.material){o.material=o.material.clone();o.material.clippingPlanes=CL}})}
+const frontL=new THREE.PointLight(0xfff3e0,7,6,1.5);frontL.position.set(0,2.3,DZ+1.6);sc.add(frontL);
+// status light above the door
+const lamp=new THREE.Mesh(new THREE.SphereGeometry(.09,16,10),new THREE.MeshBasicMaterial({color:0x3a4048,toneMapped:false}));lamp.position.set(0,DH+.42,.24);door.add(lamp);
+// smoke: soft puffs vented along the seam when the door opens
+const [pc,pg]=mk(128,128);{const r=pg.createRadialGradient(64,64,0,64,64,64);r.addColorStop(0,'rgba(235,240,245,.9)');r.addColorStop(.5,'rgba(220,226,232,.45)');r.addColorStop(1,'rgba(220,226,232,0)');pg.fillStyle=r;pg.fillRect(0,0,128,128)}
+const puffT=new THREE.CanvasTexture(pc);const PUFFS=[];
+for(let i=0;i<70;i++){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:puffT,transparent:true,opacity:0,depthWrite:false}));s.visible=false;sc.add(s);PUFFS.push({s,born:0,vx:0,vy:0,vz:0})}
+function vent(now){let k=0;for(const p of PUFFS){p.born=now+R()*900;p.x=(R()-.5)*DW;p.y=SEAM+(R()-.5)*.3;p.vx=(R()-.5)*.6;p.vy=(R()-.5)*.25+.05;p.vz=.25+R()*.55;p.s.visible=true;k++}}
+// button column, placed beside the door every frame
+const panel=document.getElementById('panel');const ttl=document.createElement('div');ttl.className='ttl';ttl.textContent='CHOOSE A ROOM';panel.append(ttl);
+const BTN=DOORS.map((d,i)=>{const b=document.createElement('button');b.type='button';b.style.setProperty('--c',d.col);b.textContent=d.name.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase()).replace(/\b234\b/,'234');const sm=document.createElement('small');sm.textContent=d.sub;b.append(sm);b.onclick=()=>open(i);panel.append(b);return b});
+function fit(){const w=innerWidth,h=innerHeight;rd.setSize(w,h,false);cam.aspect=w/h;const port=cam.aspect<.8;const vf=cam.fov*Math.PI/180;
+ const needW=port?DW+1.2:DW+4.6,needH=DH+1.5;const dW=needW/2/Math.tan(Math.atan(Math.tan(vf/2)*cam.aspect)),dH=needH/2/Math.tan(vf/2);const d=Math.min(L-1.2,Math.max(dW,dH)+.3);
+ const ox=port?0:1.15;cam.position.set(ox,1.6,DZ+d);cam.lookAt(ox,port?1.15:1.5,DZ);cam.updateProjectionMatrix()}
 fit();addEventListener('resize',fit);
-let opening=null;const ray=new THREE.Raycaster(),ptr=new THREE.Vector2();
-cv.addEventListener('click',e=>{if(opening)return;ptr.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);ray.setFromCamera(ptr,cam);const h=ray.intersectObjects(PICK,false)[0];if(!h)return;
- const P=h.object.userData,d=P.d;opening={P,t0:performance.now(),d,cp:cam.position.clone()};
+const V3=new THREE.Vector3();function sp(x,y){V3.set(x,y,DZ+.3).project(cam);return[(V3.x+1)/2*innerWidth,(1-V3.y)/2*innerHeight]}
+function place(){const port=cam.aspect<.8;const [lx,ty]=sp(-DW/2-.32,DH),[rx,by]=sp(DW/2+.32,0),[,my]=sp(0,DH/2);const dh=by-ty;
+ const ph=Math.max(dh/3,DOORS.length*62+36);panel.style.height=ph+'px';
+ if(port){panel.style.left='12px';panel.style.right='12px';panel.style.width='auto';panel.style.top=Math.min(innerHeight-ph-70,my-ph/2+dh*.36)+'px'}
+ else{const left=rx+Math.max(18,innerWidth*.02);panel.style.left=left+'px';panel.style.right='auto';panel.style.width=Math.min(420,innerWidth-left-16)+'px';panel.style.top=(my-ph/2)+'px'}}
+let opening=null;
+function open(i){if(opening)return;const d=DOORS[i];BTN.forEach((b,k)=>b.classList.toggle('on',k===i));const C=new THREE.Color(d.col);glowM.color.copy(C).lerp(new THREE.Color(0xffffff),.35);backL.color.copy(C);lamp.material.color.set(0xf2c230);
+ opening={t0:performance.now(),d,C,cp:cam.position.clone()};
  const go=()=>{if(window.top===window){location.href=d.url;return}let w=null;try{w=window.open(d.url,'_blank')}catch(_){}if(!w){const a=document.getElementById('go');a.href=d.url;a.textContent='Open '+d.name.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase())+' ↗';a.style.display='block'}};
- setTimeout(()=>{document.getElementById('fx').style.opacity=1},500);setTimeout(go,1000);setTimeout(()=>{document.getElementById('fx').style.opacity=0;opening=null;P.mat.uniforms.boost.value=0;fit()},2600)});
-cv.addEventListener('pointermove',e=>{ptr.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);ray.setFromCamera(ptr,cam);cv.style.cursor=ray.intersectObjects(PICK,false).length?'pointer':'default'});
-function tick(t){const ts=t/1000;for(const P of PORTALS){P.mat.uniforms.t.value=ts+P.x;for(let k=0;k<P.sd.length;k++){const [a0,r0,ph]=P.sd[k];const u=(ph+ts*.25)%1,a=a0+ts*1.4+u*3,r=r0*(1-u)*.5;P.ps[k*3]=Math.cos(a)*r*1.75;P.ps[k*3+1]=Math.sin(a)*r*1.75;P.ps[k*3+2]=.1+u*.25}P.geo.attributes.position.needsUpdate=true;P.pl.intensity=5+Math.sin(ts*2.3+P.x)*1.2}
- if(opening){const u=Math.min(1,(t-opening.t0)/1000),e=u*u*(3-2*u),P=opening.P;P.mat.uniforms.boost.value=e;cam.position.lerpVectors(opening.cp,new THREE.Vector3(P.x,1.55,P.z+.6),e);cam.lookAt(P.x,1.55,P.z)}
- rd.render(sc,cam);requestAnimationFrame(tick)}requestAnimationFrame(tick);
-document.title='Immersive Experiences';
+ setTimeout(()=>{lamp.material.color.copy(C);vent(performance.now())},1300);
+ setTimeout(()=>{document.getElementById('fx').style.opacity=1},4700);setTimeout(go,5200);
+ setTimeout(()=>{document.getElementById('fx').style.opacity=0;opening=null;bot.position.y=0;top.position.y=0;backL.intensity=0;lamp.material.color.set(0x3a4048);BTN.forEach(b=>b.classList.remove('on'));PUFFS.forEach(p=>{p.s.visible=false});fit()},6600)}
+function tick(t){
+ if(opening){const el=(t-opening.t0)/1000;
+  /* 0-0.9s: teeth unlock (small shudder apart); 0.9-3.2s: slow part; light floods in */
+  const u1=Math.min(1,el/1.4),u2=Math.max(0,Math.min(1,(el-1.4)/3.2)),e2=u2*u2*(3-2*u2);
+  const unlock=.035*Math.sin(u1*Math.PI)*(1-u2)+(el>1.4?TH*.55:TH*.55*u1);
+  bot.position.y=-(unlock+e2*(SEAM+.1));top.position.y=unlock+e2*(DH-SEAM+.1);
+  backL.intensity=e2*9;const ce=Math.max(0,Math.min(1,(el-2.6)/2.2));cam.position.lerpVectors(opening.cp,new THREE.Vector3(0,1.5,DZ+1.1),ce*ce*(3-2*ce));cam.lookAt(cam.position.x*.4,1.45,DZ)}
+ for(const p of PUFFS){if(!p.s.visible)continue;const a=(t-p.born)/1000;if(a<0){p.s.material.opacity=0;continue}if(a>2.6){p.s.visible=false;continue}
+  p.s.position.set(p.x+p.vx*a,p.y+p.vy*a,DZ+.18+p.vz*a);const sz=.25+a*.55;p.s.scale.set(sz,sz,1);p.s.material.opacity=Math.min(.75,a*2)*(1-a/2.6)}
+ place();rd.render(sc,cam);requestAnimationFrame(tick)}requestAnimationFrame(tick);
+document.title=document.title;
 </script><script id="r4g-count" src="counter.js" data-page="immersive" defer></script>
 </body></html>

@@ -2694,13 +2694,13 @@ window.__onHit=onHit;
   if(mv||turn){tgt.x+=(m.x-tgt.x)*0.12;tgt.z+=(m.z-tgt.z)*0.12;camUp()}};
  let svT=0;const saveSoon=()=>{clearTimeout(svT);svT=setTimeout(save,400)};
  // ---- portal in Room 234 ----
- const PX=13.2,PZ=10,PY=3.3;const pg=new THREE.Group();pg.position.set(PX,PY,PZ);pg.rotation.y=-Math.PI/2;pg.scale.setScalar(1.35);scene.add(pg);
+ const PX=13.2,PZ=10,PY=3.3;const pg=new THREE.Group();pg.position.set(PX,PY,PZ);pg.rotation.y=-Math.PI/2;pg.scale.setScalar(1.35);scene.add(pg);pg.visible=false;/* Matt Dec 22: no portals anywhere */
  const swirl=(a,b)=>ctex(256,256,(g,w,h)=>{const r=g.createRadialGradient(w/2,h/2,4,w/2,h/2,w/2);r.addColorStop(0,'#fff');r.addColorStop(0.25,a);r.addColorStop(0.75,b);r.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=r;g.fillRect(0,0,w,h);g.strokeStyle='rgba(255,255,255,.7)';g.lineWidth=6;for(let k=0;k<5;k++){g.beginPath();for(let t=0;t<1;t+=0.02){const ang=k*1.256+t*5,rr=t*w*0.47;g.lineTo(w/2+Math.cos(ang)*rr,h/2+Math.sin(ang)*rr)}g.stroke()}});
  const d1=new THREE.Mesh(new THREE.CircleGeometry(1.25,48),new THREE.MeshBasicMaterial({map:swirl('#9b5de5','#00bbf9'),transparent:true,depthWrite:false,side:THREE.DoubleSide}));pg.add(d1);
  const d2=new THREE.Mesh(new THREE.CircleGeometry(0.9,48),new THREE.MeshBasicMaterial({map:swirl('#f15bb5','#fee440'),transparent:true,opacity:0.7,depthWrite:false,side:THREE.DoubleSide}));d2.position.z=0.02;pg.add(d2);
  const ring=new THREE.Mesh(new THREE.TorusGeometry(1.3,0.06,8,48),B(0xb8f2ff));pg.add(ring);const d3=d2.clone();d3.position.z=-0.02;pg.add(d3);
  const lab=new THREE.Sprite(new THREE.SpriteMaterial({map:ctex(512,128,(g,w,h)=>{g.fillStyle='rgba(20,10,40,.85)';g.beginPath();g.roundRect?g.roundRect(4,4,w-8,h-8,40):g.rect(4,4,w-8,h-8);g.fill();txt(g,'✨ MY ROOM ✨',w/2,h/2,'900 54px Inter','#fff')}),depthWrite:false}));lab.scale.set(2.6/1.35,0.65/1.35,1);lab.position.y=1.75;pg.add(lab);
- [d1,d2,d3,ring].forEach(m=>{m.userData.name='My Room portal';m.userData.portal=true;pickables.push(m)});lab.userData.portal=true;
+ [d1,d2,d3,ring].forEach(m=>{m.userData.name='My Room portal';m.userData.portal=true});lab.userData.portal=true;
  let armed=true,falling=false,t0=performance.now();
  window.__portalTick=()=>{const t=(performance.now()-t0)/1000;d1.rotation.z=t*1.4;d2.rotation.z=-t*2.1;ring.scale.setScalar(1+Math.sin(t*3)*0.04);lab.position.y=1.75+Math.sin(t*2)*0.05;pg.position.y=PY+Math.sin(t*1.3)*0.15;d3.rotation.z=-t*2.1;
   {let q=null;if(DR.on)q=DR.pos;else if(typeof walk!=='undefined'&&walk)q=camera.position;if(q&&!MR.on&&!(window.__ST&&window.__ST.on)){const dd=Math.hypot(q.x-PX,q.z-PZ);if(dd<1.7&&armed&&!falling)MR.fall();else if(dd>2.8&&q.x<10.2)armed=true}}};

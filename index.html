@@ -259,7 +259,7 @@ const FILES=[
 const LINKS={'IMMERSIVE EXPERIENCES':'https://robotz4good.github.io/immersive.html','CONTENT GAMES':'https://robotz4good.github.io/gameshelf.html','USER INTERFACE MODIFICATION':'https://robotz4good.github.io/uim.html','DATA CAPTURE AND ANALYSIS':'https://robotz4good.github.io/data.html','ROOM BUILDER':'https://robotz4good.github.io/roombuilder.html','NOTES SUPPORT':'https://robotz4good.github.io/notescheck.html'}; // Dec 22 (Matt): Data Capture untaped (Image Sorter only); Room Builder replaces Image Sorting
 // hover explainers (tap on phones): short, plain words
 const TIP={'ROOM BUILDER':'Room Builder: three ways to a 3D classroom. A ready-made room (Room 234), a builder teachers fill in with their own links, and the student version kids decorate. Tap to open.','USER INTERFACE MODIFICATION':'User Interface Modification: custom rubrics with everything in one view, and game layers on top of forms. Tap to open.','DATA CAPTURE AND ANALYSIS':'Data Capture and Analysis: the Image Sorter checks student pictures for names, sorts them and renames them for sharing. Tap to open.',
- 'CONTENT GAMES':'Content Games: the Game Shelf of review games. Tap to open.','IMMERSIVE EXPERIENCES':'Immersive Experiences: three portals to Room 234, Backpack Buddies and the Student Room Builder. Tap to open.','NOTES SUPPORT':'Notes Support: Notes Check. Check your notes against the reading before you turn them in: length, coverage, your own words. Tap to open.',
+ 'CONTENT GAMES':'Content Games: the Game Shelf of review games. Tap to open.','IMMERSIVE EXPERIENCES':'Immersive Experiences: Room 234, Backpack Buddies and the Student Room Builder, through one airlock door. Tap to open.','NOTES SUPPORT':'Notes Support: Notes Check. Check your notes against the reading before you turn them in: length, coverage, your own words. Tap to open.',
  t:'Teacher Resource Department: tools for teachers',s:'Student Resource Department: tools for students',k:"Tinkerer's Table: where custom builds get made (under construction)"};
 const DEPTS={
  s:{view:'s',col:0x3fd6ff,name:'STUDENT RESOURCE DEPARTMENT',n:2,rooms:['CONTENT GAMES','IMMERSIVE EXPERIENCES','NOTES SUPPORT'],cap:'STUDENT RESOURCE DEPARTMENT',sub:'Games · Immersive · Notes',lbl:'Students'},
@@ -1100,13 +1100,49 @@ function waitLaptops(g,bx,L,D,W,H,kind){/* teacher waiting rooms: laptops whose 
  const [c,q]=cv(1024,160);q.fillStyle='#1d1b18';q.fillRect(0,0,1024,160);q.fillStyle='#ffd27a';q.font='900 50px Inter,sans-serif';q.textAlign='center';q.textBaseline='middle';q.fillText(kind==='uim'?'USER INTERFACE MODIFICATION':'DATA CAPTURE AND ANALYSIS',512,82);
  const sg=new THREE.Mesh(new THREE.PlaneGeometry(2.4,.375),new THREE.MeshBasicMaterial({map:tex(c),toneMapped:false}));sg.position.set(0,1.95,-D/2+.04);g.add(sg);
  const fl=new THREE.PointLight(0xfff1d6,5,6,1.4);fl.position.set(0,2,.4);g.add(fl)}
+function waitAirlock(g,bx,L,D,W,H,SET){/* Matt Dec 22: no portals anywhere. One airlock door with toothed leaves + a column of room buttons beside it */
+ const bm=new THREE.MeshLambertMaterial({map:brickTex(2,1.3)});bx(W-.02,H,.04,bm,0,H/2,-D/2+.03);for(const sx of[-1,1])bx(.04,H,D,new THREE.MeshLambertMaterial({map:brickTex(2,1.3)}),sx*(W/2-.02),H/2,0);
+ const dw=1.3,dh=1.9,x0=-.55,z=-D/2+.07;const st=L(0x59616c),lf=L(0x7b8590),lf2=L(0x6c7682);
+ bx(dw+.3,dh+.2,.1,st,x0,(dh+.2)/2,z);bx(dw,dh,.02,L(0x2a2f36),x0,dh/2+.05,z+.06);
+ const TN=5,TH=.2,seam=dh/2+.05,tw=dw/TN;const sh=(top)=>{const s=new THREE.Shape(),w=dw/2;if(!top){s.moveTo(-w,.05);s.lineTo(w,.05);s.lineTo(w,seam-TH/2);for(let i=TN-1;i>=0;i--){const a=-w+i*tw;s.lineTo(a+tw*.75,seam-TH/2);s.lineTo(a+tw*.5,seam+TH/2);s.lineTo(a+tw*.25,seam-TH/2);s.lineTo(a,seam-TH/2)}}else{s.moveTo(-w,dh+.05);s.lineTo(-w,seam-TH/2);for(let i=0;i<TN;i++){const a=-w+i*tw;s.lineTo(a+tw*.25,seam-TH/2);s.lineTo(a+tw*.5,seam+TH/2);s.lineTo(a+tw*.75,seam-TH/2);s.lineTo(a+tw,seam-TH/2)}s.lineTo(w,dh+.05)}s.closePath();return s};
+ for(const [t,m] of[[false,lf],[true,lf2]]){const ms=new THREE.Mesh(new THREE.ShapeGeometry(sh(t)),m);ms.position.set(x0,0,z+.075);g.add(ms)}
+ const [hc,hq]=cv(256,32);for(let x=-32;x<256;x+=32){hq.fillStyle='#f2c230';hq.beginPath();hq.moveTo(x,32);hq.lineTo(x+16,32);hq.lineTo(x+32,0);hq.lineTo(x+16,0);hq.fill()}hq.fillStyle='rgba(0,0,0,0)';
+ const hz=new THREE.Mesh(new THREE.PlaneGeometry(dw+.3,.06),new THREE.MeshBasicMaterial({map:tex(hc),transparent:true}));hz.position.set(x0,.04,z+.11);g.add(hz);
+ // button column: a third of the door's height, centered on its middle
+ const ph=Math.max(dh/3,SET.length*.2+.12),pw=1.05;const [c,q]=cv(512,Math.round(512*ph/pw));q.fillStyle='#101216';q.fillRect(0,0,c.width,c.height);q.strokeStyle='#5a6270';q.lineWidth=6;q.strokeRect(3,3,c.width-6,c.height-6);
+ const bh=(c.height-50)/SET.length;q.fillStyle='#ffd27a';q.font='800 22px Inter,sans-serif';q.textAlign='center';q.fillText('CHOOSE A ROOM',256,30);
+ SET.forEach(([n,sub,col],i)=>{const y=40+i*bh;q.fillStyle='#1b1f26';q.fillRect(14,y,484,bh-10);q.fillStyle=col;q.fillRect(14,y,12,bh-10);q.strokeStyle=col;q.lineWidth=3;q.strokeRect(14,y,484,bh-10);
+  q.textAlign='left';q.fillStyle='#fff';q.font='900 34px Inter,sans-serif';q.fillText(n.toLowerCase().replace(/\b\w/g,k=>k.toUpperCase()),40,y+bh*.45);q.fillStyle=col;q.font='700 20px Inter,sans-serif';q.fillText(sub,40,y+bh*.45+26)});
+ const pn=new THREE.Mesh(new THREE.PlaneGeometry(pw,ph),new THREE.MeshBasicMaterial({map:tex(c),toneMapped:false}));pn.position.set(x0+dw/2+.75,dh/2+.05,z+.04);g.add(pn);
+ const lt=new THREE.PointLight(0xfff3e0,4,5,1.4);lt.position.set(0,1.9,.4);g.add(lt)}
+function waitServers(g,bx,L,D,W,H){/* Data Capture (Matt, Dec 22): a friendly control room, server racks and screens, NORAD-ish but not menacing */
+ const B=c=>new THREE.MeshBasicMaterial({color:c,toneMapped:false});
+ bx(W-.02,H-.02,.02,L(0x1c3340),0,H/2,-D/2+.04);for(const sx of[-1,1])bx(.02,H-.02,D-.02,L(0x203a48),sx*(W/2-.04),H/2,0);bx(W-.02,.02,D-.02,L(0x2b4656),0,.025,0);
+ // server racks down both sides, blinking-light faces
+ const [rc,rq]=cv(128,512);rq.fillStyle='#10161c';rq.fillRect(0,0,128,512);for(let r=0;r<16;r++){rq.fillStyle='#1d2730';rq.fillRect(8,10+r*31,112,25);for(let k=0;k<5;k++){rq.fillStyle=['#4ade80','#38bdf8','#4ade80','#fbbf24','#4ade80','#a78bfa'][(r*3+k)%6];rq.globalAlpha=(r*7+k*3)%5?1:.35;rq.fillRect(16+k*10,18+r*31,5,5)}rq.globalAlpha=1;rq.fillStyle='#2f3d4a';rq.fillRect(78,16+r*31,34,12)}
+ const rackM=new THREE.MeshBasicMaterial({map:tex(rc),toneMapped:false});
+ for(const sx of[-1,1])for(let i=0;i<3;i++){const z=-1.15+i*.62,r=new THREE.Group();r.position.set(sx*(W/2-.36),0,z);r.rotation.y=-sx*Math.PI/2;g.add(r);bx(.5,2.05,.6,L(0x161d24),0,1.03,0,r);const f=new THREE.Mesh(new THREE.PlaneGeometry(.46,1.95),rackM);f.position.set(0,1.03,.305);r.add(f);
+  const gl=new THREE.PointLight(i%2?0x38bdf8:0x4ade80,.6,1.4,1.6);gl.position.set(sx*(W/2-.8),1.1,z);g.add(gl)}
+ // video wall: friendly charts, not radar
+ const SCR=[['IMAGES SORTED',q=>{for(let i=0;i<12;i++){q.fillStyle=['#f2c46d','#8fc9e8','#b9dba0','#e8a38f','#cbb8e8'][i%5];q.fillRect(22+(i%4)*58,46+Math.floor(i/4)*44,48,36)}q.fillStyle='#4ade80';q.font='900 26px Inter,sans-serif';q.fillText('✓ 38',22,196)}],
+  ['NOTES CHECKED',q=>{for(let r=0;r<6;r++)for(let c=0;c<5;c++){q.fillStyle=(r*5+c)%9===4?'#ef5f6c':(r*5+c)%7===3?'#f0a640':'#4ade80';q.beginPath();q.roundRect(24+c*46,44+r*26,36,18,4);q.fill()}}],
+  ['THIS WEEK',q=>{[60,95,80,120,140].forEach((h,i)=>{q.fillStyle='#38bdf8';q.fillRect(30+i*46,190-h,30,h)});q.strokeStyle='#4ade80';q.lineWidth=4;q.beginPath();[150,120,130,95,70].forEach((y,i)=>i?q.lineTo(45+i*46,y):q.moveTo(45,y));q.stroke()}],
+  ['READY TO SHARE',q=>{q.fillStyle='#4ade80';q.beginPath();q.arc(140,118,62,-Math.PI/2,Math.PI*1.2);q.lineTo(140,118);q.fill();q.fillStyle='#24384a';q.beginPath();q.arc(140,118,62,Math.PI*1.2,Math.PI*1.5);q.lineTo(140,118);q.fill();q.fillStyle='#fff';q.font='900 30px Inter,sans-serif';q.textAlign='center';q.fillText('92%',140,128)}]];
+ SCR.forEach(([t,draw],i)=>{const [c,q]=cv(280,220);q.fillStyle='#0d1b26';q.fillRect(0,0,280,220);q.strokeStyle='#38bdf8';q.lineWidth=4;q.strokeRect(2,2,276,216);q.fillStyle='#ffd27a';q.font='900 20px Inter,sans-serif';q.fillText(t,18,30);draw(q);
+  const x=(i-1.5)*.66,m=new THREE.Mesh(new THREE.PlaneGeometry(.6,.47),new THREE.MeshBasicMaterial({map:tex(c),toneMapped:false}));m.position.set(x,1.42,-D/2+.1+Math.abs(i-1.5)*.08);m.rotation.y=-(i-1.5)*.12;g.add(m);bx(.63,.5,.02,L(0x0b1117),x,1.42,-D/2+.07+Math.abs(i-1.5)*.08).rotation.y=-(i-1.5)*.12});
+ // console desk with glowing keyboards and two chairs
+ bx(2.2,.06,.55,L(0x2a3a46),0,.74,-.55);bx(2.2,.7,.06,L(0x22303a),0,.37,-.3);for(let i=0;i<4;i++){bx(.4,.012,.14,B(0x1e6f8f),(i-1.5)*.52,.775,-.5)}
+ for(const x of[-.5,.5]){const ch=new THREE.Group();ch.position.set(x,0,.05);g.add(ch);bx(.42,.06,.42,L(0x37474f),0,.46,0,ch);bx(.42,.48,.06,L(0x37474f),0,.72,.2,ch);bx(.05,.44,.05,L(0x555555),0,.22,0,ch)}
+ const wl=new THREE.PointLight(0x7dd3fc,2.4,4,1.4);wl.position.set(0,1.5,-.6);g.add(wl);const fl=new THREE.PointLight(0xfff1d6,3,5,1.4);fl.position.set(0,2.2,.8);g.add(fl);
+ const [c,q]=cv(1024,160);q.fillStyle='#0b1117';q.fillRect(0,0,1024,160);q.fillStyle='#ffd27a';q.font='900 50px Inter,sans-serif';q.textAlign='center';q.textBaseline='middle';q.fillText('DATA CAPTURE AND ANALYSIS',512,82);
+ const sg=new THREE.Mesh(new THREE.PlaneGeometry(2.4,.375),new THREE.MeshBasicMaterial({map:tex(c),toneMapped:false}));sg.position.set(0,2.05,-D/2+.05);g.add(sg)}
 function buildOffice(DW,DH,kind='office'){if(OFFICES[kind])return OFFICES[kind];const OS=new THREE.Scene();OS.background=new THREE.Color(0xf4efe4);OS.add(new THREE.AmbientLight(0xffffff,.9));const g=new THREE.Group();OS.add(g);const D=3.4,W=3.4,H=Math.max(DH+.6,2.9);
  const L=c=>new THREE.MeshLambertMaterial({color:c}),bx=(w,h,d,m,x,y,z,par=g)=>{const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);b.position.set(x,y,z);par.add(b);return b};
  const wallM=L(0xe9e2d0),floorM=L(0x5b6b7a);
  bx(W,.02,D,floorM,0,.01,0);bx(W,.02,D,L(0xf4f1ea),0,H,0);bx(W,H,.05,wallM,0,H/2,-D/2);for(const sx of[-1,1])bx(.05,H,D,L(0xdfd6c2),sx*W/2,H/2,0);
  bx(1.2,.04,.4,new THREE.MeshBasicMaterial({color:0xffffff}),0,H-.03,-.2); // ceiling panel
  const lt=new THREE.PointLight(0xfff1d6,6,8,1.4);lt.position.set(0,H-.4,0);g.add(lt);
- if(kind==='portals')waitPortals(g,bx,L,D,W,H);else if(kind==='rb')waitPortals(g,bx,L,D,W,H,RB_SET);else if(kind==='games')waitGames(g,bx,L,D,W,H);else if(kind==='uim'||kind==='data')waitLaptops(g,bx,L,D,W,H,kind);else{
+ if(kind==='portals')waitAirlock(g,bx,L,D,W,H,PORTAL_SET);else if(kind==='rb')waitAirlock(g,bx,L,D,W,H,RB_SET);else if(kind==='games')waitGames(g,bx,L,D,W,H);else if(kind==='data')waitServers(g,bx,L,D,W,H);else if(kind==='uim')waitLaptops(g,bx,L,D,W,H,kind);else{
  // whiteboard with colorful notes
  const [wc,wg]=cv(512,256);wg.fillStyle='#fbfbf8';wg.fillRect(0,0,512,256);const cols=['#2563eb','#dc2626','#16a34a','#f59e0b'];for(let i=0;i<9;i++){wg.strokeStyle=cols[i%4];wg.lineWidth=6;wg.beginPath();let x=30+(i%3)*160,y=40+Math.floor(i/3)*70;wg.moveTo(x,y);for(let k=0;k<6;k++)wg.lineTo(x+k*20,y+(k%2?-14:10));wg.stroke()}
  for(let i=0;i<5;i++){wg.fillStyle=['#fde68a','#a7f3d0','#bfdbfe','#fecaca','#ddd6fe'][i];wg.fillRect(380+(i%2)*60,30+i*40,50,34)}

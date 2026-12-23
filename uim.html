@@ -243,9 +243,9 @@ function answer(q, pick) {
  var scr=[].slice.call(document.querySelectorAll('.screen:not(.story)'));
  scr.forEach(function(s,i){var c=s.querySelector('.code');c.innerHTML=hl(c.textContent.replace(/^\n/,''));
   var tag=s.querySelector('.tag');function set(site){s.classList.toggle('show-site',site);tag.textContent=site?'SITE VIEW':'CODE VIEW'}
-  set(true);var site=true,t0=setTimeout(function(){tick()},2200+i*900),iv;
-  function tick(){site=!site;set(site);iv=setTimeout(tick,site?4200:2600)}
-  s.addEventListener('click',function(){clearTimeout(iv);clearTimeout(t0);site=!site;set(site);iv=setTimeout(tick,7000)});
+  set(true);var site=true,t0=setTimeout(function(){tick()},7000+i*1500),iv;
+  function tick(){site=!site;set(site);iv=setTimeout(tick,site?10000:6000)}
+  s.addEventListener('click',function(){clearTimeout(iv);clearTimeout(t0);site=!site;set(site);iv=setTimeout(tick,14000)});
   s.setAttribute('role','button');s.setAttribute('tabindex','0');s.setAttribute('aria-label','Flip between the code and the site');
   s.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();s.click()}})});
 })();
@@ -253,7 +253,7 @@ function answer(q, pick) {
 /* Back one layer (Matt, Dec 21): every page always has a way back to where you came from. */
 (function(){
  var B='https://robotz4good.github.io/';
- var PAGES={'room.html':'Room 234','immersive.html':'Immersive Experiences','hallway.html':'Backpack Buddies','gameshelf.html':'the Game Shelf','studentroom.html':'the Student Room Builder','':'the Lobby','index.html':'the Lobby'};
+ var PAGES={'room.html':'Room 234','immersive.html':'Immersive Experiences','hallway.html':'Backpack Buddies','gameshelf.html':'the Game Shelf','studentroom.html':'the Student Room Builder','roombuilder.html':'Room Builder','teacherroom.html':'the Teacher Room Builder','':'the Lobby','index.html':'the Lobby'};
  var here=(location.pathname.split('/').pop()||'');
  var DEF=window.R4G_BACK_DEFAULT||'';
  function pageOf(u){try{var x=new URL(u,location.href);if(x.origin!==location.origin)return null;var p=x.pathname.split('/').pop()||'';return (p in PAGES)?p:null}catch(e){return null}}

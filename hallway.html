@@ -1513,7 +1513,7 @@ function PACK234_(P, opts) {
 /* Back one layer (Matt, Dec 21): every page always has a way back to where you came from. */
 (function(){
  var B='https://robotz4good.github.io/';
- var PAGES={'room.html':'Room 234','immersive.html':'Immersive Experiences','hallway.html':'Backpack Buddies','gameshelf.html':'the Game Shelf','studentroom.html':'the Student Room Builder','':'the Lobby','index.html':'the Lobby'};
+ var PAGES={'room.html':'Room 234','immersive.html':'Immersive Experiences','hallway.html':'Backpack Buddies','gameshelf.html':'the Game Shelf','studentroom.html':'the Student Room Builder','roombuilder.html':'Room Builder','teacherroom.html':'the Teacher Room Builder','':'the Lobby','index.html':'the Lobby'};
  var here=(location.pathname.split('/').pop()||'');
  var DEF=window.R4G_BACK_DEFAULT||'';
  function pageOf(u){try{var x=new URL(u,location.href);if(x.origin!==location.origin)return null;var p=x.pathname.split('/').pop()||'';return (p in PAGES)?p:null}catch(e){return null}}

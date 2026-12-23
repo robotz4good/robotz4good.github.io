@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Room Builder</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#0c0b0a;font-family:Inter,system-ui,-apple-system,sans-serif}
+canvas{display:block;width:100%;height:100%;touch-action:none}
+#back{position:fixed;left:calc(10px + env(safe-area-inset-left));top:calc(10px + env(safe-area-inset-top));z-index:5;padding:10px 16px;border-radius:999px;border:2px solid rgba(255,255,255,.75);background:rgba(20,18,16,.8);color:#fff;font:800 16px/1 Inter,system-ui,sans-serif;text-decoration:none}
+#hint{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:5;padding:10px 18px;border-radius:999px;background:rgba(20,18,16,.82);color:#ffe7a0;font:700 clamp(14px,2.2vw,18px)/1.2 Inter,system-ui,sans-serif;white-space:nowrap}
+#go{position:fixed;left:50%;bottom:22%;transform:translateX(-50%);z-index:6;display:none;padding:14px 24px;border-radius:999px;background:linear-gradient(180deg,#ffe58a,#f5b81e);color:#111;font:800 18px/1.2 Inter,system-ui,sans-serif;text-decoration:none;border:3px solid #fff;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+#list{position:fixed;left:12px;right:12px;bottom:calc(64px + env(safe-area-inset-bottom));z-index:5;display:none;flex-direction:column;gap:10px}
+#list a{display:block;padding:14px 16px;border-radius:12px;background:rgba(20,18,16,.88);border:2px solid var(--c);color:#fff;text-decoration:none;font:900 20px/1.15 Inter,system-ui,sans-serif}#list a small{display:block;font:700 14px/1.2 Inter,system-ui,sans-serif;color:var(--c);margin-top:3px}
+@media (max-aspect-ratio:4/5){#list{display:flex}}
+#fx{position:fixed;inset:0;z-index:4;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 45%,#fffaf0 0,#fff2cc 40%,#f3d58a 100%);transition:opacity .5s}
+</style></head><body>
+<a id="back" href="https://robotz4good.github.io/" target="_top">← Back to the Lobby</a><div id="hint">Tap a portal to go in</div><a id="go" target="_blank" rel="noopener"></a><div id="fx"></div><nav id="list"></nav>
+<script type="module">
+import * as THREE from './three.module.js';
+const DOORS=[
+ {name:'ROOM 234',sub:'Ready-made: use it as is',col:'#3fd6ff',url:'https://robotz4good.github.io/room.html?from=roombuilder.html'},
+ {name:'TEACHER ROOM BUILDER',sub:'Make it yours: your readings, games and links',col:'#ffd27a',url:'https://robotz4good.github.io/teacherroom.html'},
+ {name:'STUDENT ROOM BUILDER',sub:'What students decorate, with your stuff preloaded',col:'#b48cff',url:'https://robotz4good.github.io/studentroom.html'}];
+{const L=document.getElementById('list');for(const d of DOORS){const a=document.createElement('a');a.href=d.url;a.target='_top';a.style.setProperty('--c',d.col);a.textContent=d.name;const sm=document.createElement('small');sm.textContent=d.sub;a.append(sm);L.append(a)}}
+const cv=document.createElement('canvas');document.body.prepend(cv);
+const rd=new THREE.WebGLRenderer({canvas:cv,antialias:true});const PR=Math.min(devicePixelRatio,matchMedia('(pointer:coarse)').matches?1.75:2);rd.setPixelRatio(PR);rd.toneMapping=THREE.ACESFilmicToneMapping;rd.outputColorSpace=THREE.SRGBColorSpace;rd.shadowMap.enabled=true;rd.shadowMap.type=THREE.PCFSoftShadowMap;
+const sc=new THREE.Scene();sc.background=new THREE.Color(0x14110e);sc.fog=new THREE.Fog(0x14110e,9,22);
+const cam=new THREE.PerspectiveCamera(60,1,.05,60);
+let seed=7;const R=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646};
+const mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return [c,c.getContext('2d')]};
+const T=(c,rx=1,ry=1)=>{const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx,ry);t.anisotropy=8;return t};
+const M=(c,r=.7,m=0,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m,...o});
+const box=(w,h,d,m,x,y,z,p=sc)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;p.add(o);return o};
+// hallway: 4.2 wide, 3.4 tall, 9 long, doors on the end wall
+const HW=6.6,HH=3.6,L=10;
+{const [c,g]=mk(512,512);g.fillStyle='#cfc8b8';g.fillRect(0,0,512,512);for(let i=0;i<9000;i++){g.fillStyle=['#8a8378','#e9e3d4','#6b6458','#b5ad9c','#3f5a6a','#9a5a3a'][Math.floor(R()*6)];g.fillRect(R()*512,R()*512,2+R()*3,2+R()*3)}
+ const f=new THREE.Mesh(new THREE.PlaneGeometry(HW,L),M(0xffffff,.35,0,{map:T(c,3,5)}));f.rotation.x=-Math.PI/2;f.position.z=-L/2;f.receiveShadow=true;sc.add(f)}
+const brick=(()=>{const [c,g]=mk(512,512);g.fillStyle='#d9d2c2';g.fillRect(0,0,512,512);for(let y=0,r=0;y<512;y+=32,r++)for(let x=-(r%2)*48;x<512;x+=96){g.fillStyle=`hsl(${8+R()*10},${38+R()*14}%,${30+R()*10}%)`;g.fillRect(x+3,y+3,90,26)}return c})();
+const wallM=M(0xffffff,.9,0,{map:T(brick,2,1.2)}),endM=M(0xffffff,.9,0,{map:T(brick,3,1.2)});
+for(const sx of[-1,1]){const w=new THREE.Mesh(new THREE.PlaneGeometry(L,HH),wallM);w.position.set(sx*HW/2,HH/2,-L/2);w.rotation.y=-sx*Math.PI/2;w.receiveShadow=true;sc.add(w)}
+const end=new THREE.Mesh(new THREE.PlaneGeometry(HW,HH),endM);end.position.set(0,HH/2,-L);sc.add(end);
+const ce=new THREE.Mesh(new THREE.PlaneGeometry(HW,L),M(0xe9e4d8,.95));ce.rotation.x=Math.PI/2;ce.position.set(0,HH,-L/2);sc.add(ce);
+// lockers along both walls
+const lockC=[0x2f6f73,0x2f6f73,0x3d5a80];for(const sx of[-1,1])for(let i=0;i<14;i++){const z=-1.2-i*.5;if(z<-L+.6)break;const g=new THREE.Group();g.position.set(sx*(HW/2-.22),0,z);g.rotation.y=-sx*Math.PI/2;sc.add(g);const m=M(lockC[i%3],.45,.5);box(.46,1.9,.42,m,0,.95,0,g);
+ for(let k=0;k<5;k++)box(.26,.015,.01,M(0x1a2a2a,.5),0,1.62-k*.04,.212,g);box(.03,.12,.03,M(0xc0c4c8,.3,.8),.17,1.0,.215,g)}
+// ceiling lights
+for(let i=0;i<4;i++){const z=-1.5-i*2.4;box(1.4,.05,.4,new THREE.MeshBasicMaterial({color:0xfff6e0}),0,HH-.03,z);const p=new THREE.PointLight(0xffefd2,7,7,1.6);p.position.set(0,HH-.3,z);sc.add(p)}
+sc.add(new THREE.HemisphereLight(0xdfe8ff,0x3a2a1a,.55));
+// doors on the end wall
+const PICK=[];const DW=1.25,DH=2.45;
+function sign(d,w,h){const [c,g]=mk(1024,Math.round(1024*h/w));g.fillStyle='#14110e';g.fillRect(0,0,c.width,c.height);g.strokeStyle='#d8b36a';g.lineWidth=10;g.strokeRect(10,10,c.width-20,c.height-20);
+ g.textAlign='center';g.textBaseline='middle';const words=d.name.split(' ');const lines=words.length>2?[words.slice(0,2).join(' '),words.slice(2).join(' ')]:[d.name];let fs=150;g.font=`900 ${fs}px Inter,"DejaVu Sans",sans-serif`;while(lines.some(l=>g.measureText(l).width>c.width-80)&&fs>40){fs-=6;g.font=`900 ${fs}px Inter,"DejaVu Sans",sans-serif`}
+ const top=c.height*.42-(lines.length-1)*fs*.55;lines.forEach((l,i)=>{g.lineJoin='round';g.lineWidth=fs*.12;g.strokeStyle='#000';g.strokeText(l,c.width/2,top+i*fs*1.05);g.fillStyle='#fbf3e0';g.fillText(l,c.width/2,top+i*fs*1.05)});
+ let sf=64;g.font=`700 ${sf}px Inter,sans-serif`;while(g.measureText(d.sub).width>c.width-80&&sf>24){sf-=2;g.font=`700 ${sf}px Inter,sans-serif`}g.fillStyle=d.col;g.fillText(d.sub,c.width/2,c.height*.82);
+ return new THREE.MeshBasicMaterial({map:T(c),toneMapped:false})}
+// three swirling portals on the end wall (Matt Dec 21: "swirly portals instead")
+const PV=`varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`;
+const PF=`uniform float t,boost;uniform vec3 c;varying vec2 vUv;
+void main(){vec2 p=vUv*2.-1.;float r=length(p);if(r>1.)discard;float a=atan(p.y,p.x);
+ float sw=a*3.+log(r+.02)*-5.-t*2.2;float s1=.5+.5*sin(sw),s2=.5+.5*sin(sw*2.-t*1.3+r*6.);
+ vec3 col=mix(c*.35,c*1.3,s1);col=mix(col,vec3(1.,.97,.9),pow(s2,6.)*.55);col+=vec3(1.,.95,.85)*pow(1.-r,4.)*1.6;
+ col*=1.+boost*2.;float edge=smoothstep(1.,.86,r);gl_FragColor=vec4(col,edge);}`;
+const PORTALS=[];
+DOORS.forEach((d,i)=>{const x=(i-1)*2.15,z=-L+.02;const g=new THREE.Group();g.position.set(x,0,z);sc.add(g);const C=new THREE.Color(d.col);
+ const mat=new THREE.ShaderMaterial({vertexShader:PV,fragmentShader:PF,uniforms:{t:{value:i*1.7},boost:{value:0},c:{value:C}},transparent:true,depthWrite:false,toneMapped:false});
+ const pw=1.75,ph=1.75,cy=1.55;/* round portals floating off the floor (Matt) */const disc=new THREE.Mesh(new THREE.CircleGeometry(.5,64),mat);disc.scale.set(pw,ph,1);disc.position.set(0,cy,.06);g.add(disc);
+ // stone ring with a glowing inner edge
+ const ring=new THREE.Mesh(new THREE.TorusGeometry(.5,.035,12,80),M(0x2a2622,.55,.3,{emissive:C,emissiveIntensity:.35}));ring.scale.set(pw+.08,ph+.08,1.6);ring.position.copy(disc.position);g.add(ring);
+ const inner=new THREE.Mesh(new THREE.TorusGeometry(.5,.012,8,80),new THREE.MeshBasicMaterial({color:C.clone().lerp(new THREE.Color(0xffffff),.5),toneMapped:false}));inner.scale.set(pw,ph,1);inner.position.set(0,cy,.08);g.add(inner);
+ // drifting sparks
+ const n=60,geo=new THREE.BufferGeometry(),ps=new Float32Array(n*3),sd=[];for(let k=0;k<n;k++){sd.push([R()*6.28,.3+R()*.75,R()]);}geo.setAttribute('position',new THREE.BufferAttribute(ps,3));
+ const pts=new THREE.Points(geo,new THREE.PointsMaterial({color:C.clone().lerp(new THREE.Color(0xffffff),.4),size:.035,transparent:true,opacity:.85,blending:THREE.AdditiveBlending,depthWrite:false}));pts.position.copy(disc.position);g.add(pts);
+ const floor=new THREE.Mesh(new THREE.CircleGeometry(1,40),new THREE.MeshBasicMaterial({color:C,transparent:true,opacity:.22,blending:THREE.AdditiveBlending,depthWrite:false}));floor.rotation.x=-Math.PI/2;floor.scale.set(.8,.45,1);floor.position.set(0,.01,.6);g.add(floor);
+ const pl=new THREE.PointLight(C,6,4.5,1.6);pl.position.set(0,1.3,.7);g.add(pl);
+ const sg=new THREE.Mesh(new THREE.PlaneGeometry(1.9,.72),sign(d,1.9,.72));sg.position.set(0,cy+ph/2+.5,.02);g.add(sg);
+ const pk=new THREE.Mesh(new THREE.BoxGeometry(DW+.4,DH+1.3,.4),new THREE.MeshBasicMaterial({visible:false}));pk.position.set(0,(DH+1.3)/2,.2);g.add(pk);
+ const P={d,mat,pts,sd,ps,geo,pl,x,z,disc};pk.userData=P;PICK.push(pk);PORTALS.push(P)});
+// camera: fit all three portals on any screen
+function fit(){const w=innerWidth,h=innerHeight;rd.setSize(w,h,false);cam.aspect=w/h;const needW=7.0,needH=4.2;const vf=cam.fov*Math.PI/180;
+ const dW=needW/2/Math.tan(Math.atan(Math.tan(vf/2)*cam.aspect)),dH=needH/2/Math.tan(vf/2);const d=Math.min(L-1.2,Math.max(dW,dH)+.4);cam.position.set(0,1.65,-L+d);cam.lookAt(0,cam.aspect<.8?.2:1.75,-L);cam.updateProjectionMatrix()}
+fit();addEventListener('resize',fit);
+let opening=null;const ray=new THREE.Raycaster(),ptr=new THREE.Vector2();
+cv.addEventListener('click',e=>{if(opening)return;ptr.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);ray.setFromCamera(ptr,cam);const h=ray.intersectObjects(PICK,false)[0];if(!h)return;
+ const P=h.object.userData,d=P.d;opening={P,t0:performance.now(),d,cp:cam.position.clone()};
+ const go=()=>{if(window.top===window){location.href=d.url;return}let w=null;try{w=window.open(d.url,'_blank')}catch(_){}if(!w){const a=document.getElementById('go');a.href=d.url;a.textContent='Open '+d.name.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase())+' ↗';a.style.display='block'}};
+ setTimeout(()=>{document.getElementById('fx').style.opacity=1},500);setTimeout(go,1000);setTimeout(()=>{document.getElementById('fx').style.opacity=0;opening=null;P.mat.uniforms.boost.value=0;fit()},2600)});
+cv.addEventListener('pointermove',e=>{ptr.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);ray.setFromCamera(ptr,cam);cv.style.cursor=ray.intersectObjects(PICK,false).length?'pointer':'default'});
+function tick(t){const ts=t/1000;for(const P of PORTALS){P.mat.uniforms.t.value=ts+P.x;for(let k=0;k<P.sd.length;k++){const [a0,r0,ph]=P.sd[k];const u=(ph+ts*.25)%1,a=a0+ts*1.4+u*3,r=r0*(1-u)*.5;P.ps[k*3]=Math.cos(a)*r*1.75;P.ps[k*3+1]=Math.sin(a)*r*1.75;P.ps[k*3+2]=.1+u*.25}P.geo.attributes.position.needsUpdate=true;P.pl.intensity=5+Math.sin(ts*2.3+P.x)*1.2}
+ if(opening){const u=Math.min(1,(t-opening.t0)/1000),e=u*u*(3-2*u),P=opening.P;P.mat.uniforms.boost.value=e;cam.position.lerpVectors(opening.cp,new THREE.Vector3(P.x,1.55,P.z+.6),e);cam.lookAt(P.x,1.55,P.z)}
+ rd.render(sc,cam);requestAnimationFrame(tick)}requestAnimationFrame(tick);
+document.title='Room Builder';
+</script><script id="r4g-back">window.R4G_BACK_DEFAULT='';window.R4G_BACK_NO_PILL=true;
+/* Back one layer (Matt, Dec 21): every page always has a way back to where you came from. */
+(function(){
+ var B='https://robotz4good.github.io/';
+ var PAGES={'room.html':'Room 234','immersive.html':'Immersive Experiences','hallway.html':'Backpack Buddies','gameshelf.html':'the Game Shelf','studentroom.html':'the Student Room Builder','roombuilder.html':'Room Builder','teacherroom.html':'the Teacher Room Builder','':'the Lobby','index.html':'the Lobby'};
+ var here=(location.pathname.split('/').pop()||'');
+ var DEF=window.R4G_BACK_DEFAULT||'';
+ function pageOf(u){try{var x=new URL(u,location.href);if(x.origin!==location.origin)return null;var p=x.pathname.split('/').pop()||'';return (p in PAGES)?p:null}catch(e){return null}}
+ var key='r4g-back:'+here,par=null;
+ try{var q=new URLSearchParams(location.search).get('from');if(q!==null&&(q in PAGES))par=q}catch(e){}
+ if(par===null){var r=pageOf(document.referrer);if(r!==null&&r!==here)par=r}
+ if(par===null){try{var sv=sessionStorage.getItem(key);if(sv!==null&&(sv in PAGES))par=sv}catch(e){}}
+ if(par===null)par=DEF;
+ try{sessionStorage.setItem(key,par)}catch(e){}
+ var href=B+(par==='index.html'?'':par),label='\u2190 Back to '+PAGES[par];
+ function fix(a){if(!a||a.__r4g)return;a.__r4g=1;a.href=href;a.target='_top';a.removeAttribute('rel');a.textContent=label}
+ function sweep(){var n=document.querySelectorAll('.back234,a#back.go,a#hroom,a[data-r4g-back]');for(var i=0;i<n.length;i++)fix(n[i]);return n.length}
+ function pill(){
+  var st=document.createElement('style');st.textContent='#r4gBack{position:fixed;left:calc(10px + env(safe-area-inset-left));bottom:calc(10px + env(safe-area-inset-bottom));z-index:2147483000;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:rgba(20,18,16,.88);color:#fff;font:800 16px/1 Inter,system-ui,-apple-system,sans-serif;text-decoration:none;border:2px solid #ffd27a;box-shadow:0 4px 14px rgba(0,0,0,.35)}#r4gBack:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}';
+  if(window.R4G_BACK_POS==='top')st.textContent+='#r4gBack{bottom:auto;top:calc(52px + env(safe-area-inset-top))}';document.head.appendChild(st);var a=document.createElement('a');a.id='r4gBack';a.setAttribute('data-r4g-back','');document.body.appendChild(a);fix(a)}
+ function go(){if(!window.R4G_BACK_NO_PILL)pill();sweep();var t=0,iv=setInterval(function(){sweep();if(++t>40)clearInterval(iv)},250)}
+ if(document.body)go();else addEventListener('DOMContentLoaded',go);
+})();
+</script>
+<script id="r4g-count" src="counter.js" data-page="roombuilder" defer></script>
+</body></html>

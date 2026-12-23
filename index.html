@@ -246,7 +246,7 @@ function doorTex(name,hex){
 const SLIDES=['s','t'];
 // files in the projector's carousel, in tray order. Sample content for now: swap in real files/links later (kind: video or slides)
 // story captions: placeholders that describe each wall until Matt sends his own origin-story lines
-const TCAPS=['Teacher Resource Department','Image Sorting','User Interface Modification','Data Capture and Analysis','Built once. Shared widely.'];
+const TCAPS=['Teacher Resource Department','Room Builder','User Interface Modification','Data Capture and Analysis','Built once. Shared widely.'];
 const KCAPS=["Tinkerer's Table",'The code bench','The robot bench','The library','AI codes. Humans build.'];
 const FILES=[
  {label:'WELCOME',kind:'carousel',col:'#7fe6ff',imgs:[1,2,3,4,5,6,7,8,9].map(i=>`slides/w${i}.jpg`),dur:4.6},
@@ -256,14 +256,14 @@ const FILES=[
  {label:'HOW IT WORKS',mini:true,kind:'carousel',col:'#ffd27a',imgs:[1,2,3,4].map(i=>`slides/h${i}.jpg`),dur:4.2,caps:['1  Pick a department','2  Open a door','3  Play, take notes, learn','4  Write. Play. Build. Share.']},
 ];
 // doors that open a real page (new tab). Add more here: 'DOOR NAME':'https://...'
-const LINKS={'IMMERSIVE EXPERIENCES':'https://robotz4good.github.io/immersive.html','CONTENT GAMES':'https://robotz4good.github.io/gameshelf.html','USER INTERFACE MODIFICATION':'https://robotz4good.github.io/uim.html'}; // DATA CAPTURE AND ANALYSIS taped (Matt, Dec 22); was https://claude.ai/artifact/NMcBZT3StVMaL5rmWGRFKX
+const LINKS={'IMMERSIVE EXPERIENCES':'https://robotz4good.github.io/immersive.html','CONTENT GAMES':'https://robotz4good.github.io/gameshelf.html','USER INTERFACE MODIFICATION':'https://robotz4good.github.io/uim.html','DATA CAPTURE AND ANALYSIS':'https://robotz4good.github.io/data.html','ROOM BUILDER':'https://robotz4good.github.io/roombuilder.html'}; // Dec 22 (Matt): Data Capture untaped (Image Sorter only); Room Builder replaces Image Sorting
 // hover explainers (tap on phones): short, plain words
-const TIP={'IMAGE SORTING':'Image Sorting: sort and label class pictures','USER INTERFACE MODIFICATION':'User Interface Modification: custom rubrics with everything in one view, and game layers on top of forms. Tap to open.','DATA CAPTURE AND ANALYSIS':'Data Capture and Analysis: a notes check-in, from submit to who needs help today. Tap to open.',
+const TIP={'ROOM BUILDER':'Room Builder: three ways to a 3D classroom. A ready-made room (Room 234), a builder teachers fill in with their own links, and the student version kids decorate. Tap to open.','USER INTERFACE MODIFICATION':'User Interface Modification: custom rubrics with everything in one view, and game layers on top of forms. Tap to open.','DATA CAPTURE AND ANALYSIS':'Data Capture and Analysis: the Image Sorter checks student pictures for names, sorts them and renames them for sharing. Tap to open.',
  'CONTENT GAMES':'Content Games: the Game Shelf of review games. Tap to open.','IMMERSIVE EXPERIENCES':'Immersive Experiences: three portals to Room 234, Backpack Buddies and the Student Room Builder. Tap to open.','NOTES SUPPORT':'Notes Support: games that reward good notes',
  t:'Teacher Resource Department: tools for teachers',s:'Student Resource Department: tools for students',k:"Tinkerer's Table: where custom builds get made (under construction)"};
 const DEPTS={
  s:{view:'s',col:0x3fd6ff,name:'STUDENT RESOURCE DEPARTMENT',n:2,rooms:['CONTENT GAMES','IMMERSIVE EXPERIENCES','NOTES SUPPORT'],cap:'STUDENT RESOURCE DEPARTMENT',sub:'Games · Immersive · Notes',lbl:'Students'},
- t:{view:'t',col:0xffb43a,name:'TEACHER RESOURCE DEPARTMENT',n:1,rooms:['IMAGE SORTING','USER INTERFACE MODIFICATION','DATA CAPTURE AND ANALYSIS'],cap:'TEACHER RESOURCE DEPARTMENT',sub:'Image sorting · UI modification · Data capture',lbl:'Teachers'},
+ t:{view:'t',col:0xffb43a,name:'TEACHER RESOURCE DEPARTMENT',n:1,rooms:['ROOM BUILDER','USER INTERFACE MODIFICATION','DATA CAPTURE AND ANALYSIS'],cap:'TEACHER RESOURCE DEPARTMENT',sub:'Room builder · UI modification · Data capture',lbl:'Teachers'},
 };
 
 function build(){
@@ -1013,15 +1013,16 @@ void main(){vec2 p=vUv*2.-1.;float r=length(p);if(r>1.)discard;float a=atan(p.y,
  vec3 col=mix(c*.35,c*1.3,s1);col=mix(col,vec3(1.,.97,.9),pow(s2,6.)*.55);col+=vec3(1.,.95,.85)*pow(1.-r,4.)*1.6;
  col*=1.+boost*2.;float edge=smoothstep(1.,.86,r);gl_FragColor=vec4(col,edge);}`;
 const PORTAL_VS=`varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`;
+const RB_SET=[['ROOM 234','Ready-made: use it as is','#3fd6ff'],['TEACHER ROOM BUILDER','Make it yours: your links','#ffd27a'],['STUDENT ROOM BUILDER','What students decorate','#b48cff']];
 const PORTAL_SET=[['ROOM 234','Our classroom in 3D','#3fd6ff'],['BACKPACK BUDDIES','The hallway: your stuff, your work','#ffb43a'],['STUDENT ROOM BUILDER','Design your own room','#b48cff']];
 function portalSign(name,sub,col){const [c,g]=cv(1024,388);g.fillStyle='#14110e';g.fillRect(0,0,1024,388);g.strokeStyle='#d8b36a';g.lineWidth=10;g.strokeRect(10,10,1004,368);g.textAlign='center';g.textBaseline='middle';
  const w=name.split(' '),lines=w.length>2?[w.slice(0,2).join(' '),w.slice(2).join(' ')]:[name];let fs=150;g.font=`900 ${fs}px Inter,"DejaVu Sans",sans-serif`;while(lines.some(l=>g.measureText(l).width>944)&&fs>40){fs-=6;g.font=`900 ${fs}px Inter,"DejaVu Sans",sans-serif`}
  const top=388*.42-(lines.length-1)*fs*.55;lines.forEach((l,i)=>{g.lineJoin='round';g.lineWidth=fs*.12;g.strokeStyle='#000';g.strokeText(l,512,top+i*fs*1.05);g.fillStyle='#fbf3e0';g.fillText(l,512,top+i*fs*1.05)});
  let sf=64;g.font=`700 ${sf}px Inter,sans-serif`;while(g.measureText(sub).width>944&&sf>24){sf-=2;g.font=`700 ${sf}px Inter,sans-serif`}g.fillStyle=col;g.fillText(sub,512,388*.82);return new THREE.MeshBasicMaterial({map:tex(c),toneMapped:false})}
 function brickTex(rx,ry){const [c,g]=cv(512,512);g.fillStyle='#d9d2c2';g.fillRect(0,0,512,512);let sd=3;const r=()=>(sd=(sd*16807)%2147483647)/2147483647;for(let y=0,k=0;y<512;y+=32,k++)for(let x=-(k%2)*48;x<512;x+=96){g.fillStyle=`hsl(${8+r()*10},${38+r()*14}%,${30+r()*10}%)`;g.fillRect(x+3,y+3,90,26)}const t=tex(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx,ry);return t}
-function waitPortals(g,bx,L,D,W,H){const bm=new THREE.MeshLambertMaterial({map:brickTex(2,1.3)});bx(W-.02,H,.04,bm,0,H/2,-D/2+.03);for(const sx of[-1,1])bx(.04,H,D,new THREE.MeshLambertMaterial({map:brickTex(2,1.3)}),sx*(W/2-.03),H/2,0);
+function waitPortals(g,bx,L,D,W,H,SET=PORTAL_SET){const bm=new THREE.MeshLambertMaterial({map:brickTex(2,1.3)});bx(W-.02,H,.04,bm,0,H/2,-D/2+.03);for(const sx of[-1,1])bx(.04,H,D,new THREE.MeshLambertMaterial({map:brickTex(2,1.3)}),sx*(W/2-.03),H/2,0);
  const sp=.62,R=.27,cy=1.18;const mats=[];
- PORTAL_SET.forEach(([n,sub,col],i)=>{const x=(i-1)*sp,C=new THREE.Color(col);const m=new THREE.ShaderMaterial({vertexShader:PORTAL_VS,fragmentShader:PORTAL_FS,uniforms:{t:{value:i},boost:{value:0},c:{value:C}},transparent:true,depthWrite:false,toneMapped:false});mats.push(m);
+ SET.forEach(([n,sub,col],i)=>{const x=(i-1)*sp,C=new THREE.Color(col);const m=new THREE.ShaderMaterial({vertexShader:PORTAL_VS,fragmentShader:PORTAL_FS,uniforms:{t:{value:i},boost:{value:0},c:{value:C}},transparent:true,depthWrite:false,toneMapped:false});mats.push(m);
   const d=new THREE.Mesh(new THREE.CircleGeometry(R,48),m);d.position.set(x,cy,-D/2+.09);g.add(d);
   const ring=new THREE.Mesh(new THREE.TorusGeometry(R+.02,.03,10,56),new THREE.MeshLambertMaterial({color:0x2a2622,emissive:C,emissiveIntensity:.4}));ring.position.copy(d.position);g.add(ring);
   const sg=new THREE.Mesh(new THREE.PlaneGeometry(.56,.21),portalSign(n,sub,col));sg.position.set(x,cy+R+.22,-D/2+.07);g.add(sg);
@@ -1105,7 +1106,7 @@ function buildOffice(DW,DH,kind='office'){if(OFFICES[kind])return OFFICES[kind];
  bx(W,.02,D,floorM,0,.01,0);bx(W,.02,D,L(0xf4f1ea),0,H,0);bx(W,H,.05,wallM,0,H/2,-D/2);for(const sx of[-1,1])bx(.05,H,D,L(0xdfd6c2),sx*W/2,H/2,0);
  bx(1.2,.04,.4,new THREE.MeshBasicMaterial({color:0xffffff}),0,H-.03,-.2); // ceiling panel
  const lt=new THREE.PointLight(0xfff1d6,6,8,1.4);lt.position.set(0,H-.4,0);g.add(lt);
- if(kind==='portals')waitPortals(g,bx,L,D,W,H);else if(kind==='games')waitGames(g,bx,L,D,W,H);else if(kind==='uim'||kind==='data')waitLaptops(g,bx,L,D,W,H,kind);else{
+ if(kind==='portals')waitPortals(g,bx,L,D,W,H);else if(kind==='rb')waitPortals(g,bx,L,D,W,H,RB_SET);else if(kind==='games')waitGames(g,bx,L,D,W,H);else if(kind==='uim'||kind==='data')waitLaptops(g,bx,L,D,W,H,kind);else{
  // whiteboard with colorful notes
  const [wc,wg]=cv(512,256);wg.fillStyle='#fbfbf8';wg.fillRect(0,0,512,256);const cols=['#2563eb','#dc2626','#16a34a','#f59e0b'];for(let i=0;i<9;i++){wg.strokeStyle=cols[i%4];wg.lineWidth=6;wg.beginPath();let x=30+(i%3)*160,y=40+Math.floor(i/3)*70;wg.moveTo(x,y);for(let k=0;k<6;k++)wg.lineTo(x+k*20,y+(k%2?-14:10));wg.stroke()}
  for(let i=0;i<5;i++){wg.fillStyle=['#fde68a','#a7f3d0','#bfdbfe','#fecaca','#ddd6fe'][i];wg.fillRect(380+(i%2)*60,30+i*40,50,34)}
@@ -1131,7 +1132,7 @@ function buildOffice(DW,DH,kind='office'){if(OFFICES[kind])return OFFICES[kind];
  return OFFICE}
 function enterDoor(o){if(o.userData.opening)return;o.userData.opening=1;const DH=o.geometry.parameters.height,DW=o.geometry.parameters.width,link=o.userData.link;
  const p=new THREE.Vector3(),n=new THREE.Vector3();o.getWorldPosition(p);o.getWorldDirection(n);n.y=0;n.normalize();
- const OFc=buildOffice(DW,DH,{'IMMERSIVE EXPERIENCES':'portals','CONTENT GAMES':'games','USER INTERFACE MODIFICATION':'uim','DATA CAPTURE AND ANALYSIS':'data'}[o.userData.door]||'office');let lt=o.userData.lightP;if(!lt){lt=new THREE.Mesh(new THREE.PlaneGeometry(DW,DH),OFc.mat);lt.position.copy(p).addScaledVector(n,-.035);lt.rotation.copy(o.rotation);lt.frustumCulled=false;SCENE.add(lt);o.userData.lightP=lt;
+ const OFc=buildOffice(DW,DH,{'IMMERSIVE EXPERIENCES':'portals','ROOM BUILDER':'rb','CONTENT GAMES':'games','USER INTERFACE MODIFICATION':'uim','DATA CAPTURE AND ANALYSIS':'data'}[o.userData.door]||'office');let lt=o.userData.lightP;if(!lt){lt=new THREE.Mesh(new THREE.PlaneGeometry(DW,DH),OFc.mat);lt.position.copy(p).addScaledVector(n,-.035);lt.rotation.copy(o.rotation);lt.frustumCulled=false;SCENE.add(lt);o.userData.lightP=lt;
   const dm=new THREE.Matrix4().compose(new THREE.Vector3(p.x-n.x*.035,0,p.z-n.z*.035),o.quaternion.clone(),new THREE.Vector3(1,1,1));anim.push(()=>{if(lt.visible)OFc.draw(dm)})}lt.visible=true;
  let pv=o.userData.pivot;if(!pv){pv=new THREE.Group();const side=new THREE.Vector3(1,0,0).applyQuaternion(o.quaternion);pv.position.copy(p).addScaledVector(side,-DW/2);pv.position.y=0;pv.rotation.copy(o.rotation);SCENE.add(pv);pv.attach(o);o.userData.pivot=pv;o.userData.ry0=pv.rotation.y}
  const c=p.clone().addScaledVector(n,.3),k='enter:'+o.userData.door;V[k]={p:[c.x,DH*.52,c.z],t:[p.x-n.x*4,DH*.45,p.z-n.z*4],f:70,cap:o.userData.linkName||'',sub:'Opening...',lbl:o.userData.linkName||'',dept:o.userData.view};
